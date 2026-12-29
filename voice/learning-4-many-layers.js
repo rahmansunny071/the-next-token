@@ -105,6 +105,35 @@ window.VOICE=Object.assign(window.VOICE||{},{
 9.46
 ]
 },
+"Guide|At 0.9 per layer, the product is 0.35 after 10 layers and 0.005 after 50 layers. After 100 layers it is almost zero.": {
+"id": "learning-4-many-layers/2b65211e4a",
+"d": 12.2,
+"s": [
+0.0,
+0.2,
+1.41,
+1.61,
+2.21,
+2.42,
+2.95,
+3.15,
+4.63,
+4.96,
+5.23,
+5.64,
+5.9,
+8.05,
+8.39,
+8.79,
+9.58,
+9.88,
+10.53,
+10.89,
+11.07,
+11.25,
+11.73
+]
+},
 "Asker|Now the factor is 1.5 per layer. After 10 layers, the product is...": {
 "id": "learning-4-many-layers/b9c74e56e4",
 "d": 5.42,
@@ -122,6 +151,28 @@ window.VOICE=Object.assign(window.VOICE||{},{
 4.29,
 4.49,
 5.02
+]
+},
+"Guide|After 10 layers, the product is 58. It grows with every layer, and it becomes enormous.": {
+"id": "learning-4-many-layers/68127a0e10",
+"d": 5.89,
+"s": [
+0.0,
+0.3,
+0.54,
+1.14,
+1.32,
+1.8,
+1.98,
+2.97,
+3.14,
+3.49,
+3.73,
+4.02,
+4.54,
+4.78,
+4.95,
+5.36
 ]
 },
 "Guide|Only a factor of exactly 1 survives depth, and nothing in a plain network holds it there.": {

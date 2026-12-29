@@ -38,5 +38,5 @@
     const p = { frame, svg, caption: pic.lastChild, state };
     p.acts = pictures[name](p, svg) || {}; return p;
   }
-  PLAY.film = { open, picture: (n, f) => (pictures[n] = f), C, S, G, T, put, fly, fade, hide, pop, chip, machine, tween, loop, wait };
+  PLAY.film = { open, picture: (n, f) => { if (pictures[n]) throw new Error('Two pictures are named ' + n); pictures[n] = f; }, C, S, G, T, put, fly, fade, hide, pop, chip, machine, tween, loop, wait };
 })();

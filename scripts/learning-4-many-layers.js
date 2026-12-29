@@ -16,7 +16,7 @@ Guide: Each factor has two parts: the layer's weights, and the slope of its acti
 ~ one | @multiplied
 Guide: So the error at the first layer is the error at the top, multiplied by one factor per layer.
 topic: A little below 1, a little above
-> picture | product
+> picture | factors
 ~ spread | @below
 Guide: Multiplying many numbers together is unforgiving. If the typical factor is a little below 1, the product shrinks with depth. If it is a little above 1, it grows.
 ~ factor | 0.9
@@ -54,7 +54,7 @@ topic: Exploding
 Guide: When the product grows, gradients become enormous. One update throws the weights far across the landscape, and the loss jumps. This is the exploding gradient problem.
 ~ curve
 Guide: It tends to show up suddenly, as a spike in a loss curve that had been falling smoothly.
-> picture | product
+> picture | factors
 ~ both
 Guide: The two problems are one problem. A product of many factors does not stay near 1 unless something keeps it there.
 topic: The fixes
@@ -82,7 +82,7 @@ Guide: GPT-2 small is 12 layers deep. Every one of them has two residual connect
 > all
 ~ brake | @answer:clipping
 say aloud: Which of the fixes does nothing for vanishing gradients? || Gradient clipping. It only caps the size of the step.
-> picture | text
+> picture | cat-in
 ~ numbers | @numbers
 ~ ask | @text
 leaves open: A network works on numbers. How does text become numbers?

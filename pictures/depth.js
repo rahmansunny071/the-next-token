@@ -20,7 +20,7 @@
   });
 
   // ---- the product of one factor per layer, over 100 layers ----
-  picture('product', (p, svg) => {
+  picture('factors', (p, svg) => {
     const X = n => 130 + 7.1 * n, Y = v => 370 - 120 * v, box = G(svg), curves = G(svg), vals = G(svg); line(box, C.ink, 4).setAttribute('d', 'M130 70 V370 H870'); T(box, 500, 505, 'layers the error has come back through', 21, C.mute); T(box, 100, Y(1) + 8, '1', 22, C.mute); T(box, 100, Y(0) + 8, '0', 22, C.mute);
     line(box, '#b9b09a', 3, { 'stroke-dasharray': '8 9' }).setAttribute('d', 'M130 ' + Y(1) + ' H870'); [10, 50, 100].forEach(n => { T(box, X(n), 402, String(n), 22, C.ink, BOLD); S('path', { d: 'M' + X(n) + ' 362 v16', stroke: C.ink, 'stroke-width': 4 }, box); });
     const name = T(svg, 500, 48, '', 28, C.ink, BOLD);
@@ -77,10 +77,10 @@
       async init() { label('initialisation'); await all(L.map(l => glow(l.w))); },
       async slope() { label('activation'); await all(L.map(l => glow(l.s, 'slope 1'))); },
       async residual() {
-        label('residual connections'); const paths = L.map(l => { const q = line(g, C.orange, 7); q.setAttribute('d', 'M' + (l.x + 100) + ' 265 V130 H' + (l.x - 100) + ' V265'); return q; }); if (inst) return;
+        label('residual connections'); const paths = L.map(l => { const q = line(g, C.orange, 7); q.setAttribute('d', 'M' + (l.x + 100) + ' 226 V130 H' + (l.x - 100) + ' V226'); return q; }); if (inst) return;
         paths.forEach(hide); await all(paths.map(q => fade(q, 1, 400))); const m = tag(svg, 890, 130, 'error', { size: 19 }); await fly(m, 200, 130, 1700); await fade(m, 0, 250);
       },
-      async norm() { label('normalisation'); const bars = [220, 440, 660, 880].map(x => { const b = G(g, x, 265); S('rect', { x: -9, y: -72, width: 18, height: 144, rx: 7, fill: C.blue }, b); return b; }); if (!inst) await all(bars.map(b => pop(b, 400))); },
+      async norm() { label('normalisation'); const bars = [220, 440, 660, 880].map(x => { const b = G(g, x, 335); S('rect', { x: -9, y: -42, width: 18, height: 84, rx: 7, fill: C.blue }, b); return b; }); if (!inst) await all(bars.map(b => pop(b, 400))); },
       // the arrow grows past the threshold, and is cut back to it in the same direction
       async clip() { label('gradient clipping'); const r = S('circle', { cx: 110, cy: 265, r: 88, fill: 'none', stroke: C.ink, 'stroke-width': 3, 'stroke-dasharray': '7 7' }, g); if (inst) return aim(84); hide(r); await fade(r, 1, 300); await tween(900, k => aim(62 + 128 * k)); await wait(700); await tween(600, k => aim(190 - 106 * k)); },
       async warm() { label('warm-up'); const b = G(g, 110, 90); S('rect', { x: -88, y: -62, width: 176, height: 118, rx: 14, fill: C.paper }, b); T(b, 0, -38, 'learning rate', 17, C.ink, BOLD); const l = line(b, C.orange, 7); if (inst) return l.setAttribute('d', 'M-66 38 L0 -14 H66'); await tween(1500, k => l.setAttribute('d', k < 0.5 ? 'M-66 38 L' + (-66 + 132 * k) + ' ' + (38 - 104 * k) : 'M-66 38 L0 -14 H' + 132 * (k - 0.5))); },
@@ -104,21 +104,21 @@
   // ---- sort the fixes yourself ----
   picture('sort', (p) => {
     const FIX = [['Initialisation', 0], ['ReLU-family activations', 1], ['Residual connections', 2], ['Normalisation', 3], ['Gradient clipping', 4]], PART = ['the weights, at the start', 'the slopes', 'a path around the product', 'the scale, throughout training', 'the final gradient\'s size'];
-    const css = 'font:600 17px system-ui,sans-serif;width:100%;min-height:46px;text-align:left', box = p.frame.appendChild(el('div', 'play', '<div></div><div></div>')), [a, b] = box.children; box.style.cssText = 'left:5%;right:5%;top:10%;display:grid;grid-template-columns:1fr 1.25fr;gap:0 8%';
-    let held = null, done = 0; const order = [4, 1, 3, 0, 2];
+    const css = 'font:600 17px system-ui,sans-serif;width:100%;min-height:60px;text-align:left', box = p.frame.appendChild(el('div', 'play', '<div></div><div></div>')), [a, b] = box.children; box.style.cssText = 'left:5%;right:5%;top:10%;display:grid;grid-template-columns:1fr 1.25fr;gap:0 8%';
+    let held = null, done = 0; const order = [4, 2, 3, 0, 1];
     const mk = (par, t) => { const e = par.appendChild(el('button', '', t)); e.style.cssText = css + ';margin-bottom:14px'; return e; };
     const pick = e => { a.querySelectorAll('button').forEach(o => o.classList.toggle('primary', o === e)); held = e; };
-    FIX.forEach(([t, n]) => { const e = mk(a, t); e.part = n; e.onclick = () => { if (!e.disabled) pick(e); e.blur(); }; });
+    FIX.forEach(([t, n]) => { const e = mk(a, t); e.fits = n; e.onclick = () => { if (!e.disabled) pick(e); e.blur(); }; });
     order.forEach(n => { const e = mk(b, PART[n]); e.onclick = () => {
       e.blur(); if (!held || e.disabled) return;
-      if (held.part !== n) { e.style.borderColor = '#a23b3b'; setTimeout(() => { e.style.borderColor = ''; }, 700); return; }
+      if (held.fits !== n) { e.style.borderColor = '#a23b3b'; setTimeout(() => { e.style.borderColor = ''; }, 700); return; }
       e.textContent = PART[n] + ': ' + held.textContent; e.disabled = held.disabled = true; e.style.background = '#cfe6dc'; e.style.opacity = 1; pick(null); if (++done === FIX.length) p.caption.innerHTML = '<p>Every fix is on its part of the product.</p>';
     }; });
     return { async play() { p.caption.parentNode.style.marginBottom = p.caption.style.minHeight = '0'; p.caption.innerHTML = '<p>Pick a fix, then the part of the product it controls.</p>'; PLAY.follow(); await wait(4000); } };
   });
 
   // ---- text on one side, a network that takes numbers on the other ----
-  picture('text', (p, svg) => {
+  picture('cat-in', (p, svg) => {
     const t = chip(svg, 220, 270, 'the cat', { size: 40 }), xs = [610, 760, 880], units = [0, 1, 2, 3].map(i => { const g = G(svg, 610, 120 + i * 100); S('circle', { r: 32, fill: '#e7eef8', stroke: C.dark, 'stroke-width': 5 }, g); return g; }); [170, 270, 370].forEach(y => { units.forEach(u => svg.insertBefore(line(svg, '#b9b09a', 4), units[0]).setAttribute('d', 'M642 ' + u.pos.y + ' L788 ' + y)); S('circle', { cx: 820, cy: y, r: 32, fill: C.paper, stroke: C.dark, 'stroke-width': 5 }, svg); });
     return { numbers: () => all(units.map(u => pulse(u, 600))), async ask() { await fly(t, 330, 270, 800); const q = T(G(svg, 495, 300), 0, 0, '?', 90, C.orange, BOLD); await pop(q.parentNode, 400); } };
   });
