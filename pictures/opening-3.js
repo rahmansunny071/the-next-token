@@ -32,6 +32,12 @@
   }
   const tick = (par, x, y, s) => { const g = G(par, x, y, s); S('circle', { r: 17, fill: C.green }, g); S('path', { d: 'M-8 0 L-2 7 L9 -7', fill: 'none', stroke: '#fff', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g); return g; };
   const into = (c, x, y, ms, arc) => all([fly(c, x, y, ms, { s: 0.25, arc: arc || 0 }), wait(ms * 0.55).then(() => fade(c, 0, ms * 0.4))]).then(() => c.remove());
+  // A machine that shows nothing but numbers.
+  function screen(par, x, y, s) {
+    const right = G(par, x, y, s); S('rect', { x: -190, y: -150, width: 380, height: 270, rx: 22, fill: C.dark }, right); S('path', { d: 'M-60 120 h120 l20 46 h-160 Z', fill: '#46536f' }, right);
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 9; c++) { const n = T(right, -152 + c * 38, -98 + r * 48, '0', 25, '#7fd3bd', { 'font-family': 'ui-monospace,monospace' }); loop(n, t => { n.textContent = (Math.floor(t / 420 + c * 1.7) * (r + 3) + c * c) % 10; }); }
+    return right;
+  }
   // Two lines or more of text on a card.
   function card(par, x, y, lines, o) {
     o = Object.assign({ w: 300, size: 20, fill: C.paper }, o); const g = G(par, x, y, o.s), h = lines.length * o.size * 1.45 + 26;
@@ -62,6 +68,7 @@
     return g;
   }
   film.strip = strip;
+  film.things = { openBook, page, screen, into, tick };   // the later scenes draw with these too
 
   // ---- a person, and what shapes how they talk ----
   picture('shaped', (p, svg) => {
@@ -192,8 +199,7 @@
 
   // ---- a book that stands still, and a machine that only computes ----
   picture('static', (p, svg) => {
-    const b = openBook(svg, 235, 280, 1.25), right = G(svg, 700, 270), notes = G(svg), front = G(svg); S('rect', { x: -190, y: -150, width: 380, height: 270, rx: 22, fill: C.dark }, right); S('path', { d: 'M-60 120 h120 l20 46 h-160 Z', fill: '#46536f' }, right);
-    for (let r = 0; r < 5; r++) for (let c = 0; c < 9; c++) { const n = T(right, -152 + c * 38, -98 + r * 48, '0', 25, '#7fd3bd', { 'font-family': 'ui-monospace,monospace' }); loop(n, t => { n.textContent = (Math.floor(t / 420 + c * 1.7) * (r + 3) + c * c) % 10; }); }
+    const b = openBook(svg, 235, 280, 1.25), right = screen(svg, 700, 270), notes = G(svg), front = G(svg);
     return {
       async list() { const g = card(notes, 235, 280, [FRANCE, 'What is the capital of Germany?', 'What is the capital of Spain?'], { w: 400, size: 23 }); await pop(g); },
       tidy: () => fade(notes, 0, 500),
