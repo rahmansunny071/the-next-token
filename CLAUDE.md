@@ -1,4 +1,4 @@
-# llm-playground: agent guide
+# The Next Token: agent guide
 
 An interactive, narrated way to learn LLMs: pretraining, post-training, inference, and the optimisations in all phases.
 Stories play and scroll by themselves, told by animated pictures with a recorded voice. The content comes from the chapters of `llm-fundamentals-lab`, a separate repository.
