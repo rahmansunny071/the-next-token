@@ -44,6 +44,7 @@
         <a class="card" href="#attention" data-name="How a token finds what it needs" data-story="transformer-1-self-attention"><h4>How a token finds what it needs</h4><p>Self-attention as a soft lookup: a query, four keys and four values, worked out in pictures. At the end the query is yours.</p></a>
         <a class="card" href="#masks" data-name="What a token may not see" data-story="transformer-2-masks"><h4>What a token may not see</h4><p>The causal mask and the padding mask, and why a mask has to come before the softmax. At the end you choose what is forbidden.</p></a>
         <a class="card" href="#heads" data-name="Several questions at once" data-story="transformer-3-many-heads"><h4>Several questions at once</h4><p>Why one head gives a blur, how 12 heads share the width of GPT-2 small, and what heads turn out to ask. At the end you point them.</p></a>
+        <a class="card" href="#position" data-name="Where is each token?" data-story="transformer-4-position"><h4>Where is each token?</h4><p>Attention cannot tell order. GPT-2 small adds a learned row for each position, and later models turn arrows with RoPE. At the end you move the tokens.</p></a>
       </div>
     </div>
   </section>
@@ -65,6 +66,7 @@
 <script src="voice/transformer-1-self-attention.js"></script>
 <script src="voice/transformer-2-masks.js"></script>
 <script src="voice/transformer-3-many-heads.js"></script>
+<script src="voice/transformer-4-position.js"></script>
 <script src="engine.js"></script>
 <script src="widgets/kitchen.js"></script><script src="pictures/film.js"></script><script src="pictures/opening.js"></script><script src="pictures/opening-3.js"></script><script src="pictures/bottlenecks.js"></script>
 <script src="pictures/opening-4.js"></script>
@@ -79,6 +81,7 @@
 <script src="pictures/attention.js"></script>
 <script src="pictures/masks.js"></script>
 <script src="pictures/heads.js"></script>
+<script src="pictures/position.js"></script>
 <script src="scripts/opening-1-a-conversation.js"></script><script src="scripts/opening-2-the-next-token.js"></script><script src="scripts/opening-3-where-the-inclinations-come-from.js"></script><script src="scripts/inference-why-the-bottlenecks-differ.js"></script>
 <script src="scripts/opening-4-text-becomes-numbers.js"></script>
 <script src="scripts/opening-5-learning-becomes-arithmetic.js"></script>
@@ -92,6 +95,7 @@
 <script src="scripts/transformer-1-self-attention.js"></script>
 <script src="scripts/transformer-2-masks.js"></script>
 <script src="scripts/transformer-3-many-heads.js"></script>
+<script src="scripts/transformer-4-position.js"></script>
 <script src="home.js"></script>
 <script>PLAY.ready();</script>
 </body>
