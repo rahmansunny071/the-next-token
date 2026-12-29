@@ -1,6 +1,6 @@
 # Script: A neuron, a layer, and why layers need a bend (#56)
 
-For the maintainer to mark up line by line on the pull request. Nothing is drawn or recorded before that.
+Built from this script on the maintainer's word to go with the recommended choices.
 The source for every line is `ch00_preliminaries.md`, sections 1 "A neuron and a layer" and 2 "Activation functions", and its opening "The question" for the small network. GPT-2 small's numbers are from chapter 2. The last column gives the line in that file.
 "Joined" means that the words between the chapter's own phrases are mine.
 

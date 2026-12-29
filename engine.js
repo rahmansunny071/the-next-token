@@ -152,7 +152,7 @@
       if (!start) await wait(400);
       for (let i = first; i < ids.length; i++) await tellScene(scenes[ids[i]], start && i === first ? start.step : 0, list);
       $('#pause').hidden = true;
-      const end = el('div', 'end', '<button class="primary">Play it again</button> <button>All samples</button>');
+      const end = el('div', 'end', '<button class="primary">Play it again</button> <button>All stories</button>');
       end.children[0].onclick = () => tell(ids); end.children[1].onclick = leave;
       story.appendChild(el('section')).appendChild(end); follow();
       PLAY.ended = true;
