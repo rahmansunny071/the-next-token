@@ -5,13 +5,38 @@
 <title>LLM playground</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><button id="topics">Outline</button><button id="back">All samples</button><h1>LLM playground</h1><button id="sound">Voice: on</button></header>
+<header><button id="topics">Outline</button><button id="back">All stories</button><h1>LLM playground</h1><button id="sound">Voice: on</button></header>
 <nav id="outline" aria-label="Outline"></nav>
 <main id="home" class="home">
   <p>Pick an animated story. It plays and scrolls by itself. Scroll back up, or press the space bar, and it waits for you. Click any topic in the outline to jump to it.</p>
-  <a class="card" href="#opening" data-name="The opening" data-story="opening-1-a-conversation opening-2-the-next-token opening-3-where-the-inclinations-come-from opening-4-text-becomes-numbers opening-5-learning-becomes-arithmetic"><span class="kind">The opening</span><h2>From a conversation to learning</h2><p>A conversation slows down until one token and its probability are visible. Then: how reading, tasks and feedback shape a model, how text becomes numbers, and how learning becomes arithmetic.</p></a>
-  <a class="card" href="#learning" data-name="How anything learns" data-story="learning-1-the-learning-rate learning-2-a-neuron-and-a-bend"><span class="kind">How anything learns</span><h2>The learning rate, then a neuron, a layer, and a bend</h2><p>One weight in a bowl takes its steps: too small, nearly the best, and so large that it climbs out. Then what a weight is part of: a small network, worked out by hand.</p></a>
-  <a class="card" href="#bottlenecks" data-name="Inference: why the bottlenecks differ" data-story="inference-why-the-bottlenecks-differ"><span class="kind">Inference</span><h2>Why the bottlenecks differ</h2><p>Watch the cook wait for the porter, and the porter wait for the cook. At the end the dials are yours.</p></a>
+  <a class="card" href="#opening" data-name="The opening" data-story="opening-1-a-conversation opening-2-the-next-token opening-3-where-the-inclinations-come-from opening-4-text-becomes-numbers opening-5-learning-becomes-arithmetic"><span class="kind">Start here</span><h2>From a conversation to learning</h2><p>A conversation slows down until one token and its probability are visible. Then: how reading, tasks and feedback shape a model, how text becomes numbers, and how learning becomes arithmetic.</p></a>
+  <!-- A new story is a card inside its place. A place without a card is "empty". -->
+  <div class="strip">
+    <section class="stage s0"><svg class="icon" data-stage="0" viewBox="-50 -50 100 100" aria-hidden="true"></svg><h2>Reading</h2>
+      <div class="place empty"><h3>Pretraining</h3><p>Predict the next token, measure how wrong you were, adjust.</p><span class="soon">not built yet</span></div>
+    </section>
+    <section class="stage s1"><svg class="icon" data-stage="1" viewBox="-50 -50 100 100" aria-hidden="true"></svg><h2>Carrying out tasks</h2>
+      <div class="place empty"><h3>Post-training by copying</h3><p>A text predictor learns to answer from examples.</p><span class="soon">not built yet</span></div>
+    </section>
+    <section class="stage s2"><svg class="icon" data-stage="2" viewBox="-50 -50 100 100" aria-hidden="true"></svg><h2>Feedback</h2>
+      <div class="place empty"><h3>Post-training by judging</h3><p>It learns from preferences and scores.</p><span class="soon">not built yet</span></div>
+    </section>
+    <section class="stage s3"><svg class="icon" data-stage="3" viewBox="-50 -50 100 100" aria-hidden="true"></svg><h2>Deployed</h2>
+      <div class="place"><h3>Inference</h3><p>Inference runs the model, and its cost is arithmetic.</p>
+        <a class="card" href="#bottlenecks" data-name="Inference: why the bottlenecks differ" data-story="inference-why-the-bottlenecks-differ"><h4>Why the bottlenecks differ</h4><p>Watch the cook wait for the porter, and the porter wait for the cook. At the end the dials are yours.</p></a>
+      </div>
+    </section>
+  </div>
+  <section class="under"><h2>The machine under every stage</h2>
+    <div class="places">
+      <div class="place"><h3>How anything learns</h3><p>A network learns by following gradients.</p>
+        <a class="card" href="#learning" data-name="How anything learns: the learning rate" data-story="learning-1-the-learning-rate"><h4>The learning rate</h4><p>One weight in a bowl takes its steps: too small, nearly the best, and so large that it climbs out. At the end the dial is yours.</p></a>
+        <a class="card" href="#neuron" data-name="A neuron, a layer, and a bend" data-story="learning-2-a-neuron-and-a-bend"><h4>A neuron, a layer, and a bend</h4><p>What a weight is part of: a small network, worked out by hand, and why its layers need something between them that bends. At the end the inputs are yours.</p></a>
+      </div>
+      <div class="place empty"><h3>Text becomes numbers</h3><p>Text becomes tokens.</p><span class="soon">not built yet</span></div>
+      <div class="place empty"><h3>The transformer</h3><p>It turns tokens into scores for the next token.</p><span class="soon">not built yet</span></div>
+    </div>
+  </section>
   <p class="mute">The narration is recorded with Kokoro, an open voice model.</p>
 </main>
 <main id="story"></main>
@@ -33,6 +58,7 @@
 <script src="scripts/opening-5-learning-becomes-arithmetic.js"></script>
 <script src="scripts/learning-1-the-learning-rate.js"></script>
 <script src="scripts/learning-2-a-neuron-and-a-bend.js"></script>
+<script src="home.js"></script>
 <script>PLAY.ready();</script>
 </body>
 </html>

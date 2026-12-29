@@ -8,9 +8,15 @@ After a reload the story waits at the same topic behind a Play button, because b
 The outline on the left lists every topic. Click one to jump back or forward, and the story plays on from there. A `topic:` line in a scene script adds an entry.
 Scroll up, press the space bar or press Pause and it waits. The questions carry on after a few seconds whether you pick an answer or not.
 
+## The home page
+
+The opening comes first. Under it is the strip of four stages from opening scene 3: reading leads to pretraining, carrying out tasks to post-training by copying, feedback to post-training by judging, and deployed to inference. Below the strip are the places about the machine: how anything learns, text becomes numbers, and the transformer. A place with a dashed border and "not built yet" has no story. A story that has played to its end is marked as finished, and the mark is kept in this browser only.
+
+To add a story, put its card inside its place in `index.html`, and take `empty` and the "not built yet" line out of a place that gets its first one.
+
 ## The samples
 
-The five opening scenes play as one continuous story, and so do the two scenes of "How anything learns".
+The five opening scenes play as one continuous story. The other scenes are stories of their own.
 
 | Sample | What it shows | Taken from |
 | --- | --- | --- |
@@ -35,6 +41,7 @@ The five opening scenes play as one continuous story, and so do the two scenes o
 ## Files
 
 - `scripts/` one file per scene. The scene is plain text inside the file: read and mark these up.
+- `home.js` draws the home page's four stages and marks the finished stories.
 - `engine.js` plays a script. The line formats are listed at its top.
 - `pictures/` the animated pictures: `film.js` is the drawing kit, `opening.js`, `opening-3.js`, `opening-4.js`, `opening-5.js`, `learning.js`, `network.js` and `bottlenecks.js` draw the stories. `opening-3.js` also holds the strip of four stages, as `PLAY.film.strip`, and the drawings that later scenes use again, as `PLAY.film.things`. A line starting with `~` in a scene script plays a picture's action at a chosen word.
 - `widgets/kitchen.js` the chapter 7 formulas, and the dials to play with at the end of the cook and the porter.

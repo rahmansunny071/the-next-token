@@ -4,7 +4,7 @@ Built from this script on the maintainer's word to go with the recommended choic
 The source for every line is `ch00_preliminaries.md`, sections 1 "A neuron and a layer" and 2 "Activation functions", and its opening "The question" for the small network. GPT-2 small's numbers are from chapter 2. The last column gives the line in that file.
 "Joined" means that the words between the chapter's own phrases are mine.
 
-Story: `#learning`, the second scene. It starts from the question that the learning rate leaves open: what is a weight part of?
+Story: `#neuron`, the second story of "How anything learns". It starts from the question that the learning rate leaves open: what is a weight part of?
 
 ## What is said, and what moves
 
@@ -93,4 +93,4 @@ Opens on: the small network, with a slider for each input and a switch between "
 
 ## Files it will touch
 
-`scripts/learning-2-a-neuron-and-a-bend.js`, a new `pictures/network.js` (the small network is used again by #57), the recordings in `voice/`, the "How anything learns" card in `index.html`, and `README.md`.
+`scripts/learning-2-a-neuron-and-a-bend.js`, a new `pictures/network.js` (the small network is used again by #57), the recordings in `voice/`, a card in `index.html`, and `README.md`.
