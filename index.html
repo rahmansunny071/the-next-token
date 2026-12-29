@@ -35,7 +35,9 @@
         <a class="card" href="#backward" data-name="The backward pass" data-story="learning-3-the-backward-pass"><h4>The backward pass</h4><p>One walk back from the loss gives every weight its slope, and a unit that is off learns nothing. At the end you choose how big a step the network takes.</p></a>
         <a class="card" href="#depth" data-name="Many layers, and the fixes" data-story="learning-4-many-layers"><h4>Many layers, and the fixes</h4><p>In a deep network the error is multiplied once per layer, and it vanishes or explodes. What each fix takes hold of. At the end you sort them.</p></a>
       </div>
-      <div class="place empty"><h3>Text becomes numbers</h3><p>Text becomes tokens.</p><span class="soon">not built yet</span></div>
+      <div class="place"><h3>Text becomes numbers</h3><p>Text becomes tokens.</p>
+        <a class="card" href="#pieces" data-name="Where the pieces come from" data-story="tokens-1-merging-pairs"><h4>Where the pieces come from</h4><p>Bytes that stand side by side are merged, pair by pair, until whole words are single tokens. Why the space goes in front. At the end you do three merges yourself.</p></a>
+      </div>
       <div class="place empty"><h3>The transformer</h3><p>It turns tokens into scores for the next token.</p><span class="soon">not built yet</span></div>
     </div>
   </section>
@@ -51,6 +53,7 @@
 <script src="voice/learning-2-a-neuron-and-a-bend.js"></script>
 <script src="voice/learning-3-the-backward-pass.js"></script>
 <script src="voice/learning-4-many-layers.js"></script>
+<script src="voice/tokens-1-merging-pairs.js"></script>
 <script src="engine.js"></script>
 <script src="widgets/kitchen.js"></script><script src="pictures/film.js"></script><script src="pictures/opening.js"></script><script src="pictures/opening-3.js"></script><script src="pictures/bottlenecks.js"></script>
 <script src="pictures/opening-4.js"></script>
@@ -59,6 +62,7 @@
 <script src="pictures/network.js"></script>
 <script src="pictures/backward.js"></script>
 <script src="pictures/depth.js"></script>
+<script src="pictures/tokens.js"></script>
 <script src="scripts/opening-1-a-conversation.js"></script><script src="scripts/opening-2-the-next-token.js"></script><script src="scripts/opening-3-where-the-inclinations-come-from.js"></script><script src="scripts/inference-why-the-bottlenecks-differ.js"></script>
 <script src="scripts/opening-4-text-becomes-numbers.js"></script>
 <script src="scripts/opening-5-learning-becomes-arithmetic.js"></script>
@@ -66,6 +70,7 @@
 <script src="scripts/learning-2-a-neuron-and-a-bend.js"></script>
 <script src="scripts/learning-3-the-backward-pass.js"></script>
 <script src="scripts/learning-4-many-layers.js"></script>
+<script src="scripts/tokens-1-merging-pairs.js"></script>
 <script src="home.js"></script>
 <script>PLAY.ready();</script>
 </body>
