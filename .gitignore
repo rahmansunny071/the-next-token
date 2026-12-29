@@ -1,3 +1,5 @@
 .DS_Store
 node_modules/
 __pycache__/
+# local run logs of the factory skill
+.factory/runs/

@@ -33,7 +33,8 @@ The two opening scenes play as one continuous story. The inference scene is a st
 - `widgets/kitchen.js` the chapter 7 formulas, and the dials to play with at the end of the cook and the porter.
 - `voice/` the recordings, and `lines.js` with the start time of each word
 - `tools/voice.py` records new or changed lines, and a listening model writes down what it hears so mistakes show; `tools/lines.js` lists the spoken lines
-- `tools/play.js` a robot viewer that opens each story, clicks nothing, and checks that it plays to its end (`npm i puppeteer-core`, then `node tools/play.js`).
+- `tools/play.js` a robot viewer that opens each story, clicks nothing, and checks that it plays to its end (`npm i --no-save puppeteer-core@24`, then `node tools/play.js`)
+- `tools/check.js` checks without a browser that every script parses, every spoken line is recorded and every file is there
 
 ## Putting it online
 
@@ -41,6 +42,17 @@ The folder is already a complete static site: `index.html` is at the top, every 
 To publish it, open the repository's Settings, then Pages, and choose "Deploy from a branch", `main`, `/ (root)`. The address will be `https://<account>.github.io/llm-playground/`.
 A published page can be read by anyone, even when the repository is private.
 
-## The plan
+## The plan, and how far it is
 
-The plan these samples follow: https://claude.ai/artifact/2z2Jsf9sJbFKUuV255i71V
+The work is planned and tracked as GitHub issues with [amplifactory](https://github.com/rahmansunny071/amplifactory).
+A **lane** is one place on the map or one part of the app: a parent issue whose sub-issues are done in order. GitHub shows a progress bar on each.
+
+- [All lanes](https://github.com/rahmansunny071/llm-playground/issues?q=is%3Aissue+label%3Alane), with their progress
+- [Waiting for you](https://github.com/rahmansunny071/llm-playground/issues?q=is%3Aopen+label%3Afactory%3Aneeds-maintainer), such as a script to mark up
+- `python3 .claude/skills/factory/scripts/queue.py` prints what is current in each lane and what can start
+
+In Claude Code or GitHub Copilot, say "run the factory" to take the next issue, "resume the factory" after you have answered on a pull request, or "brainstorm X into issues" to plan something new.
+A story stops twice for you: once with its script, before anything is drawn or recorded, and once to watch it before it is merged.
+`CLAUDE.md` holds the rules every agent follows here. `.github/workflows/ci.yml` checks each pull request.
+
+The plan these lanes come from: https://claude.ai/artifact/2z2Jsf9sJbFKUuV255i71V

@@ -2,10 +2,13 @@
 // npm i puppeteer-core, then: node tools/play.js            Set SHOTS=folder for pictures, REAL=1 for real speed.
 const puppeteer = require('puppeteer-core');
 const root = 'file://' + require('path').resolve(__dirname, '..') + '/';
+// every story on the home page, so a new one is tested as soon as it has a card
+const STORIES = [...require('fs').readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8').matchAll(/href="#([^"]+)"/g)].map(m => m[1]);
 (async () => {
-  const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
   let bad = 0;
-  for (const s of (process.env.ONLY || 'opening bottlenecks').split(' ')) {
+  const todo = process.env.ONLY ? process.env.ONLY.split(' ') : STORIES;
+  const watch = async s => {
+    const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
     const page = await browser.newPage(), errs = [];
     await page.setViewport({ width: 1200, height: 850 });
     page.on('pageerror', e => errs.push(String(e))); page.on('console', m => m.type() === 'error' && errs.push(m.text()));
@@ -20,7 +23,9 @@ const root = 'file://' + require('path').resolve(__dirname, '..') + '/';
     }
     console.log(s, ended ? 'ENDED' : 'STUCK', Math.round((Date.now() - t0) / 1000) + 's', 'scrolled to', Math.round(y), 'moved up', ups, 'newest below view', hidden, errs.length ? 'ERRORS ' + [...new Set(errs)].join(' | ') : 'no errors');
     if (!ended || errs.length || ups) bad++;
-    await page.close();
-  }
-  await browser.close(); process.exit(bad ? 1 : 0);
+    await browser.close();
+  };
+  // two at a time, each in its own browser: tabs in one browser slow each other down
+  await Promise.all([1, 2].map(async () => { while (todo.length) await watch(todo.shift()); }));
+  process.exit(bad ? 1 : 0);
 })();
