@@ -139,3 +139,30 @@ html{overflow-anchor:none}
 #gate{position:fixed;inset:59px 0 0 0;z-index:2;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 #gate button{font-size:26px;padding:18px 54px;border-radius:40px}#gate p{margin:0;font-size:20px;color:var(--mute)}
 @media(min-width:1101px){#gate{left:270px}}
+
+/* the home page: the opening, the strip of four stages, and the places each stage leads to */
+#home{max-width:1100px}
+.home .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
+.home .places{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
+.stage+.stage::before{content:"";position:absolute;top:38px;right:50%;width:calc(100% + 16px);height:7px;background:#f2b632}
+.stage .icon{width:84px;height:84px;position:relative;z-index:1}
+.home .stage h2{font-size:21px;margin:0;text-align:center}
+.home .under h2{font-size:21px;margin:22px 0 12px}
+.place{width:100%;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:14px;padding:14px}
+.s1 .place{border-top-color:#d9682b}.s2 .place{border-top-color:#7a4fa3}.s3 .place{border-top-color:#2d5fa8}
+.home .place h3{margin:0 0 4px;font-size:18px}
+.home .place p{font-size:15.5px}
+.home .place a.card{margin-top:12px;padding:12px 14px;background:#fff}
+.home .place a.card h4{margin:0 0 4px;font-size:17px}
+.home .place.empty{background:none;border:2px dashed #cbbf9f}
+.place.empty h3{color:var(--mute)}
+.soon,.finished{display:inline-block;margin-top:10px;font:600 13px system-ui,sans-serif}
+.soon{color:var(--mute)}.finished{color:var(--accent)}
+@media(max-width:1300px){.home .strip{grid-template-columns:repeat(2,1fr)}.stage:nth-child(3)::before{display:none}}
+@media(max-width:700px){
+  .home .strip,.home .places{grid-template-columns:1fr}
+  .home .strip{gap:26px}.stage+.stage::before{display:none}
+  .stage{display:grid;grid-template-columns:56px 1fr;column-gap:14px}.stage .icon{width:56px;height:56px}.home .stage h2{text-align:left}
+  .stage .place{grid-column:1/-1}
+}

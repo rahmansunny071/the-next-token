@@ -68,6 +68,7 @@
     return g;
   }
   film.strip = strip;
+  film.stage = (svg, i) => { S('circle', { r: 48, fill: [C.green, C.orange, C.purple, C.blue][i] }, svg); ICONS[i](svg); };   // one stage alone, for the home page
   film.things = { openBook, page, screen, into, tick };   // the later scenes draw with these too
 
   // ---- a person, and what shapes how they talk ----
