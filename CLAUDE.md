@@ -3,7 +3,7 @@
 An interactive, narrated way to learn LLMs: pretraining, post-training, inference, and the optimisations in all phases.
 Stories play and scroll by themselves, told by animated pictures with a recorded voice. The content comes from the chapters of `llm-fundamentals-lab`, a separate repository.
 It is a static site in plain JavaScript with no build step. `README.md` describes the files; the top of `engine.js` lists the script line formats.
-The plan behind it: https://claude.ai/artifact/2z2Jsf9sJbFKUuV255i71V (sections "The map" and "Build order"). It opens only for the maintainer; the lane issues carry what a builder needs.
+The plan behind it: https://claude.ai/artifact/2z2Jsf9sJbFKUuV255i71V (section "The map"). The order of the work is in the lane issues, not in that plan. It opens only for the maintainer; the lane issues carry what a builder needs.
 
 The work is planned and tracked with [amplifactory](https://github.com/rahmansunny071/amplifactory): the `factory` skill in `.claude/skills/`, at the release in `.claude/skills/factory/VERSION`. Don't edit the skill folders here; the `sync-root-factory` skill updates them.
 
