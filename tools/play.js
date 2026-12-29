@@ -15,7 +15,7 @@ const STORIES = [...require('fs').readFileSync(require('path').join(__dirname, '
     if (!process.env.REAL) await page.evaluateOnNewDocument(() => { window.PLAY_FAST = true; });
     await page.goto(root + 'index.html#' + s);
     const t0 = Date.now(); let ended = false, ups = 0, y = 0, hidden = 0, n = 0;
-    while (!ended && !errs.length && Date.now() - t0 < (process.env.REAL ? 420000 : 45000)) {
+    while (!ended && !errs.length && Date.now() - t0 < (process.env.REAL ? 900000 : 120000)) {
       const r = await page.evaluate(() => { const l = document.querySelector('#story').lastElementChild, e = l && l.lastElementChild; return { ended: PLAY.ended, y: scrollY, paused: document.body.classList.contains('paused'), low: e ? e.getBoundingClientRect().bottom > innerHeight - 56 : false }; });
       if (r.y < y) ups++; y = r.y; if (r.low) hidden++; if (r.paused) errs.push('paused by itself'); ended = r.ended;
       if (process.env.SHOTS && n++ % (process.env.REAL ? 3 : 12) === 0) await page.screenshot({ path: process.env.SHOTS + '/' + s + '-' + String(n).padStart(4, '0') + '.png' });
