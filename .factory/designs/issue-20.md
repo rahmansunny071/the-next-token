@@ -1,6 +1,6 @@
 # Script: Opening scene 3, where the inclinations come from (#20)
 
-For your markup. Nothing is drawn or recorded yet. Comment on any line, or edit it here.
+The maintainer gave the go on 2026-12-29, with no changes to the lines. The scene is drawn and recorded as written here.
 The last column gives the chapter file and the line in it: `ch03` is `ch03_pretraining.md`, `ch04` is `ch04_post_training.md`, `ch05` is `ch05_rl_alignment.md`, `ch07` is `ch07_inference.md`.
 "Yours" marks your own framing. "Joined" means that the words between the chapter's own phrases are mine. "Mine" means that the whole line is my wording.
 
@@ -34,7 +34,7 @@ Opens on: the first stage lit, and "What is the capital of France?" on its way t
 | # | Spoken line | What moves | Source |
 |---|---|---|---|
 | 7 | *Guess:* This model has only read. Give it "What is the capital of France?" What may it write next? (the answer / another question / either one) | The question enters the model. The story goes on after a few seconds, picked or not. | ch04 38, joined |
-| 8 | It may answer. It may equally continue with "What is the capital of Germany? What is the capital of Spain?", because on the web a question is very often followed by more questions. | "Paris." appears and steps aside. Then the two questions write themselves under the first, and the three become one list on a web page. | ch04 38 |
+| 8 | It may answer. It may equally continue with "What is the capital of Germany? What is the capital of Spain?", because on the web a question is very often followed by more questions. | "Paris." appears and steps aside. Then the two questions write themselves under the first, and the three become one list on a web page. "Paris." fades. | ch04 38 |
 | 9 | It is doing its job perfectly. Its job is the wrong one. | A tick on "what comes next?". Then a person waiting for a reply gets the list of questions. | ch04 38 |
 | 10 | GPT-2 small is a model like this. It was only pretrained. | The model gets its name plate, "GPT-2 small". | ch04 153, joined |
 
@@ -53,7 +53,7 @@ Opens on: the third stage lighting up, and two answers to "Explain what a mutex 
 
 | # | Spoken line | What moves | Source |
 |---|---|---|---|
-| 15 | Its answers are now as good as its demonstrations, and no better. Nothing so far has told it that one answer is better than another. | The two answers write themselves. A: "A mutex is a lock that lets only one thread at a time into a section of code." B: "A mutex is a kind of variable used in programs." | ch05 42, 153, 154, joined |
+| 15 | Its answers are now as good as its demonstrations, and no better. Nothing so far has told it that one answer is better than another. | The two answers write themselves, labelled A and B. A: "A mutex is a lock that lets only one thread at a time into a section of code." B: "A mutex is a kind of variable used in programs." | ch05 42, 153, 154, joined |
 | 16 | A person shown the two answers can say which is better in a few seconds. | A person looks at both and picks A. | ch05 44, 155 |
 | 17 | With many judgements like this, the model is trained again, so that better answers become more likely and worse ones less likely. | Many picks flow into the model. The bar beside A grows and the bar beside B shrinks. | ch05 44, 555, joined |
 
