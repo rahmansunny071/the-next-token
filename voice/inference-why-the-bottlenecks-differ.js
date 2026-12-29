@@ -1,6 +1,6 @@
-window.VOICE={
+window.VOICE=Object.assign(window.VOICE||{},{
 "Guide|Last time, one request became a prefill pass, and then one decode step for each further token.": {
-"id": "524d39ee1a",
+"id": "inference-why-the-bottlenecks-differ/524d39ee1a",
 "d": 6.06,
 "s": [
 0.0,
@@ -23,7 +23,7 @@ window.VOICE={
 ]
 },
 "Asker|Which phase produces the first output token?": {
-"id": "9b6a4ddea3",
+"id": "inference-why-the-bottlenecks-differ/9b6a4ddea3",
 "d": 3.05,
 "s": [
 0.0,
@@ -36,7 +36,7 @@ window.VOICE={
 ]
 },
 "Guide|An accelerator does two things. It performs arithmetic, and it fetches the numbers to do arithmetic on from its memory. Each has its own maximum rate.": {
-"id": "864c2a960e",
+"id": "inference-why-the-bottlenecks-differ/864c2a960e",
 "d": 9.37,
 "s": [
 0.0,
@@ -68,7 +68,7 @@ window.VOICE={
 ]
 },
 "Guide|Picture a cook and a porter. The cook is the arithmetic. The porter carries ingredients from the store room, one tray at a time.": {
-"id": "b670d59a43",
+"id": "inference-why-the-bottlenecks-differ/b670d59a43",
 "d": 7.77,
 "s": [
 0.0,
@@ -98,7 +98,7 @@ window.VOICE={
 ]
 },
 "Guide|The cook does not wait for the whole store room to arrive. The cook chops each tray while the porter goes back for the next. So a step takes about as long as the slower of the two.": {
-"id": "17b5029c11",
+"id": "inference-why-the-bottlenecks-differ/17b5029c11",
 "d": 10.28,
 "s": [
 0.0,
@@ -142,7 +142,7 @@ window.VOICE={
 ]
 },
 "Asker|You swap in a chip with twice the compute and the same bandwidth. One decode step for one request now produces tokens...": {
-"id": "d82a640225",
+"id": "inference-why-the-bottlenecks-differ/d82a640225",
 "d": 8.49,
 "s": [
 0.0,
@@ -170,7 +170,7 @@ window.VOICE={
 ]
 },
 "Guide|Let us try it and look. This is GPT-2 small on the reference accelerator: one decode step, one request, one new token.": {
-"id": "a030f53a6a",
+"id": "inference-why-the-bottlenecks-differ/a030f53a6a",
 "d": 8.81,
 "s": [
 0.0,
@@ -198,7 +198,7 @@ window.VOICE={
 ]
 },
 "Guide|The cook finished after 0.0006 milliseconds. The step took 0.083. The cook was idle and the porter was the limit.": {
-"id": "d542cc8bd3",
+"id": "inference-why-the-bottlenecks-differ/d542cc8bd3",
 "d": 9.69,
 "s": [
 0.0,
@@ -224,7 +224,7 @@ window.VOICE={
 ]
 },
 "Guide|Now give the cook twice the compute.": {
-"id": "e5a7d5b90e",
+"id": "inference-why-the-bottlenecks-differ/e5a7d5b90e",
 "d": 1.94,
 "s": [
 0.0,
@@ -237,7 +237,7 @@ window.VOICE={
 ]
 },
 "Guide|The step time did not move. A cook who can chop a hundred onions a minute is no use if the porter brings one onion a minute.": {
-"id": "ccd96f7c02",
+"id": "inference-why-the-bottlenecks-differ/ccd96f7c02",
 "d": 7.77,
 "s": [
 0.0,
@@ -270,7 +270,7 @@ window.VOICE={
 ]
 },
 "Guide|Now put more tokens in the pass. The weights are still read once, and the cook has more to do on each tray.": {
-"id": "2f7c90c847",
+"id": "inference-why-the-bottlenecks-differ/2f7c90c847",
 "d": 5.99,
 "s": [
 0.0,
@@ -299,7 +299,7 @@ window.VOICE={
 ]
 },
 "Guide|With enough prompt tokens in the pass, the cook becomes the limit. That is why prefill, which processes a whole prompt in one pass, is limited by compute.": {
-"id": "1ee1d2033c",
+"id": "inference-why-the-bottlenecks-differ/1ee1d2033c",
 "d": 9.62,
 "s": [
 0.0,
@@ -333,7 +333,7 @@ window.VOICE={
 ]
 },
 "Guide|Faster arithmetic does not buy faster decode. The number to compare on a specification sheet is bytes per second, not FLOPs.": {
-"id": "efa6faa327",
+"id": "inference-why-the-bottlenecks-differ/efa6faa327",
 "d": 8.09,
 "s": [
 0.0,
@@ -360,7 +360,7 @@ window.VOICE={
 ]
 },
 "Asker|Show that a decode step for one request in 16 bits has intensity exactly 1. What does that say about buying a chip with faster arithmetic?": {
-"id": "058032b147",
+"id": "inference-why-the-bottlenecks-differ/058032b147",
 "d": 10.07,
 "s": [
 0.0,
@@ -392,7 +392,7 @@ window.VOICE={
 ]
 },
 "Guide|Every weight is read once, 2 bytes, and used for one multiply and one add, 2 FLOPs. So the intensity is 2N FLOPs over 2N bytes, which is 1 FLOP per byte. Against a ridge point of 133, the arithmetic units are idle more than 99% of the time, so a chip with twice the compute and the same bandwidth produces tokens at the same rate.": {
-"id": "450b9961fe",
+"id": "inference-why-the-bottlenecks-differ/450b9961fe",
 "d": 23.79,
 "s": [
 0.0,
@@ -464,7 +464,7 @@ window.VOICE={
 ]
 },
 "Guide|Every decode step reads all the weights. What stops it from also redoing every earlier token?": {
-"id": "2a89a81c44",
+"id": "inference-why-the-bottlenecks-differ/2a89a81c44",
 "d": 5.76,
 "s": [
 0.0,
@@ -486,7 +486,7 @@ window.VOICE={
 ]
 },
 "Guide|A cache does. The keys and values of the earlier tokens are saved, and each later step reads them. It does not compute them again.": {
-"id": "1044075445",
+"id": "inference-why-the-bottlenecks-differ/1044075445",
 "d": 8.53,
 "s": [
 0.0,
@@ -517,7 +517,7 @@ window.VOICE={
 ]
 },
 "Guide|Now several requests arrive together. Each one is an order ticket, and each decode step makes one token for every ticket.": {
-"id": "de7cc33d0e",
+"id": "inference-why-the-bottlenecks-differ/de7cc33d0e",
 "d": 7.64,
 "s": [
 0.0,
@@ -544,7 +544,7 @@ window.VOICE={
 ]
 },
 "Guide|There is still one porter. The porter is the memory bandwidth, and all the requests share it.": {
-"id": "9b06ae3018",
+"id": "inference-why-the-bottlenecks-differ/9b06ae3018",
 "d": 5.21,
 "s": [
 0.0,
@@ -567,7 +567,7 @@ window.VOICE={
 ]
 },
 "Guide|The weights are carried once per step, and every order uses them.": {
-"id": "a05ea0e617",
+"id": "inference-why-the-bottlenecks-differ/a05ea0e617",
 "d": 3.56,
 "s": [
 0.0,
@@ -585,7 +585,7 @@ window.VOICE={
 ]
 },
 "Guide|But each order also has a box of its own: its cache. It is of no use to any other order.": {
-"id": "2679d1cf03",
+"id": "inference-why-the-bottlenecks-differ/2679d1cf03",
 "d": 5.93,
 "s": [
 0.0,
@@ -612,7 +612,7 @@ window.VOICE={
 ]
 },
 "Guide|So the load grows with every order. In GPT-2 small, with 1,024 tokens of context each, one request reads 287 megabytes per step. Thirty-two requests read 1,457.": {
-"id": "1c2e011bb4",
+"id": "inference-why-the-bottlenecks-differ/1c2e011bb4",
 "d": 15.74,
 "s": [
 0.0,
@@ -645,7 +645,7 @@ window.VOICE={
 ]
 },
 "Guide|The step takes about five times longer, but it makes 32 tokens instead of 1. The machine does 6.3 times the work.": {
-"id": "c3ad19eb59",
+"id": "inference-why-the-bottlenecks-differ/c3ad19eb59",
 "d": 7.64,
 "s": [
 0.0,
@@ -673,7 +673,7 @@ window.VOICE={
 ]
 },
 "Guide|And the cook is still waiting. In decode the porter stays the limit, because every order brings its own cache to carry.": {
-"id": "f7ace7bb26",
+"id": "inference-why-the-bottlenecks-differ/f7ace7bb26",
 "d": 6.83,
 "s": [
 0.0,
@@ -701,7 +701,7 @@ window.VOICE={
 ]
 },
 "Guide|Each cache grows with every token of context. How big does it get, and what can make it smaller?": {
-"id": "7dcdcae01c",
+"id": "inference-why-the-bottlenecks-differ/7dcdcae01c",
 "d": 5.76,
 "s": [
 0.0,
@@ -724,476 +724,5 @@ window.VOICE={
 5.22,
 5.38
 ]
-},
-"Guide|You have done this many times. You type a message, and a reply appears.": {
-"id": "2805f9b10c",
-"d": 4.5,
-"s": [
-0.0,
-0.18,
-0.42,
-0.66,
-0.9,
-1.2,
-1.94,
-2.12,
-2.42,
-2.6,
-3.25,
-3.49,
-3.67,
-4.08
-]
-},
-"Guide|The reply did not arrive all at once. It was sent to you as it was produced.": {
-"id": "9d044861f6",
-"d": 4.48,
-"s": [
-0.0,
-0.17,
-0.57,
-0.8,
-1.03,
-1.38,
-1.55,
-1.72,
-2.39,
-2.56,
-2.78,
-3.07,
-3.24,
-3.41,
-3.58,
-3.75,
-3.97
-]
-},
-"Guide|Your second message did not say the word capital. The reply used the first exchange.": {
-"id": "4e23dd9bb8",
-"d": 5.31,
-"s": [
-0.0,
-0.25,
-0.69,
-1.14,
-1.39,
-1.64,
-1.89,
-2.08,
-2.33,
-3.22,
-3.4,
-3.82,
-4.12,
-4.3,
-4.6
-]
-},
-"Guide|People ask a follow-up, correct the assistant, or refer back to something said earlier. A conversation with several exchanges is multi-turn.": {
-"id": "e1b5eafb3f",
-"d": 8.98,
-"s": [
-0.0,
-0.39,
-0.64,
-0.84,
-1.61,
-2.06,
-2.25,
-3.08,
-3.28,
-3.6,
-3.86,
-4.05,
-4.5,
-4.76,
-5.46,
-5.66,
-6.46,
-6.72,
-7.19,
-8.05,
-8.25
-]
-},
-"Asker|How do you go from typing a message to getting a response?": {
-"id": "bbad5bb672",
-"d": 3.52,
-"s": [
-0.0,
-0.25,
-0.43,
-0.62,
-0.86,
-1.17,
-1.61,
-1.79,
-2.22,
-2.41,
-2.78,
-2.96
-]
-},
-"Guide|The reply appeared piece by piece. What is one piece, and how is it chosen?": {
-"id": "6d40768e9d",
-"d": 4.54,
-"s": [
-0.0,
-0.2,
-0.66,
-1.06,
-1.32,
-1.59,
-2.24,
-2.46,
-2.62,
-2.84,
-3.28,
-3.5,
-3.72,
-3.89,
-4.05
-]
-},
-"Guide|Here is another message.": {
-"id": "f36203d97d",
-"d": 1.47,
-"s": [
-0.0,
-0.28,
-0.49,
-0.91
-]
-},
-"Guide|Now the same reply again, slowed down.": {
-"id": "0866dfcada",
-"d": 2.43,
-"s": [
-0.0,
-0.24,
-0.43,
-0.73,
-1.16,
-1.7,
-2.07
-]
-},
-"Guide|The reply came out one token at a time. Each piece in a box is one token.": {
-"id": "dd9d4fb05b",
-"d": 4.84,
-"s": [
-0.0,
-0.17,
-0.56,
-0.85,
-1.07,
-1.3,
-1.69,
-1.86,
-2.03,
-2.69,
-2.94,
-3.19,
-3.39,
-3.58,
-3.89,
-4.08,
-4.34
-]
-},
-"Guide|Before each token, the model gave a probability to every entry in its vocabulary. In GPT-2 small that is a list of 50,257 probabilities, adding up to 1.": {
-"id": "e65988937d",
-"d": 12.74,
-"s": [
-0.0,
-0.37,
-0.62,
-1.3,
-1.48,
-1.85,
-2.16,
-2.35,
-3.09,
-3.27,
-3.58,
-3.95,
-4.14,
-4.38,
-5.57,
-5.77,
-6.51,
-6.85,
-7.12,
-7.33,
-7.53,
-7.87,
-8.07,
-10.5,
-11.65,
-11.99,
-12.2,
-12.4
-]
-},
-"Guide|Having read the prompt, the model gave \"Use\" a 40% chance of coming next. Then \"a\", 90%. Then \"mutex\", 20%.": {
-"id": "e6e7e5f360",
-"d": 8.98,
-"s": [
-0.0,
-0.35,
-0.59,
-0.76,
-1.41,
-1.59,
-1.94,
-2.23,
-2.59,
-2.76,
-3.53,
-3.88,
-4.06,
-4.41,
-5.14,
-5.37,
-5.89,
-7.08,
-7.31,
-8.12
-]
-},
-"Asker|\"mutex\" had a 20% chance. If you send the same message again, the third token will be...": {
-"id": "c07f67d0c5",
-"d": 6.63,
-"s": [
-0.0,
-0.62,
-0.86,
-1.05,
-1.91,
-2.67,
-2.87,
-3.07,
-3.41,
-3.61,
-3.94,
-4.42,
-5.02,
-5.22,
-5.49,
-5.96,
-6.23
-]
-},
-"Guide|Here is how the third token is picked. Lay the probabilities end to end on a line from 0 to 1. Mutex owns 0 to 0.20, lock owns 0.20 to 0.70, and thread owns 0.70 to 1. Then take a random number between 0 and 1.": {
-"id": "a361549c1f",
-"d": 18.41,
-"s": [
-0.0,
-0.25,
-0.43,
-0.68,
-0.87,
-1.12,
-1.55,
-1.74,
-2.43,
-2.69,
-2.88,
-3.7,
-3.95,
-4.14,
-4.39,
-4.58,
-4.77,
-5.09,
-5.41,
-5.85,
-6.04,
-6.68,
-7.19,
-7.51,
-7.95,
-8.15,
-9.42,
-9.68,
-10.0,
-11.02,
-11.21,
-12.68,
-12.93,
-13.25,
-13.57,
-14.79,
-14.98,
-15.62,
-15.85,
-16.14,
-16.31,
-16.72,
-17.07,
-17.48,
-17.89,
-18.12
-]
-},
-"Guide|The random number was 0.15. It fell in the stretch of mutex, so mutex was picked. Draw again, and another number can fall in another stretch.": {
-"id": "92ebbdcb7a",
-"d": 9.51,
-"s": [
-0.0,
-0.18,
-0.6,
-0.96,
-1.2,
-2.9,
-3.06,
-3.28,
-3.44,
-3.6,
-3.98,
-4.14,
-4.79,
-5.0,
-5.43,
-5.65,
-6.29,
-6.53,
-7.07,
-7.31,
-7.67,
-8.02,
-8.26,
-8.5,
-8.68,
-9.04
-]
-},
-"Guide|So the same prompt can give a different answer each time.": {
-"id": "175bfcd248",
-"d": 3.03,
-"s": [
-0.0,
-0.23,
-0.4,
-0.69,
-1.09,
-1.31,
-1.54,
-1.71,
-2.17,
-2.46,
-2.69
-]
-},
-"Guide|The model only ever answers one question: what comes next? The probability of a whole text is its next-token predictions multiplied together.": {
-"id": "d011fe1b80",
-"d": 9.13,
-"s": [
-0.0,
-0.19,
-0.57,
-0.94,
-1.2,
-1.57,
-1.82,
-2.64,
-2.89,
-3.21,
-3.97,
-4.16,
-4.92,
-5.12,
-5.31,
-5.63,
-6.01,
-6.2,
-6.45,
-7.22,
-7.92,
-8.62
-]
-},
-"Asker|Where do these probabilities come from?": {
-"id": "9c58ea2739",
-"d": 2.3,
-"s": [
-0.0,
-0.27,
-0.47,
-0.75,
-1.63,
-1.9
-]
-},
-"Guide|The model had a probability ready for every token. Nothing so far says how it got them.": {
-"id": "d067860e78",
-"d": 5.44,
-"s": [
-0.0,
-0.18,
-0.54,
-0.78,
-0.96,
-1.67,
-1.97,
-2.21,
-2.51,
-3.31,
-3.68,
-3.93,
-4.19,
-4.44,
-4.69,
-4.88,
-5.13
-]
-},
-"Asker|Why does the model never need a table of every possible text?": {
-"id": "61a3790ace",
-"d": 4.2,
-"s": [
-0.0,
-0.28,
-0.57,
-0.78,
-1.21,
-1.57,
-1.85,
-2.07,
-2.56,
-2.78,
-3.13,
-3.7
-]
-},
-"Guide|It only has to answer \"what comes next?\" once for each token. The probability of the whole text is those next-token predictions multiplied together.": {
-"id": "3c3da6d2a4",
-"d": 9.54,
-"s": [
-0.0,
-0.19,
-0.58,
-0.83,
-1.02,
-1.34,
-1.66,
-1.98,
-2.5,
-2.82,
-3.07,
-3.33,
-4.16,
-4.36,
-5.14,
-5.34,
-5.54,
-5.86,
-6.26,
-6.45,
-6.78,
-7.57,
-8.29,
-9.01
-]
 }
-};
+});
