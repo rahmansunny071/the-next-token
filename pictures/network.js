@@ -198,4 +198,6 @@
     a.oninput = b.oninput = draw; sw.onclick = () => { relu = !relu; draw(); sw.blur(); }; draw();
     return { async play() { p.caption.parentNode.style.marginBottom = p.caption.style.minHeight = '0'; p.caption.innerHTML = '<p>Move the two inputs. Click the button to take the bend away.</p>'; PLAY.follow(); await wait(5000); } };
   });
+  // for the scenes that run the small network again
+  PLAY.film.net = { network, unit, link, bendBox, layerBar, pulse, show, num, color, NET, WIDE, BOLD };
 })();
