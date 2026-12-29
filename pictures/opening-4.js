@@ -32,6 +32,7 @@
     const back = G(svg), at = [-138, -88, -26, 24, 62, 118, 166], ls = LETTERS.map((_, i) => { const g = letter(back, 460 + at[i] * 1.3, 210, i, 1.9); g.box.setAttribute('opacity', 0); return g; }), front = G(svg), drop = async (i, ms) => { const b = byte(front, X(i), 230, i); b.setAttribute('opacity', 0); S('path', { d: 'M' + X(i) + ' 252 V300', stroke: '#cbbf9f', 'stroke-width': 4 }, back); await all([fade(hide(b), 1, 200), fly(b, X(i), 335, ms || 450)]); };
     return {
       apart: () => all(ls.map((g, i) => all([fly(g, X(i), 200, 900, { s: 1.12 }), fade(hide(g.box), 1, 900)]))),
+      async range() { const g = hide(G(front)); S('rect', { x: X(0) - 38, y: 455, width: X(6) - X(0) + 76, height: 16, rx: 8, fill: C.dark }, g); T(g, X(0) - 26, 500, '0', 22, C.mute); T(g, X(6) + 18, 500, '255', 22, C.mute); const dot = S('circle', { cy: 463, r: 14, fill: C.gold }, g), w = X(6) - X(0) + 76, go = k => dot.setAttribute('cx', X(0) - 38 + w * k); go(0); await fade(g, 1, 300); await tween(1800, go); await fade(dot, 0, 300); },
       number: (n, i) => drop(+i),
       async rest() { for (const i of [4, 5, 6]) await drop(i, 300); const f = hide(S('rect', { x: X(0) - 56, y: 297, width: X(6) - X(0) + 112, height: 76, rx: 18, fill: 'none', stroke: C.gold, 'stroke-width': 5 }, front)); T(front, 480, 420, 'a list of bytes', 24, C.mute); await fade(f, 1, 400); await wait(500); },
     };
@@ -39,12 +40,12 @@
 
   // ---- bytes that belong together close up into one token, and each token gets an id ----
   picture('pieces', (p, svg) => {
-    const back = G(svg), cols = LETTERS.map((_, i) => { const g = G(back, X(i), 0); letter(g, 0, 90, i, 0.72); byte(g, 0, 150, i); return g; }), front = G(svg), mid = [285, 625]; let boxes = [];
-    const frame = i => hide(S('rect', { x: mid[i] - [130, 168][i], y: 52, width: [260, 336][i], height: 132, rx: 20, fill: 'none', stroke: [C.green, C.orange][i], 'stroke-width': 5 }, front));
+    const up = G(svg, 0, 130), back = G(up), cols = LETTERS.map((_, i) => { const g = G(back, X(i), 0); letter(g, 0, 90, i, 0.72); byte(g, 0, 150, i); return g; }), marks = G(up), front = G(svg), mid = [285, 625]; let boxes = [];
+    const frame = i => hide(S('rect', { x: mid[i] - [130, 168][i], y: 52, width: [260, 336][i], height: 132, rx: 20, fill: 'none', stroke: [C.green, C.orange][i], 'stroke-width': 5 }, marks));
     return {
       long: () => all(cols.map((g, i) => fly(g, 480 + (i - 3) * 128, 0, 900))),
       async merge() { await all(cols.map((g, i) => fly(g, i < 3 ? mid[0] + (i - 1) * 80 : mid[1] + (i - 4.5) * 80, 0, 900))); await all([frame(0), frame(1)].map(f => fade(f, 1, 400))); },
-      async tokens() { for (const i of [0, 1]) { const c = chip(front, mid[i], 212, 'token', { fill: C.paper, stroke: [C.green, C.orange][i], size: 20 }); await pop(c, 300); } },
+      async tokens() { await fly(up, 0, 0, 500); for (const i of [0, 1]) { const c = chip(front, mid[i], 212, 'token', { fill: C.paper, stroke: [C.green, C.orange][i], size: 20 }); await pop(c, 300); } },
       async ids() { boxes = [idBox(front, mid[0], 390, 'the', 0), idBox(front, mid[1], 390, 'cat', 1)]; for (const [i, b] of boxes.entries()) { hide(b); } for (const [i, b] of boxes.entries()) { S('path', { d: 'M' + mid[i] + ' 240 V340 m-11 -13 l11 13 l11 -13', fill: 'none', stroke: [C.green, C.orange][i], 'stroke-width': 5 }, front); await pop(b); await wait(700); } },
       async name() { const c = chip(front, 455, 295, 'tokenization', { fill: C.gold, size: 27 }); await pop(c); },
       async lockers() { await all([['the', 0], ['cat', 1]].map(([t, i]) => { const g = locker(front, mid[i], 425, t, i); return pop(hide(g), 600); })); await wait(600); },

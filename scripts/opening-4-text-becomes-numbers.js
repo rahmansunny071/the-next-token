@@ -15,6 +15,7 @@ Guide: So text has to become a list of numbers, and at the far end a list of num
 topic: Every letter is stored as numbers
 > picture | bytes
 ~ apart | @letter
+~ range | @0
 Guide: Take "the cat". Every letter is stored in a computer as one or more bytes, numbers from 0 to 255.
 ~ number | 116 | 0 | @116
 ~ number | 104 | 1 | @104

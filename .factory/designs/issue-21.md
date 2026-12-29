@@ -1,6 +1,6 @@
 # Script: Opening scene 4, text becomes numbers (#21)
 
-For your markup. Nothing is drawn or recorded yet. Comment on any line, or edit it here.
+The script as built. The maintainer said to go ahead without a stop for markup.
 The last column gives the line in `ch01_tokenization.md`.
 "Joined" means that the words between the chapter's own phrases are mine. "Mine" means that the whole line is my wording.
 
@@ -23,7 +23,7 @@ Opens on: "the cat" in large letters, with the space drawn as an empty box.
 
 | # | Spoken line | What moves | Chapter |
 |---|---|---|---|
-| 3 | Take "the cat". Every letter is stored in a computer as one or more bytes, numbers from 0 to 255. | The letters move apart, each into its own box. | 73, 78, joined |
+| 3 | Take "the cat". Every letter is stored in a computer as one or more bytes, numbers from 0 to 255. | The letters move apart, each into its own box. A dot runs along a line from 0 to 255. | 73, 78, joined |
 | 4 | "t" is 116, "h" is 104, "e" is 101, and a space is 32. | Under each box its number drops into place as it is said. | 79 |
 | 5 | So "the cat" is this list of bytes. | The other numbers drop in: 116, 104, 101, 32, 99, 97, 116. | 74, joined |
 
