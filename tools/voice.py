@@ -25,6 +25,7 @@ SAY = [
   (r'\bbf16\b',                   'B F sixteen',      r'\bbf ?16\b',                            'The weights are stored in bf16 here.'),
   (r'\btop-p\b',                  'top P',            r'\btop[- ]?p\b',                         'Sampling with top-p keeps the most likely tokens.'),
   (r'\btop-k\b',                  'top K',            r'\btop[- ]?k\b',                         'Sampling with top-k keeps the most likely tokens.'),
+  (r'\b[Tt]oo small\b',           'too small',        r'\btwo small\b',                          'Too small wastes steps.'),
   (r'\bpass\^k\b',                'pass hat K',       r'\bpass[- ]hat[- ]k\b',                  'The second measure is pass^k for the agent.'),
   (r'\bpass@k\b',                 'pass at K',        r'\bpass(?:ed)? at K\b',                  'The first measure is pass@k for the agent.'),
 ]
