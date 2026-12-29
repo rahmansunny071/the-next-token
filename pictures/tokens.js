@@ -32,6 +32,8 @@
   // An entry of the vocabulary: an id and what it stands for.
   function entry(par, x, y, id, t, size) { const g = G(par, x, y), n = T(g, 0, size * 0.35, id + ' =', size, C.ink, BOLD), w = n.getComputedTextLength(), b = sym(g, 0, 0, t, size * 1.05), all = w + 10 + b.w; n.setAttribute('x', -all / 2 + w / 2); put(b, all / 2 - b.w / 2, 0); g.w = all; return g; }
 
+  PLAY.film.tokens = { sym, strip };                                      // used again by table.js
+
   // ---- "the cat in the hat": two merges ----
   picture('neighbours', (p, svg) => {
     const s = strip(svg, 480, 190, [...'the cat in the hat'], { size: 34, gap: 13 }), under = G(svg), low = G(svg); let n = 0;
