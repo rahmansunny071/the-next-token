@@ -10,12 +10,13 @@ Scroll up, press the space bar or press Pause and it waits. The questions carry 
 
 ## The samples
 
-The two opening scenes play as one continuous story. The other scenes are stories of their own.
+The three opening scenes play as one continuous story. The other scenes are stories of their own.
 
 | Sample | What it shows | Taken from |
 | --- | --- | --- |
 | Opening, scene 1: A conversation | A message typed and sent, a reply that streams in, a conversation across three exchanges | Chapter 4, "Single-turn and multi-turn data"; chapter 7, "The whole path of a request" |
 | Opening, scene 2: The next token | The stream slowed down to one token and its probability; drawing the third token on a line from 0 to 1; the reply's probability as a product | Chapter 3, section 1; chapter 5, sections 2.2 and 2.3; chapter 7, section 8 |
+| Opening, scene 3: Where the inclinations come from | People are shaped by what they read; then a strip of four stages: reading (pretraining), carrying out tasks, feedback, deployed. A model that has only read continues a question with more questions | Chapter 3, "The question"; chapter 4, "The question" and section 2; chapter 5, "The question" and sections 1.2 and 3.1; chapter 7, "The whole path of a request". The book-reading analogy and the four stages are the maintainer's own framing |
 | How anything learns: The learning rate | One weight in a bowl, stepping at a learning rate of 0.1, 0.45, 0.9 and 1.1; a steeper bowl; who chooses the learning rate. At the end, a dial to turn | Chapter 0, section 4 |
 | Inference: Why the bottlenecks differ | The cook and the porter; one weight at a time; what the cache saves; then 32 requests sharing one porter, with one box of cache for each. At the end, dials for the number of requests, tokens per request, compute and memory bandwidth, in decode or prefill | Chapter 7, the overview and sections 2, 3 and 5 |
 
@@ -31,7 +32,7 @@ The two opening scenes play as one continuous story. The other scenes are storie
 
 - `scripts/` one file per scene. The scene is plain text inside the file: read and mark these up.
 - `engine.js` plays a script. The line formats are listed at its top.
-- `pictures/` the animated pictures: `film.js` is the drawing kit, `opening.js`, `learning.js` and `bottlenecks.js` draw the stories. A line starting with `~` in a scene script plays a picture's action at a chosen word.
+- `pictures/` the animated pictures: `film.js` is the drawing kit, `opening.js`, `opening-3.js`, `learning.js` and `bottlenecks.js` draw the stories. `opening-3.js` also holds the strip of four stages, as `PLAY.film.strip`. A line starting with `~` in a scene script plays a picture's action at a chosen word.
 - `widgets/kitchen.js` the chapter 7 formulas, and the dials to play with at the end of the cook and the porter.
 - `voice/` the recordings, in one folder for each scene, and `<scene>.js` with the start time of each word. `index.html` loads that file, so a new scene needs a line there
 - `tools/voice.py` records new or changed lines (see "Recording the voice"), and `tools/voice_test.py` tests how it judges a take; `tools/lines.js` lists the spoken lines

@@ -9,7 +9,7 @@
 <nav id="outline" aria-label="Outline"></nav>
 <main id="home" class="home">
   <p>Pick an animated story. It plays and scrolls by itself. Scroll back up, or press the space bar, and it waits for you. Click any topic in the outline to jump to it.</p>
-  <a class="card" href="#opening" data-name="The opening" data-story="opening-1-a-conversation opening-2-the-next-token"><span class="kind">The opening</span><h2>A conversation, then the next token</h2><p>A conversation plays out, then slows down until one token and its probability are visible.</p></a>
+  <a class="card" href="#opening" data-name="The opening" data-story="opening-1-a-conversation opening-2-the-next-token opening-3-where-the-inclinations-come-from"><span class="kind">The opening</span><h2>A conversation, the next token, and where it comes from</h2><p>A conversation plays out, slows down until one token and its probability are visible, then shows how reading, tasks and feedback shape a model.</p></a>
   <a class="card" href="#learning" data-name="How anything learns" data-story="learning-1-the-learning-rate"><span class="kind">How anything learns</span><h2>The learning rate</h2><p>One weight in a bowl takes its steps: too small, nearly the best, and so large that it climbs out. At the end the dial is yours.</p></a>
   <a class="card" href="#bottlenecks" data-name="Inference: why the bottlenecks differ" data-story="inference-why-the-bottlenecks-differ"><span class="kind">Inference</span><h2>Why the bottlenecks differ</h2><p>Watch the cook wait for the porter, and the porter wait for the cook. At the end the dials are yours.</p></a>
   <p class="mute">The narration is recorded with Kokoro, an open voice model.</p>
@@ -17,10 +17,12 @@
 <main id="story"></main>
 <div id="bar"><span class="src" id="src"></span><button id="doorBtn" hidden>Show the math</button><button id="pause" class="primary">Pause</button></div>
 <aside id="door"></aside>
-<script src="voice/inference-why-the-bottlenecks-differ.js"></script><script src="voice/learning-1-the-learning-rate.js"></script><script src="voice/opening-1-a-conversation.js"></script><script src="voice/opening-2-the-next-token.js"></script>
+<script src="voice/inference-why-the-bottlenecks-differ.js"></script><script src="voice/opening-1-a-conversation.js"></script><script src="voice/opening-2-the-next-token.js"></script><script src="voice/opening-3-where-the-inclinations-come-from.js"></script>
+<script src="voice/learning-1-the-learning-rate.js"></script>
 <script src="engine.js"></script>
-<script src="widgets/kitchen.js"></script><script src="pictures/film.js"></script><script src="pictures/opening.js"></script><script src="pictures/bottlenecks.js"></script><script src="pictures/learning.js"></script>
-<script src="scripts/opening-1-a-conversation.js"></script><script src="scripts/opening-2-the-next-token.js"></script><script src="scripts/inference-why-the-bottlenecks-differ.js"></script>
+<script src="widgets/kitchen.js"></script><script src="pictures/film.js"></script><script src="pictures/opening.js"></script><script src="pictures/opening-3.js"></script><script src="pictures/bottlenecks.js"></script>
+<script src="pictures/learning.js"></script>
+<script src="scripts/opening-1-a-conversation.js"></script><script src="scripts/opening-2-the-next-token.js"></script><script src="scripts/opening-3-where-the-inclinations-come-from.js"></script><script src="scripts/inference-why-the-bottlenecks-differ.js"></script>
 <script src="scripts/learning-1-the-learning-rate.js"></script>
 <script>PLAY.ready();</script>
 </body>
