@@ -1,4 +1,4 @@
-# LLM playground
+# The Next Token
 
 First samples of the interactive, narrated way to learn LLMs from the `llm-fundamentals-lab` chapters.
 Open `index.html` in a browser. No server and no install are needed.
@@ -89,7 +89,7 @@ It does not see numbers that `pictures/` and `widgets/` draw or compute on their
 ## Putting it online
 
 The folder is already a complete static site: `index.html` is at the top, every path is relative, and `.nojekyll` tells GitHub Pages to serve the files as they are.
-To publish it, open the repository's Settings, then Pages, and choose "Deploy from a branch", `main`, `/ (root)`. The address will be `https://<account>.github.io/llm-playground/`.
+To publish it, open the repository's Settings, then Pages, and choose "Deploy from a branch", `main`, `/ (root)`. The address will be `https://<account>.github.io/the-next-token/`.
 A published page can be read by anyone, even when the repository is private.
 
 ## The plan, and how far it is
@@ -97,8 +97,8 @@ A published page can be read by anyone, even when the repository is private.
 The work is planned and tracked as GitHub issues with [amplifactory](https://github.com/rahmansunny071/amplifactory).
 A **lane** is one place on the map or one part of the app: a parent issue whose sub-issues are done in order. GitHub shows a progress bar on each.
 
-- [All lanes](https://github.com/rahmansunny071/llm-playground/issues?q=is%3Aissue+label%3Alane), with their progress
-- [Waiting for you](https://github.com/rahmansunny071/llm-playground/issues?q=is%3Aopen+label%3Afactory%3Aneeds-maintainer), such as a script to mark up
+- [All lanes](https://github.com/rahmansunny071/the-next-token/issues?q=is%3Aissue+label%3Alane), with their progress
+- [Waiting for you](https://github.com/rahmansunny071/the-next-token/issues?q=is%3Aopen+label%3Afactory%3Aneeds-maintainer), such as a script to mark up
 - `python3 .claude/skills/factory/scripts/queue.py` prints what is current in each lane and what can start
 
 In Claude Code or GitHub Copilot, say "run the factory" to take the next issue, "resume the factory" after you have answered on a pull request, or "brainstorm X into issues" to plan something new.
