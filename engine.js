@@ -89,7 +89,7 @@
     const last = $('#story').lastElementChild && $('#story').lastElementChild.lastElementChild;
     if (!last || paused) return;
     const bottom = last.getBoundingClientRect().bottom + scrollY;
-    target = Math.max(target, bottom - (last.classList.contains('pic') ? innerHeight - 84 : innerHeight * 0.72));
+    target = Math.max(target, bottom - (/\b(pic|end)\b/.test(last.className) ? innerHeight - 84 : innerHeight * 0.72));
     if (snap) { snap = false; scrollTo(0, target); }      // after a jump, go straight there, up or down
     if (gliding) return;
     gliding = true;

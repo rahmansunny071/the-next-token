@@ -10,18 +10,20 @@ Scroll up, press the space bar or press Pause and it waits. The questions carry 
 
 ## The samples
 
-The two opening scenes play as one continuous story. The inference scene is a story of its own.
+The two opening scenes play as one continuous story. The other scenes are stories of their own.
 
 | Sample | What it shows | Taken from |
 | --- | --- | --- |
 | Opening, scene 1: A conversation | A message typed and sent, a reply that streams in, a conversation across three exchanges | Chapter 4, "Single-turn and multi-turn data"; chapter 7, "The whole path of a request" |
 | Opening, scene 2: The next token | The stream slowed down to one token and its probability; drawing the third token on a line from 0 to 1; the reply's probability as a product | Chapter 3, section 1; chapter 5, sections 2.2 and 2.3; chapter 7, section 8 |
+| How anything learns: The learning rate | One weight in a bowl, stepping at a learning rate of 0.1, 0.45, 0.9 and 1.1; a steeper bowl; who chooses the learning rate. At the end, a dial to turn | Chapter 0, section 4 |
 | Inference: Why the bottlenecks differ | The cook and the porter; one weight at a time; what the cache saves; then 32 requests sharing one porter, with one box of cache for each. At the end, dials for the number of requests, tokens per request, compute and memory bandwidth, in decode or prefill | Chapter 7, sections 2, 3 and 5 |
 
 ## What is real and what is a stand-in
 
 - **Every example and number is the chapters'.** The conversation is chapter 4's ("Capital of France?", "Paris."). "Use a mutex" with 0.40, 0.90 and 0.20, and the line with mutex 0.20, lock 0.50, thread 0.30 and the random number 0.15, are chapter 5's. The cook and the porter numbers are computed from chapter 7's formulas and match its tables.
 - **The cook and the porter keep the true proportion** between the two times; only the length of a step is stretched so that you can see it. The numbers flowing through the chip are made up.
+- **The weight in the bowl is computed** with chapter 0's rule, and the numbers beside it are the chapter's rounded ones. In the pictures of many weights, of the two bowls and of the loss seen from above, the shapes are drawn for the eye.
 - **No model runs in the page.** Both sides of the conversation are scripted.
 - **The voice is recorded** with Kokoro, an open voice model (Apache-2.0), one mp3 per line in `voice/`. The highlighted word is an estimate within each sentence. After you change a spoken line, record it with `tools/voice.py`; until then that line is silent and passes at reading pace.
 
@@ -29,7 +31,7 @@ The two opening scenes play as one continuous story. The inference scene is a st
 
 - `scripts/` one file per scene. The scene is plain text inside the file: read and mark these up.
 - `engine.js` plays a script. The line formats are listed at its top.
-- `pictures/` the animated pictures: `film.js` is the drawing kit, `opening.js` and `bottlenecks.js` draw the stories. A line starting with `~` in a scene script plays a picture's action at a chosen word.
+- `pictures/` the animated pictures: `film.js` is the drawing kit, `opening.js`, `learning.js` and `bottlenecks.js` draw the stories. A line starting with `~` in a scene script plays a picture's action at a chosen word.
 - `widgets/kitchen.js` the chapter 7 formulas, and the dials to play with at the end of the cook and the porter.
 - `voice/` the recordings, and `lines.js` with the start time of each word
 - `tools/voice.py` records new or changed lines, and a listening model writes down what it hears so mistakes show; `tools/lines.js` lists the spoken lines

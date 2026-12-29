@@ -1,6 +1,6 @@
 # Script: The learning rate (#55)
 
-For your markup. Nothing is drawn or recorded yet. Comment on any line, or edit it here.
+Marked up by the maintainer on PR #71 and built from there.
 The source for every line is `ch00_preliminaries.md`, section 4 "Gradient descent and the learning rate". The one exception is GPT-2 small's size, from chapter 2. The last column gives the line in that file.
 "Joined" means that the words between the chapter's own phrases are mine.
 
@@ -32,7 +32,7 @@ Opens on: the bowl, with its bottom at 0 and the weight at 1.
 |---|---|---|---|
 | 6 | The gradient says which way to go. It says nothing reliable about how far, because the slope is only measured at one point and the landscape curves. | A straight line along the slope leaves the curve of the bowl. | 201 |
 | 7 | How far is set by the learning rate. Each step is the slope multiplied by the learning rate. | A dial marked "learning rate" appears. The step arrow grows and shrinks as the dial turns. | 194, 201, joined |
-| 8 | GPT-2 small has about 124 million weights, and every one of them takes steps like this. The simplest landscape shows everything with just one: a bowl with its bottom at 0. The weight starts at 1. | A crowd of dots, each stepping. All but one fade, and that one is set down in the bowl at 1. | 203, 209; `ch02_transformer.md` 1884, joined |
+| 8 | GPT-2 small has about 124 million weights, and every one of them takes steps like this. The simplest landscape shows everything with just one: a bowl with its bottom at 0. The weight starts at 1. | Many small bowls, each with a weight stepping. They fade, and one bowl is left with its weight at 1. | 203, 209; `ch02_transformer.md` 1884, joined |
 
 ### 4. Too small, and nearly the best
 Opens on: the bowl with the dial at 0.1.
@@ -95,4 +95,4 @@ The two bowls of topic 6 carry no numbers, because the chapter gives none.
 
 ## Files it will touch
 
-`scripts/learning-1-the-learning-rate.js`, `pictures/learning.js`, `widgets/bowl.js`, the recordings in `voice/`, one card in `index.html`, and the table of samples in `README.md`.
+`scripts/learning-1-the-learning-rate.js`, `pictures/learning.js`, the recordings in `voice/`, one card in `index.html`, and the table of samples in `README.md`. In `engine.js`, the end of a story now scrolls like a picture, so that a dial at the end stays in view.
