@@ -1,7 +1,7 @@
 # Script: The learning rate (#55)
 
 For your markup. Nothing is drawn or recorded yet. Comment on any line, or edit it here.
-The source for every line is `ch00_preliminaries.md`, section 4 "Gradient descent and the learning rate". The last column gives the line in that file.
+The source for every line is `ch00_preliminaries.md`, section 4 "Gradient descent and the learning rate". The one exception is GPT-2 small's size, from chapter 2. The last column gives the line in that file.
 "Joined" means that the words between the chapter's own phrases are mine.
 
 Story: `#learning`, the first story of "How anything learns". It starts where the opening stops: each weight takes a small step in the direction that lowers the loss.
@@ -32,7 +32,7 @@ Opens on: the bowl, with its bottom at 0 and the weight at 1.
 |---|---|---|---|
 | 6 | The gradient says which way to go. It says nothing reliable about how far, because the slope is only measured at one point and the landscape curves. | A straight line along the slope leaves the curve of the bowl. | 201 |
 | 7 | How far is set by the learning rate. Each step is the slope multiplied by the learning rate. | A dial marked "learning rate" appears. The step arrow grows and shrinks as the dial turns. | 194, 201, joined |
-| 8 | The simplest landscape shows everything: one weight, and a bowl with its bottom at 0. The weight starts at 1. | The weight is set down at 1. | 203, 209 |
+| 8 | GPT-2 small has about 124 million weights, and every one of them takes steps like this. The simplest landscape shows everything with just one: a bowl with its bottom at 0. The weight starts at 1. | A crowd of dots, each stepping. All but one fade, and that one is set down in the bowl at 1. | 203, 209; `ch02_transformer.md` 1884, joined |
 
 ### 4. Too small, and nearly the best
 Opens on: the bowl with the dial at 0.1.
@@ -83,6 +83,7 @@ Opens on: the bowl with a dial you can turn, from 0.05 to 1.2 as on the lab's st
 | Number | Where it is used | Chapter line |
 |---|---|---|
 | 0 and 1, the bottom of the bowl and the start | 8 | 203, 209 |
+| about 124 million, the size of GPT-2 small | 8 | `ch02_transformer.md`, section 10, line 1884 |
 | 0.1: 0.80, 0.64, 0.51, 0.41, 0.33 | 9 | 213 |
 | 0.45: 0.10, 0.01, 0.001 | 10 | 214 |
 | 0.9: −0.80, 0.64, −0.51, 0.41, −0.33 | 11, 12 | 215 |
