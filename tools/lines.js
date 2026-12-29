@@ -1,0 +1,13 @@
+// Prints every spoken line of the scene scripts as JSON: [{who, text}]. tools/voice.py records them.
+const fs = require('fs'), path = require('path'), root = path.resolve(__dirname, '..');
+global.window = {}; global.requestAnimationFrame = () => {}; const doc = () => ({}); global.document = { querySelector: doc, createElement: doc };
+eval(fs.readFileSync(root + '/engine.js', 'utf8')); global.PLAY = window.PLAY;
+const out = [], say = (who, text) => { if (!out.some(l => l.who === who && l.text === text)) out.push({ who, text }); };
+for (const f of fs.readdirSync(root + '/scripts').sort()) eval(fs.readFileSync(root + '/scripts/' + f, 'utf8'));
+for (const s of Object.values(PLAY.scenes)) for (const t of PLAY.parse(s.script).steps) {
+  if (t.t === 'say') say(t.who, t.text);
+  else if (t.t === 'note') say('Guide', t.text);
+  else if (t.t === 'ask' || t.t === 'guess') say('Asker', t.q);
+  else if (t.t === 'aloud') { say('Asker', t.q); say('Guide', t.a); }
+}
+console.log(JSON.stringify(out));
