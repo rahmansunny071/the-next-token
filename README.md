@@ -16,7 +16,7 @@ The two opening scenes play as one continuous story. The inference scene is a st
 | --- | --- | --- |
 | Opening, scene 1: A conversation | A message typed and sent, a reply that streams in, a conversation across three exchanges | Chapter 4, "Single-turn and multi-turn data"; chapter 7, "The whole path of a request" |
 | Opening, scene 2: The next token | The stream slowed down to one token and its probability; drawing the third token on a line from 0 to 1; the reply's probability as a product | Chapter 3, section 1; chapter 5, sections 2.2 and 2.3; chapter 7, section 8 |
-| Inference: Why the bottlenecks differ | The cook and the porter; one weight at a time; what the cache saves; then 32 requests sharing one porter, with one box of cache for each. At the end, dials for the number of requests, tokens per request, compute and memory bandwidth, in decode or prefill | Chapter 7, sections 2, 3 and 5 |
+| Inference: Why the bottlenecks differ | The cook and the porter; one weight at a time; what the cache saves; then 32 requests sharing one porter, with one box of cache for each. At the end, dials for the number of requests, tokens per request, compute and memory bandwidth, in decode or prefill | Chapter 7, the overview and sections 2, 3 and 5 |
 
 ## What is real and what is a stand-in
 
@@ -34,7 +34,21 @@ The two opening scenes play as one continuous story. The inference scene is a st
 - `voice/` the recordings, and `lines.js` with the start time of each word
 - `tools/voice.py` records new or changed lines, and a listening model writes down what it hears so mistakes show; `tools/lines.js` lists the spoken lines
 - `tools/play.js` a robot viewer that opens each story, clicks nothing, and checks that it plays to its end (`npm i --no-save puppeteer-core@24`, then `node tools/play.js`)
-- `tools/check.js` checks without a browser that every script parses, every spoken line is recorded and every file is there
+- `tools/faithful.js` compares a scene script with the chapters it is taken from (see "Checking a script against the chapters"); `tools/faithful.test.js` tests it
+- `tools/check.js` checks without a browser that every script parses, every spoken line is recorded and every file is there, and runs the tests of `tools/faithful.js`
+
+## Checking a script against the chapters
+
+    LAB=~/Documents/llm-fundamentals-lab node tools/faithful.js scripts/<name>.js
+
+Run it on every new or changed script, before anything is recorded. Without a name it checks every script. The chapters are not part of this repository, so it needs the lab's folder, and it does not run on GitHub.
+
+- **Numbers.** Each number the viewer hears or reads, doors included, is printed with the chapter line it matches in the sections that `source:` names. Units are converted, so 287 megabytes matches 0.287 GB. A number without a match fails.
+- **Computed numbers.** Declare the formula in a comment at the top of the script's file, such as `// computed: 0.60 = 1 - 0.40`. The sum is done again, and its inputs must be in the source sections.
+- **Terms.** A term from chapter 12's lookup list, or an abbreviation, fails when it is in neither the glossary nor the source sections. A term also fails when a later story introduces it, which means that the later story's card or a topic names it.
+- **For you to judge.** These are printed and do not fail: a number whose matching line is about something else, whole numbers given to a picture (they can be durations or positions), and words that the source sections do not have.
+
+It does not see numbers that `pictures/` and `widgets/` draw or compute on their own, and it does not judge whether a sentence retells the chapter fairly.
 
 ## Putting it online
 
