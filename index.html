@@ -9,17 +9,27 @@
 <nav id="outline" aria-label="Outline"></nav>
 <main id="home" class="home">
   <p>Pick an animated story. It plays and scrolls by itself. Scroll back up, or press the space bar, and it waits for you. Click any topic in the outline to jump to it.</p>
-  <a class="card" href="#opening" data-name="The opening" data-story="opening-1-a-conversation opening-2-the-next-token opening-3-where-the-inclinations-come-from opening-4-text-becomes-numbers opening-5-learning-becomes-arithmetic"><span class="kind">The opening</span><h2>From a conversation to numbers</h2><p>A conversation slows down until one token and its probability are visible. Then: how reading, tasks and feedback shape a model, and how text becomes numbers.</p></a>
+  <a class="card" href="#opening" data-name="The opening" data-story="opening-1-a-conversation opening-2-the-next-token opening-3-where-the-inclinations-come-from opening-4-text-becomes-numbers opening-5-learning-becomes-arithmetic"><span class="kind">The opening</span><h2>From a conversation to learning</h2><p>A conversation slows down until one token and its probability are visible. Then: how reading, tasks and feedback shape a model, how text becomes numbers, and how learning becomes arithmetic.</p></a>
+  <a class="card" href="#learning" data-name="How anything learns" data-story="learning-1-the-learning-rate"><span class="kind">How anything learns</span><h2>The learning rate</h2><p>One weight in a bowl takes its steps: too small, nearly the best, and so large that it climbs out. At the end the dial is yours.</p></a>
   <a class="card" href="#bottlenecks" data-name="Inference: why the bottlenecks differ" data-story="inference-why-the-bottlenecks-differ"><span class="kind">Inference</span><h2>Why the bottlenecks differ</h2><p>Watch the cook wait for the porter, and the porter wait for the cook. At the end the dials are yours.</p></a>
   <p class="mute">The narration is recorded with Kokoro, an open voice model.</p>
 </main>
 <main id="story"></main>
 <div id="bar"><span class="src" id="src"></span><button id="doorBtn" hidden>Show the math</button><button id="pause" class="primary">Pause</button></div>
 <aside id="door"></aside>
-<script src="voice/inference-why-the-bottlenecks-differ.js"></script><script src="voice/opening-1-a-conversation.js"></script><script src="voice/opening-2-the-next-token.js"></script><script src="voice/opening-3-where-the-inclinations-come-from.js"></script><script src="voice/opening-4-text-becomes-numbers.js"></script><script src="voice/opening-5-learning-becomes-arithmetic.js"></script>
+<script src="voice/inference-why-the-bottlenecks-differ.js"></script><script src="voice/opening-1-a-conversation.js"></script><script src="voice/opening-2-the-next-token.js"></script><script src="voice/opening-3-where-the-inclinations-come-from.js"></script>
+<script src="voice/opening-4-text-becomes-numbers.js"></script>
+<script src="voice/opening-5-learning-becomes-arithmetic.js"></script>
+<script src="voice/learning-1-the-learning-rate.js"></script>
 <script src="engine.js"></script>
-<script src="widgets/kitchen.js"></script><script src="pictures/film.js"></script><script src="pictures/opening.js"></script><script src="pictures/opening-3.js"></script><script src="pictures/opening-4.js"></script><script src="pictures/opening-5.js"></script><script src="pictures/bottlenecks.js"></script>
-<script src="scripts/opening-1-a-conversation.js"></script><script src="scripts/opening-2-the-next-token.js"></script><script src="scripts/opening-3-where-the-inclinations-come-from.js"></script><script src="scripts/opening-4-text-becomes-numbers.js"></script><script src="scripts/opening-5-learning-becomes-arithmetic.js"></script><script src="scripts/inference-why-the-bottlenecks-differ.js"></script>
+<script src="widgets/kitchen.js"></script><script src="pictures/film.js"></script><script src="pictures/opening.js"></script><script src="pictures/opening-3.js"></script><script src="pictures/bottlenecks.js"></script>
+<script src="pictures/opening-4.js"></script>
+<script src="pictures/opening-5.js"></script>
+<script src="pictures/learning.js"></script>
+<script src="scripts/opening-1-a-conversation.js"></script><script src="scripts/opening-2-the-next-token.js"></script><script src="scripts/opening-3-where-the-inclinations-come-from.js"></script><script src="scripts/inference-why-the-bottlenecks-differ.js"></script>
+<script src="scripts/opening-4-text-becomes-numbers.js"></script>
+<script src="scripts/opening-5-learning-becomes-arithmetic.js"></script>
+<script src="scripts/learning-1-the-learning-rate.js"></script>
 <script>PLAY.ready();</script>
 </body>
 </html>
