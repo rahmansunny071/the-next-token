@@ -1,6 +1,9 @@
 // Opening, scene 2. The stream slows down until one token and its probability are visible.
 // Every token and number is the chapter's: "Use a mutex" with 0.40, 0.90, 0.20 (chapter 5, section 2.3),
 // the line from 0 to 1 with mutex 0.20, lock 0.50, thread 0.30 and the random number 0.15 (chapter 5, section 2.2).
+// computed: 0.60 = 1 - 0.40
+// computed: 0.10 = 1 - 0.90
+// computed: 0.072 = 0.40 * 0.90 * 0.20
 PLAY.add('opening-2-the-next-token', `
 # The next token | card: Next-token prediction
 source: ch03_pretraining.md, section 1 "The objective" · ch05_rl_alignment.md, sections 2.2 and 2.3 · ch07_inference.md, section 8 "Sampling"
