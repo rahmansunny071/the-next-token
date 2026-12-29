@@ -5,6 +5,7 @@
   const SENT = 'The cat sat on the mat because it was tired .'.split(' ').slice(0, 10), IT = 7, CAT = 1;
   const softmax = z => { const m = Math.max(...z), e = z.map(v => Math.exp(v - m)), s = e.reduce((a, b) => a + b, 0); return e.map(v => v / s); }, dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
   const Q = [1, 1, 0, 0], K = [[1, 0, 0, 0], [0, 1, 0, 0], [1, 1, 0, 0], [0, 0, 0, 0]], V = [[1, 0], [0, 1], [1, 1], [0, 0]];
+  PLAY.film.attention = { softmax, dot, line, range };                    // used again by later pictures
   // The sentence as a row of chips.
   function sentence(par, y, size) { const g = range(10).map(i => chip(par, 0, y, SENT[i], { size: size || 25, stroke: '#cbbf9f' })), sum = g.reduce((a, c) => a + c.w, 0) + 9 * 10; let x = 480 - sum / 2; g.forEach(c => { put(c, x + c.w / 2, y); x += c.w + 10; }); return g; }
   // A vector with its numbers.
