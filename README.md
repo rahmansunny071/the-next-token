@@ -16,7 +16,7 @@ The two opening scenes play as one continuous story. The inference scene is a st
 | --- | --- | --- |
 | Opening, scene 1: A conversation | A message typed and sent, a reply that streams in, a conversation across three exchanges | Chapter 4, "Single-turn and multi-turn data"; chapter 7, "The whole path of a request" |
 | Opening, scene 2: The next token | The stream slowed down to one token and its probability; drawing the third token on a line from 0 to 1; the reply's probability as a product | Chapter 3, section 1; chapter 5, sections 2.2 and 2.3; chapter 7, section 8 |
-| Inference: Why the bottlenecks differ | The cook and the porter; one weight at a time; what the cache saves; then 32 requests sharing one porter, with one box of cache for each. At the end, dials for the number of requests, tokens per request, compute and memory bandwidth, in decode or prefill | Chapter 7, sections 2, 3 and 5 |
+| Inference: Why the bottlenecks differ | The cook and the porter; one weight at a time; what the cache saves; then 32 requests sharing one porter, with one box of cache for each. At the end, dials for the number of requests, tokens per request, compute and memory bandwidth, in decode or prefill | Chapter 7, the overview and sections 2, 3 and 5 |
 
 ## What is real and what is a stand-in
 
