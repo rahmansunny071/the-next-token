@@ -25,7 +25,7 @@ The two opening scenes play as one continuous story. The other scenes are storie
 - **The cook and the porter keep the true proportion** between the two times; only the length of a step is stretched so that you can see it. The numbers flowing through the chip are made up.
 - **The weight in the bowl is computed** with chapter 0's rule, and the numbers beside it are the chapter's rounded ones. In the pictures of many weights, of the two bowls and of the loss seen from above, the shapes are drawn for the eye.
 - **No model runs in the page.** Both sides of the conversation are scripted.
-- **The voice is recorded** with Kokoro, an open voice model (Apache-2.0), one mp3 per line in `voice/`. The highlighted word is an estimate within each sentence. After you change a spoken line, record it with `tools/voice.py`; until then that line is silent and passes at reading pace.
+- **The voice is recorded** with Kokoro, an open voice model (Apache-2.0), one mp3 per line in `voice/<scene>/`. The highlighted word is an estimate within each sentence. After you change a spoken line, record it with `tools/voice.py`; until then that line is silent and passes at reading pace.
 
 ## Files
 
@@ -33,11 +33,32 @@ The two opening scenes play as one continuous story. The other scenes are storie
 - `engine.js` plays a script. The line formats are listed at its top.
 - `pictures/` the animated pictures: `film.js` is the drawing kit, `opening.js`, `learning.js` and `bottlenecks.js` draw the stories. A line starting with `~` in a scene script plays a picture's action at a chosen word.
 - `widgets/kitchen.js` the chapter 7 formulas, and the dials to play with at the end of the cook and the porter.
-- `voice/` the recordings, and `lines.js` with the start time of each word
-- `tools/voice.py` records new or changed lines, and a listening model writes down what it hears so mistakes show; `tools/lines.js` lists the spoken lines
+- `voice/` the recordings, in one folder for each scene, and `<scene>.js` with the start time of each word. `index.html` loads that file, so a new scene needs a line there
+- `tools/voice.py` records new or changed lines (see "Recording the voice"), and `tools/voice_test.py` tests how it judges a take; `tools/lines.js` lists the spoken lines
 - `tools/play.js` a robot viewer that opens each story, clicks nothing, and checks that it plays to its end (`npm i --no-save puppeteer-core@24`, then `node tools/play.js`)
 - `tools/faithful.js` compares a scene script with the chapters it is taken from (see "Checking a script against the chapters"); `tools/faithful.test.js` tests it
-- `tools/check.js` checks without a browser that every script parses, every spoken line is recorded and every file is there, and runs the tests of `tools/faithful.js`
+- `tools/check.js` checks without a browser that every script parses, every spoken line is recorded and every file is there, and runs the tests of `tools/faithful.js` and `tools/voice.py`
+
+## Recording the voice
+
+Once, get the two models (about 560 MB to download) and the packages. This works in a cloud workspace and on a Mac. On the maintainer's Mac, ask before downloading anything.
+
+    # Mac only:  brew install ffmpeg node
+    mkdir -p ~/voice-models && cd ~/voice-models
+    curl -fLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+    curl -fLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+    curl -fL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-base.en.tar.bz2 | tar xj
+    python3 -m venv env && env/bin/pip install kokoro-onnx==0.7.0 sherpa-onnx==2.0.4 soundfile==0.14.0
+
+Then, in this folder, after changing or adding spoken lines:
+
+    ~/voice-models/env/bin/python tools/voice.py ~/voice-models <scene>
+
+The scene is the name of its script without `.js`; without a name, every scene is brought up to date. Only new or changed lines are recorded, and recordings that no script uses are listed. A new scene also needs `<script src="voice/<scene>.js"></script>` in `index.html`.
+
+A second model writes down what it hears in each take, and that is compared with the line as sounds and as numbers. A take that does not match is recorded again. After three takes the line is left out and the command fails: reword the line, or add the word that the voice gets wrong to the table `SAY` in `tools/voice.py`. The table also covers terms that later stories need, such as RoPE and pass^k. To listen to them all:
+
+    ~/voice-models/env/bin/python tools/voice.py ~/voice-models --terms /tmp/terms
 
 ## Checking a script against the chapters
 
