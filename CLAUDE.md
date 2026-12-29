@@ -22,7 +22,7 @@ Real data: never. The app holds no user data.
 ## How a story gets built
 A story issue (its title starts with "Story:") stops for the maintainer once, before anything is drawn or recorded:
 
-1. **Script.** The builder's plan is the script itself: `.factory/designs/issue-N.md` holds every spoken line, the picture each topic opens with and what moves in it, and beside each line its source section. Under it, a table of every number with the chapter line it comes from. It goes up as a draft PR.
+1. **Script.** The builder's plan is the script itself: `.factory/designs/issue-N.md` holds every spoken line, the picture each topic opens with and what moves in it, and beside each line its source section. Under it, a table of every number with the chapter line it comes from. `LAB=<folder of llm-fundamentals-lab> node tools/faithful.js scripts/<name>.js` must report no failure once the script is in a file, and its "For you to judge" list goes on the PR. It goes up as a draft PR.
 2. **The maintainer marks it up**, line by line, on the PR. Always set `factory:needs-maintainer` here, whatever the risk tier. Nothing is drawn or recorded before their go.
 3. **Pictures and voice.** Then draw it, record it with `tools/voice.py`, and look at screenshots at normal speed (`REAL=1 SHOTS=folder`) for empty or overlapping moments.
 4. **The maintainer watches it** before it merges. A story is merged by the maintainer, not by the orchestrator.
@@ -42,8 +42,10 @@ The maintainer edits this table to use other models.
 In a Claude Code cloud session `gh issue`, `gh pr` and GraphQL are refused. Run the factory's scripts there as `python3 tools/factory.py queue` and `python3 tools/factory.py lanes …`. The Project board can only be changed from the maintainer's computer.
 
 ## Definition of "checks pass" (identical to .github/workflows/ci.yml; run all, in order)
-1. node tools/check.js      # scripts parse, every spoken line is recorded, every file the page loads exists
+1. node tools/check.js      # scripts parse, every spoken line is recorded, every file the page loads exists, tools/faithful.js passes its tests
 2. node tools/play.js       # every story on the home page plays to its end (CHROME=path when Chrome is not in the usual macOS place)
+
+A new or changed script also needs `tools/faithful.js` (README, "Checking a script against the chapters"). It needs the lab's folder, so it is not in ci.yml.
 
 If ci.yml changes, update this list to match. Never fix a failure by skipping a story or loosening a check.
 

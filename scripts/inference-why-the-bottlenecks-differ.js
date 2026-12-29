@@ -1,7 +1,7 @@
 // Inference place, station "Why the bottlenecks differ". Spoken lines reuse chapter 7, section 2.
 PLAY.add('inference-why-the-bottlenecks-differ', `
 # Why the bottlenecks differ | card: Memory-bound and compute-bound
-source: ch07_inference.md, sections 2 "Why the bottlenecks differ", 3 "The KV cache" and 5 "Batching"
+source: ch07_inference.md, "Overview: what you are learning here", sections 2 "Why the bottlenecks differ", 3 "The KV cache" and 5 "Batching"
 
 topic: Prefill, then decode
 > picture | phases
