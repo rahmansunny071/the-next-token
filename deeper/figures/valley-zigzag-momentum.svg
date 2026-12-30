@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="720" height="460" viewBox="0 0 720 460" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrK" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="#333"/>
+    </marker>
+    <marker id="arrR2" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="#c62828"/>
+    </marker>
+    <marker id="arrB2" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="#1565c0"/>
+    </marker>
+  </defs>
+
+  <rect width="720" height="460" fill="#fafafa" rx="8"/>
+
+  <text x="360" y="28" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="bold" fill="#222">Narrow Valley: Vanilla GD Zigzag vs Momentum</text>
+
+  <!-- ===== LEFT PANEL: Vanilla GD ===== -->
+  <text x="190" y="58" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="bold" fill="#c62828">Vanilla Gradient Descent</text>
+
+  <!-- Contour ellipses (narrow valley) — left panel -->
+  <ellipse cx="190" cy="340" rx="155" ry="38" fill="none" stroke="#cfd8dc" stroke-width="1.2"/>
+  <ellipse cx="190" cy="340" rx="130" ry="30" fill="none" stroke="#b0bec5" stroke-width="1.2"/>
+  <ellipse cx="190" cy="340" rx="105" ry="22" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+  <ellipse cx="190" cy="340" rx="80" ry="16" fill="none" stroke="#78909c" stroke-width="1.3"/>
+  <ellipse cx="190" cy="340" rx="55" ry="11" fill="none" stroke="#607d8b" stroke-width="1.3"/>
+  <ellipse cx="190" cy="340" rx="30" ry="6" fill="none" stroke="#455a64" stroke-width="1.4"/>
+  <ellipse cx="190" cy="340" rx="8" ry="2" fill="#37474f" stroke="none"/>
+
+  <!-- Minimum star -->
+  <text x="190" y="344" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#e65100">★</text>
+
+  <!-- Zigzag path (red) -->
+  <polyline points="55,300 110,370 80,310 140,365 115,318 170,356 155,328 185,344"
+    fill="none" stroke="#c62828" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="55" cy="300" r="5" fill="#ffcdd2" stroke="#c62828" stroke-width="1.5"/>
+  <text x="40" y="290" font-family="system-ui,sans-serif" font-size="10" fill="#c62828" font-weight="bold">start</text>
+
+  <!-- Gradient arrows on zigzag showing perpendicular-to-valley direction -->
+  <line x1="80" y1="340" x2="80" y2="300" stroke="#c62828" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arrR2)"/>
+  <line x1="120" y1="340" x2="120" y2="370" stroke="#c62828" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arrR2)"/>
+
+  <!-- Annotation: gradient points at walls -->
+  <rect x="30" y="390" width="320" height="50" rx="4" fill="#ffebee" stroke="#c62828" stroke-width="0.8"/>
+  <text x="190" y="408" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#c62828">Gradient ∇L points at the valley walls (⊥ to floor),</text>
+  <text x="190" y="424" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#c62828">not toward the minimum → wastes movement zigzagging</text>
+
+  <!-- Separator -->
+  <line x1="370" y1="50" x2="370" y2="440" stroke="#ccc" stroke-width="1" stroke-dasharray="6,4"/>
+
+  <!-- ===== RIGHT PANEL: Momentum ===== -->
+  <text x="540" y="58" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="bold" fill="#1565c0">With Momentum (β = 0.9)</text>
+
+  <!-- Contour ellipses — right panel -->
+  <ellipse cx="540" cy="340" rx="155" ry="38" fill="none" stroke="#cfd8dc" stroke-width="1.2"/>
+  <ellipse cx="540" cy="340" rx="130" ry="30" fill="none" stroke="#b0bec5" stroke-width="1.2"/>
+  <ellipse cx="540" cy="340" rx="105" ry="22" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+  <ellipse cx="540" cy="340" rx="80" ry="16" fill="none" stroke="#78909c" stroke-width="1.3"/>
+  <ellipse cx="540" cy="340" rx="55" ry="11" fill="none" stroke="#607d8b" stroke-width="1.3"/>
+  <ellipse cx="540" cy="340" rx="30" ry="6" fill="none" stroke="#455a64" stroke-width="1.4"/>
+  <ellipse cx="540" cy="340" rx="8" ry="2" fill="#37474f" stroke="none"/>
+
+  <!-- Minimum star -->
+  <text x="540" y="344" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#e65100">★</text>
+
+  <!-- Smooth momentum path (blue) -->
+  <path d="M405,300 Q420,350 440,338 Q460,330 480,336 Q500,339 520,340 L535,340"
+    fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="405" cy="300" r="5" fill="#bbdefb" stroke="#1565c0" stroke-width="1.5"/>
+  <text x="390" y="290" font-family="system-ui,sans-serif" font-size="10" fill="#1565c0" font-weight="bold">start</text>
+
+  <!-- Velocity arrow along valley -->
+  <line x1="450" y1="336" x2="500" y2="338" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arrB2)"/>
+  <text x="475" y="326" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#1565c0">velocity v</text>
+
+  <!-- Annotation: momentum dampens oscillation -->
+  <rect x="385" y="390" width="310" height="50" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="0.8"/>
+  <text x="540" y="408" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#1565c0">Velocity accumulates along valley floor,</text>
+  <text x="540" y="424" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#1565c0">perpendicular oscillations cancel out → fast convergence</text>
+
+  <!-- Valley shape labels -->
+  <text x="190" y="80" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#78909c">Elliptical contours = narrow valley</text>
+  <text x="190" y="96" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#78909c">(common in real neural networks)</text>
+
+  <!-- Perpendicular vs parallel labels on left diagram -->
+  <text x="65" y="315" font-family="system-ui,sans-serif" font-size="8" fill="#c62828">∇L</text>
+  <text x="105" y="380" font-family="system-ui,sans-serif" font-size="8" fill="#c62828">∇L</text>
+</svg>

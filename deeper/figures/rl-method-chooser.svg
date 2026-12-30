@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 470" font-family="'Segoe UI', system-ui, -apple-system, sans-serif"><defs><marker id="a" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#455a64"/></marker><marker id="g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#2e7d32"/></marker><marker id="f" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#607d8b"/></marker></defs><rect width="790" height="470" rx="10" fill="#fafafa"/>
+<text x="395.0" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#2d2d44">Which method? Two questions decide</text>
+<text x="395.0" y="47" text-anchor="middle" font-size="11.5" fill="#666">PPO, DPO and GRPO are alternatives. One training run uses one of them.</text>
+<rect x="245" y="66" width="300" height="58" rx="7" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="395.0" y="85" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Can a program check the answer?</text>
+<text x="395.0" y="100" text-anchor="middle" font-size="11" fill="#37474f">maths, code, a proof</text>
+<path d="M545,95 L665,95 L665,168" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="600" y="88" text-anchor="middle" font-size="10.5" fill="#455a64">yes</text>
+<rect x="560" y="170" width="210" height="92" rx="7" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="665.0" y="189" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">GRPO</text>
+<text x="665.0" y="204" text-anchor="middle" font-size="11" fill="#37474f">a checker program scores;</text>
+<text x="665.0" y="219" text-anchor="middle" font-size="11" fill="#37474f">the group is the baseline</text>
+<text x="665.0" y="234" text-anchor="middle" font-size="11" fill="#37474f">section 6</text>
+<path d="M395,124 L395,160" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="403" y="146" text-anchor="start" font-size="10.5" fill="#455a64">no</text>
+<rect x="215" y="162" width="330" height="60" rx="7" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="380.0" y="181" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Picks between two answers are collected</text>
+<text x="380.0" y="196" text-anchor="middle" font-size="11" fill="#37474f">from people, or from a judge model (section 5)</text>
+<path d="M380,222 L380,258" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="150" y="260" width="460" height="64" rx="7" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="380.0" y="279" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Should the policy try new answers during training,</text>
+<text x="380.0" y="294" text-anchor="middle" font-size="11" fill="#37474f">and can you pay to write them in every round?</text>
+<path d="M260,324 L260,366" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="268" y="350" text-anchor="start" font-size="10.5" fill="#455a64">yes</text>
+<path d="M520,324 L520,366" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="528" y="350" text-anchor="start" font-size="10.5" fill="#455a64">no</text>
+<rect x="60" y="368" width="320" height="80" rx="7" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="220.0" y="387" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Train a reward model, then PPO</text>
+<text x="220.0" y="402" text-anchor="middle" font-size="11" fill="#37474f">writes and scores in every iteration</text>
+<text x="220.0" y="417" text-anchor="middle" font-size="11" fill="#37474f">four models · sections 1 and 3</text>
+<rect x="420" y="368" width="320" height="80" rx="7" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="580.0" y="387" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">DPO</text>
+<text x="580.0" y="402" text-anchor="middle" font-size="11" fill="#37474f">trains on the picks directly; nothing is written</text>
+<text x="580.0" y="417" text-anchor="middle" font-size="11" fill="#37474f">two models · section 4</text></svg>

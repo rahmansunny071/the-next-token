@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="#4a4a6a"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="1" dy="1.5" stdDeviation="2" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- background -->
+  <rect width="900" height="320" rx="8" fill="#fafafc"/>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- PANEL 1: Single Neuron                              -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <text x="145" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#2d2d44">Single Neuron</text>
+
+  <!-- Panel 1 border -->
+  <rect x="8" y="36" width="276" height="270" rx="6" fill="none" stroke="#e0e0e0" stroke-width="0.8" stroke-dasharray="4,3"/>
+
+  <!-- input arrows and labels -->
+  <text x="22" y="100" font-size="11" fill="#303f9f" font-weight="600">x&#x2081;</text>
+  <text x="22" y="155" font-size="11" fill="#303f9f" font-weight="600">x&#x2082;</text>
+  <text x="22" y="210" font-size="11" fill="#303f9f" font-weight="600">x&#x2083;</text>
+
+  <!-- weight labels -->
+  <text x="62" y="92" font-size="9" fill="#888" font-style="italic">w&#x2081;</text>
+  <text x="62" y="147" font-size="9" fill="#888" font-style="italic">w&#x2082;</text>
+  <text x="62" y="202" font-size="9" fill="#888" font-style="italic">w&#x2083;</text>
+
+  <!-- input lines to summation -->
+  <line x1="38" y1="96" x2="100" y2="150" stroke="#7986cb" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="38" y1="151" x2="100" y2="155" stroke="#7986cb" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="38" y1="206" x2="100" y2="160" stroke="#7986cb" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- summation node -->
+  <circle cx="115" cy="155" r="18" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="115" y="160" text-anchor="middle" font-size="16" font-weight="700" fill="#1565c0">&#x03A3;</text>
+
+  <!-- bias label -->
+  <text x="115" y="188" text-anchor="middle" font-size="9" fill="#888">+ b</text>
+
+  <!-- arrow to activation -->
+  <line x1="133" y1="155" x2="162" y2="155" stroke="#4a4a6a" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- activation function box -->
+  <rect x="164" y="138" width="36" height="34" rx="5" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="182" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#e65100">f</text>
+
+  <!-- arrow to output -->
+  <line x1="200" y1="155" x2="233" y2="155" stroke="#4a4a6a" stroke-width="1.3" marker-end="url(#arrow)"/>
+
+  <!-- output label -->
+  <text x="248" y="160" font-size="12" fill="#303f9f" font-weight="600">a</text>
+
+  <!-- equation below -->
+  <rect x="42" y="248" width="210" height="26" rx="4" fill="#f5f5fa" stroke="#ddd" stroke-width="0.6"/>
+  <text x="147" y="266" text-anchor="middle" font-size="10.5" fill="#555">z = w&#xB7;x + b&#x2003;&#x2003;a = f(z)</text>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- PANEL 2: Feedforward Network                        -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <text x="450" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#2d2d44">Feedforward Network</text>
+
+  <!-- Panel 2 border -->
+  <rect x="302" y="36" width="296" height="270" rx="6" fill="none" stroke="#e0e0e0" stroke-width="0.8" stroke-dasharray="4,3"/>
+
+  <!-- Layer positions: Input=340, H1=405, H2=470, Output=535 -->
+  <!-- Input layer: 3 nodes -->
+  <circle cx="340" cy="105" r="11" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.3" filter="url(#shadow)"/>
+  <circle cx="340" cy="155" r="11" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.3" filter="url(#shadow)"/>
+  <circle cx="340" cy="205" r="11" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.3" filter="url(#shadow)"/>
+
+  <!-- Hidden layer 1: 4 nodes -->
+  <circle cx="408" cy="85" r="10" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.3" filter="url(#shadow)"/>
+  <circle cx="408" cy="130" r="10" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.3" filter="url(#shadow)"/>
+  <circle cx="408" cy="175" r="10" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.3" filter="url(#shadow)"/>
+  <circle cx="408" cy="220" r="10" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.3" filter="url(#shadow)"/>
+
+  <!-- Hidden layer 2: 3 nodes -->
+  <circle cx="476" cy="105" r="10" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.3" filter="url(#shadow)"/>
+  <circle cx="476" cy="155" r="10" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.3" filter="url(#shadow)"/>
+  <circle cx="476" cy="205" r="10" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.3" filter="url(#shadow)"/>
+
+  <!-- Output layer: 2 nodes -->
+  <circle cx="544" cy="130" r="11" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.3" filter="url(#shadow)"/>
+  <circle cx="544" cy="180" r="11" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.3" filter="url(#shadow)"/>
+
+  <!-- Connections: Input → H1 (thin gray) -->
+  <g stroke="#c5cae9" stroke-width="0.6" opacity="0.7">
+    <!-- from input 1 -->
+    <line x1="351" y1="105" x2="398" y2="85"/><line x1="351" y1="105" x2="398" y2="130"/>
+    <line x1="351" y1="105" x2="398" y2="175"/><line x1="351" y1="105" x2="398" y2="220"/>
+    <!-- from input 2 -->
+    <line x1="351" y1="155" x2="398" y2="85"/><line x1="351" y1="155" x2="398" y2="130"/>
+    <line x1="351" y1="155" x2="398" y2="175"/><line x1="351" y1="155" x2="398" y2="220"/>
+    <!-- from input 3 -->
+    <line x1="351" y1="205" x2="398" y2="85"/><line x1="351" y1="205" x2="398" y2="130"/>
+    <line x1="351" y1="205" x2="398" y2="175"/><line x1="351" y1="205" x2="398" y2="220"/>
+  </g>
+
+  <!-- Connections: H1 → H2 -->
+  <g stroke="#c5cae9" stroke-width="0.6" opacity="0.7">
+    <line x1="418" y1="85" x2="466" y2="105"/><line x1="418" y1="85" x2="466" y2="155"/><line x1="418" y1="85" x2="466" y2="205"/>
+    <line x1="418" y1="130" x2="466" y2="105"/><line x1="418" y1="130" x2="466" y2="155"/><line x1="418" y1="130" x2="466" y2="205"/>
+    <line x1="418" y1="175" x2="466" y2="105"/><line x1="418" y1="175" x2="466" y2="155"/><line x1="418" y1="175" x2="466" y2="205"/>
+    <line x1="418" y1="220" x2="466" y2="105"/><line x1="418" y1="220" x2="466" y2="155"/><line x1="418" y1="220" x2="466" y2="205"/>
+  </g>
+
+  <!-- Connections: H2 → Output -->
+  <g stroke="#c5cae9" stroke-width="0.6" opacity="0.7">
+    <line x1="486" y1="105" x2="533" y2="130"/><line x1="486" y1="105" x2="533" y2="180"/>
+    <line x1="486" y1="155" x2="533" y2="130"/><line x1="486" y1="155" x2="533" y2="180"/>
+    <line x1="486" y1="205" x2="533" y2="130"/><line x1="486" y1="205" x2="533" y2="180"/>
+  </g>
+
+  <!-- Layer labels -->
+  <text x="340" y="245" text-anchor="middle" font-size="9" fill="#666">Input</text>
+  <text x="340" y="255" text-anchor="middle" font-size="8.5" fill="#999">(3)</text>
+  <text x="408" y="245" text-anchor="middle" font-size="9" fill="#666">Hidden 1</text>
+  <text x="408" y="255" text-anchor="middle" font-size="8.5" fill="#999">(4)</text>
+  <text x="476" y="245" text-anchor="middle" font-size="9" fill="#666">Hidden 2</text>
+  <text x="476" y="255" text-anchor="middle" font-size="8.5" fill="#999">(3)</text>
+  <text x="544" y="245" text-anchor="middle" font-size="9" fill="#666">Output</text>
+  <text x="544" y="255" text-anchor="middle" font-size="8.5" fill="#999">(2)</text>
+
+  <!-- dimension note -->
+  <rect x="340" y="268" width="210" height="22" rx="4" fill="#f5f5fa" stroke="#ddd" stroke-width="0.6"/>
+  <text x="445" y="283" text-anchor="middle" font-size="9.5" fill="#555">Parameters: W&#x2081;&#x2208;&#x211D;&#xB3;&#x2E28;&#x2074;, W&#x2082;&#x2208;&#x211D;&#x2074;&#x2E28;&#xB3;, W&#x2083;&#x2208;&#x211D;&#xB3;&#x2E28;&#xB2;</text>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- PANEL 3: Forward Pass Flow                          -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <text x="746" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#2d2d44">Forward Pass Flow</text>
+
+  <!-- Panel 3 border -->
+  <rect x="614" y="36" width="278" height="270" rx="6" fill="none" stroke="#e0e0e0" stroke-width="0.8" stroke-dasharray="4,3"/>
+
+  <!-- Input x -->
+  <rect x="696" y="48" width="100" height="28" rx="5" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="746" y="67" text-anchor="middle" font-size="11" font-weight="600" fill="#303f9f">Input x</text>
+
+  <!-- arrow -->
+  <line x1="746" y1="76" x2="746" y2="90" stroke="#4a4a6a" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Affine z1 -->
+  <rect x="680" y="92" width="132" height="28" rx="5" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="746" y="111" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1565c0">z&#x2081; = W&#x2081;x + b&#x2081;</text>
+
+  <!-- arrow -->
+  <line x1="746" y1="120" x2="746" y2="134" stroke="#4a4a6a" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Activation a1 -->
+  <rect x="690" y="136" width="112" height="28" rx="5" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="746" y="155" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e65100">a&#x2081; = f(z&#x2081;)</text>
+
+  <!-- arrow -->
+  <line x1="746" y1="164" x2="746" y2="178" stroke="#4a4a6a" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Affine z2 -->
+  <rect x="676" y="180" width="140" height="28" rx="5" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="746" y="199" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1565c0">z&#x2082; = W&#x2082;a&#x2081; + b&#x2082;</text>
+
+  <!-- arrow -->
+  <line x1="746" y1="208" x2="746" y2="222" stroke="#4a4a6a" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Activation a2 -->
+  <rect x="690" y="224" width="112" height="28" rx="5" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="746" y="243" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e65100">a&#x2082; = f(z&#x2082;)</text>
+
+  <!-- arrow -->
+  <line x1="746" y1="252" x2="746" y2="266" stroke="#4a4a6a" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Output y-hat -->
+  <rect x="696" y="268" width="100" height="28" rx="5" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.3" filter="url(#shadow)"/>
+  <text x="746" y="287" text-anchor="middle" font-size="11" font-weight="600" fill="#303f9f">Output &#x177;</text>
+
+  <!-- side labels: "Affine" and "Nonlinear" brackets -->
+  <text x="636" y="108" text-anchor="middle" font-size="8" fill="#1565c0" transform="rotate(-90,636,108)">Affine</text>
+  <text x="636" y="152" text-anchor="middle" font-size="8" fill="#e65100" transform="rotate(-90,636,152)">Nonlinear</text>
+  <line x1="644" y1="92" x2="644" y2="120" stroke="#64b5f6" stroke-width="0.8"/>
+  <line x1="644" y1="136" x2="644" y2="164" stroke="#ffb74d" stroke-width="0.8"/>
+
+  <!-- repeat bracket -->
+  <path d="M860,92 L870,92 L870,252 L860,252" fill="none" stroke="#aaa" stroke-width="0.8"/>
+  <text x="878" y="177" text-anchor="middle" font-size="8.5" fill="#888" transform="rotate(90,878,177)">repeat L layers</text>
+</svg>

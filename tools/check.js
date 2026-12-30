@@ -1,5 +1,5 @@
 // Quick checks, no browser: every script parses, every spoken line is recorded, every file the page loads exists,
-// every concept of cards/, and every case of the clinic, points to a topic that is there, and the tests of tools/cards.js, tools/faithful.js and tools/voice.py pass.
+// every concept of cards/, and every case of the clinic, points to a topic that is there, every topic opens a part of a chapter, and the tests of tools/cards.js, tools/deeper.js, tools/faithful.js and tools/voice.py pass.
 // node tools/check.js
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const root = path.resolve(__dirname, '..'), read = f => fs.readFileSync(path.join(root, f), 'utf8'), bad = [];
@@ -50,6 +50,12 @@ for (const [n, [at, phases, work]] of Object.entries(cards.PLACES)) {
   if (at && !(+topic < topics[story])) bad.push('cards/places.js: "' + n + '" points to ' + at + ', which is not a topic');
   if (!/^[PTIE]+$/.test(phases) || !/^(smaller|passes|allocate|shape)?$/.test(work)) bad.push('cards/places.js: "' + n + '" has a phase or a kind of work that is not known');
 }
+// Every topic opens a part of a chapter that is there, and every figure and every link inside the pages leads somewhere.
+const PLAY = { deeper: { add(f, b) { books[f] = b; } } }, books = {}, deeper = fs.readdirSync(path.join(root, 'deeper')).filter(f => f.endsWith('.js')); for (const f of deeper) new Function('PLAY', read('deeper/' + f))(PLAY);
+const spots = new Set(Object.entries(books).flatMap(([f, b]) => [f, ...b.sections.flatMap(s => s.parts.flatMap(p => [p.id, ...p.sub].map(id => f + '#' + id)))]));
+for (const f of fs.readdirSync(path.join(root, 'scripts'))) { const id = f.slice(0, -3), n = (read('scripts/' + f).match(/^topic:/gm) || []).length, to = PLAY.deeper.map[id] || []; if (to.length !== n) bad.push('deeper/map.js has ' + to.length + ' places for the ' + n + ' topics of ' + id + ': run tools/deeper.js'); for (const t of to) if (!spots.has(t)) bad.push('deeper/map.js: no such place: ' + t); }
+for (const f in books) for (const m of read('deeper/' + f + '.js').matchAll(/data-deeper=\\"([^"\\]+)|src=\\"([^"\\]+)/g)) if (m[1] ? !spots.has(m[1]) : !fs.existsSync(path.join(root, m[2]))) bad.push('deeper/' + f + '.js leads nowhere: ' + (m[1] || m[2]));
+try { execFileSync('node', [path.join(__dirname, 'deeper.test.js')], { stdio: 'pipe' }); } catch (e) { bad.push('tools/deeper.test.js fails: ' + String(e.stderr)); }
 try { execFileSync('node', [path.join(__dirname, 'cards.test.js')], { stdio: 'pipe' }); } catch (e) { bad.push('tools/cards.test.js fails: ' + String(e.stderr)); }
 try { execFileSync('node', [path.join(__dirname, 'faithful.test.js')], { stdio: 'pipe' }); } catch (e) { bad.push('tools/faithful.test.js fails: ' + String(e.stderr)); }
 try { execFileSync('python3', ['-B', path.join(__dirname, 'voice_test.py')], { stdio: 'pipe' }); } catch (e) { bad.push('tools/voice_test.py fails: ' + String(e.stderr || e)); }

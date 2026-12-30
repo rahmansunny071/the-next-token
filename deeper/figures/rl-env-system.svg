@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 730" font-family="'Segoe UI', system-ui, -apple-system, sans-serif"><defs><marker id="a" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#455a64"/></marker><marker id="g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#2e7d32"/></marker><marker id="f" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#607d8b"/></marker></defs><rect width="790" height="730" rx="10" fill="#fafafa"/>
+<text x="395.0" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#2d2d44">Training with an environment: who runs where</text>
+<text x="395.0" y="47" text-anchor="middle" font-size="11.5" fill="#666">Four kinds of program, and the messages of one training step. Time runs downwards. The numbers are the steps of section 4.2.</text>
+<path d="M110,176 L110,524" stroke="#b0bec5" stroke-width="1.3" stroke-dasharray="3,4"/>
+<path d="M300,176 L300,524" stroke="#b0bec5" stroke-width="1.3" stroke-dasharray="3,4"/>
+<path d="M500,176 L500,524" stroke="#b0bec5" stroke-width="1.3" stroke-dasharray="3,4"/>
+<path d="M690,176 L690,524" stroke="#b0bec5" stroke-width="1.3" stroke-dasharray="3,4"/>
+<rect x="20" y="62" width="180" height="112" rx="7" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="110.0" y="81" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Trainer</text>
+<text x="110.0" y="95" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1565c0">one program, on a GPU</text>
+<text x="110.0" y="110" text-anchor="middle" font-size="11" fill="#37474f">holds: the policy being</text>
+<text x="110.0" y="125" text-anchor="middle" font-size="11" fill="#37474f">trained, and the reference</text>
+<text x="110.0" y="140" text-anchor="middle" font-size="11" fill="#37474f">does: computes the loss</text>
+<text x="110.0" y="155" text-anchor="middle" font-size="11" fill="#37474f">and updates the weights</text>
+<rect x="210" y="62" width="180" height="112" rx="7" fill="#eceff1" stroke="#607d8b" stroke-width="1.5"/>
+<text x="300.0" y="81" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Rollout server</text>
+<text x="300.0" y="95" text-anchor="middle" font-size="10.5" font-style="italic" fill="#607d8b">one program, on its own GPU</text>
+<text x="300.0" y="110" text-anchor="middle" font-size="11" fill="#37474f">holds: a copy of the policy</text>
+<text x="300.0" y="125" text-anchor="middle" font-size="11" fill="#37474f">does: writes the policy's</text>
+<text x="300.0" y="140" text-anchor="middle" font-size="11" fill="#37474f">turns when asked, for many</text>
+<text x="300.0" y="155" text-anchor="middle" font-size="11" fill="#37474f">episodes at once</text>
+<rect x="400" y="62" width="200" height="112" rx="7" fill="#ffffff" stroke="#9e9e9e" stroke-width="1.5"/>
+<text x="500.0" y="81" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Environment worker</text>
+<text x="500.0" y="95" text-anchor="middle" font-size="10.5" font-style="italic" fill="#9e9e9e">dozens of programs, on CPUs</text>
+<text x="500.0" y="110" text-anchor="middle" font-size="11" fill="#37474f">holds: one episode's state</text>
+<text x="500.0" y="125" text-anchor="middle" font-size="11" fill="#37474f">does: runs the tools,</text>
+<text x="500.0" y="140" text-anchor="middle" font-size="11" fill="#37474f">enforces the limits, keeps</text>
+<text x="500.0" y="155" text-anchor="middle" font-size="11" fill="#37474f">the conversation so far</text>
+<rect x="610" y="62" width="160" height="112" rx="7" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="690.0" y="81" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Grader</text>
+<text x="690.0" y="95" text-anchor="middle" font-size="10.5" font-style="italic" fill="#ef6c00">a program, on a CPU</text>
+<text x="690.0" y="110" text-anchor="middle" font-size="11" fill="#37474f">holds: the hidden answers</text>
+<text x="690.0" y="125" text-anchor="middle" font-size="11" fill="#37474f">does: scores a</text>
+<text x="690.0" y="140" text-anchor="middle" font-size="11" fill="#37474f">finished episode</text>
+<path d="M114,212 L296,212" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<text x="205.0" y="205" text-anchor="middle" font-size="10.5" fill="#2e7d32" stroke="#fafafa" stroke-width="4" paint-order="stroke">1  the new weights</text>
+<text x="205.0" y="226" text-anchor="middle" font-size="10.5" fill="#2e7d32" stroke="#fafafa" stroke-width="4" paint-order="stroke">with LoRA, only A and B</text>
+<rect x="400.0" y="226" width="200" height="38" rx="5" fill="#ffffff" stroke="#9e9e9e" stroke-width="1.2"/>
+<text x="500" y="241" text-anchor="middle" font-size="10.5" fill="#37474f">2  draws a task and</text>
+<text x="500" y="255" text-anchor="middle" font-size="10.5" fill="#37474f">resets its environment</text>
+<rect x="212" y="276" width="436" height="128" rx="7" fill="none" stroke="#607d8b" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="312" y="291" text-anchor="start" font-size="10.5" fill="#37474f" font-weight="700">3  repeated for every turn</text>
+<path d="M496,318 L304,318" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="400.0" y="311" text-anchor="middle" font-size="10.5" fill="#455a64" stroke="#fafafa" stroke-width="4" paint-order="stroke">the conversation so far</text>
+<path d="M304,350 L496,350" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="400.0" y="343" text-anchor="middle" font-size="10.5" fill="#455a64" stroke="#fafafa" stroke-width="4" paint-order="stroke">the policy's next turn</text>
+<text x="400.0" y="364" text-anchor="middle" font-size="10.5" fill="#455a64" stroke="#fafafa" stroke-width="4" paint-order="stroke">and each token's log-probability</text>
+<rect x="357.0" y="372" width="286" height="24" rx="5" fill="#ffffff" stroke="#9e9e9e" stroke-width="1.2"/>
+<text x="500" y="387" text-anchor="middle" font-size="10.5" fill="#37474f">parses the turn, runs the tool, appends the result</text>
+<path d="M504,432 L686,432" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="595.0" y="425" text-anchor="middle" font-size="10.5" fill="#455a64" stroke="#fafafa" stroke-width="4" paint-order="stroke">4  the finished episode</text>
+<text x="595.0" y="446" text-anchor="middle" font-size="10.5" fill="#455a64" stroke="#fafafa" stroke-width="4" paint-order="stroke">final state and transcript</text>
+<path d="M686,474 L504,474" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="595.0" y="467" text-anchor="middle" font-size="10.5" fill="#455a64" stroke="#fafafa" stroke-width="4" paint-order="stroke">the reward</text>
+<path d="M496,512 L114,512" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="305.0" y="505" text-anchor="middle" font-size="10.5" fill="#455a64" stroke="#fafafa" stroke-width="4" paint-order="stroke">the episode: its tokens, the saved log-probabilities, the reward</text>
+<rect x="20" y="530" width="250" height="84" rx="7" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="145.0" y="549" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">5 to 7  build the rows and update</text>
+<text x="145.0" y="564" text-anchor="middle" font-size="11" fill="#37474f">advantages inside each group,</text>
+<text x="145.0" y="579" text-anchor="middle" font-size="11" fill="#37474f">training rows with the mask,</text>
+<text x="145.0" y="594" text-anchor="middle" font-size="11" fill="#37474f">clipped loss and KL penalty, one update</text>
+<text x="290" y="566" text-anchor="start" font-size="11" fill="#37474f">8  The episodes are thrown away, and the step starts</text>
+<text x="290" y="582" text-anchor="start" font-size="11" fill="#37474f">again at 1 with the updated weights.</text>
+<text x="20" y="642" text-anchor="start" font-size="11" fill="#37474f" font-weight="700">A server is a program that waits for requests and answers them.</text>
+<text x="20" y="658" text-anchor="start" font-size="11" fill="#37474f">The rollout server answers one kind of request: here is a conversation, write the next turn.</text>
+<text x="20" y="680" text-anchor="start" font-size="11" fill="#37474f" font-weight="700">A worker is a program that does one job at a time.</text>
+<text x="20" y="696" text-anchor="start" font-size="11" fill="#37474f">An environment worker's job is one episode, from reset to grade. Dozens run at once and all ask the same rollout server.</text>
+<text x="20" y="716" text-anchor="start" font-size="11" fill="#37474f">Green arrow: weights. Grey arrows: text and numbers. No gradient crosses between programs.</text></svg>

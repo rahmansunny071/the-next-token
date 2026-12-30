@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="900" height="340" viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="shadow">
+      <feDropShadow dx="1" dy="1.5" stdDeviation="2" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="#4a4a6a"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrRed" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="#c62828"/>
+    </marker>
+    <marker id="arrBlue" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="#1565c0"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="340" fill="#fafafc" rx="8"/>
+
+  <text x="450" y="22" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="bold" fill="#222">Word2Vec Skip-Gram with Negative Sampling</text>
+
+  <!-- ===== LEFT SECTION: Training Setup ===== -->
+  <rect x="12" y="36" width="250" height="290" rx="8" fill="#fff" stroke="#e0e0e0" stroke-width="1" filter="url(#shadow)"/>
+  <text x="137" y="55" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" font-weight="bold" fill="#333">Training Setup</text>
+
+  <!-- Sentence -->
+  <text x="137" y="78" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9" fill="#888">Sentence:</text>
+
+  <!-- Words with highlighting -->
+  <text x="30" y="100" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" fill="#888">the</text>
+
+  <!-- "cat" - context (blue) -->
+  <rect x="55" y="87" width="32" height="18" rx="4" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1"/>
+  <text x="71" y="100" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" fill="#1565c0" font-weight="bold">cat</text>
+
+  <!-- "sat" - center (indigo) -->
+  <rect x="94" y="85" width="30" height="22" rx="4" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.5"/>
+  <text x="109" y="101" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" fill="#3949ab" font-weight="bold">sat</text>
+
+  <!-- "on" - context (blue) -->
+  <rect x="131" y="87" width="24" height="18" rx="4" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1"/>
+  <text x="143" y="100" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" fill="#1565c0" font-weight="bold">on</text>
+
+  <text x="163" y="100" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" fill="#888">the</text>
+  <text x="188" y="100" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" fill="#888">mat</text>
+
+  <!-- Window bracket -->
+  <path d="M57,83 L57,78 L153,78 L153,83" fill="none" stroke="#7986cb" stroke-width="1.2"/>
+  <text x="105" y="74" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8" fill="#7986cb">window = 1</text>
+
+  <!-- Training pairs -->
+  <text x="137" y="128" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="bold" fill="#333">Training Pairs:</text>
+
+  <!-- Positive pairs -->
+  <rect x="30" y="135" width="200" height="36" rx="4" fill="#e8f5e9" stroke="#66bb6a" stroke-width="0.8"/>
+  <text x="130" y="150" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9" fill="#2e7d32">+ (sat, cat) push together</text>
+  <text x="130" y="164" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9" fill="#2e7d32">+ (sat, on)  push together</text>
+
+  <!-- Negative pairs -->
+  <rect x="30" y="178" width="200" height="50" rx="4" fill="#fce4ec" stroke="#ef9a9a" stroke-width="0.8"/>
+  <text x="130" y="193" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9" fill="#c62828">- (sat, king)  push apart</text>
+  <text x="130" y="206" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9" fill="#c62828">- (sat, blue)  push apart</text>
+  <text x="130" y="219" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9" fill="#c62828">- (sat, seven) push apart</text>
+
+  <!-- Objective -->
+  <rect x="25" y="238" width="218" height="38" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="0.8"/>
+  <text x="134" y="254" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8" fill="#e65100" font-weight="bold">Negative Sampling Objective:</text>
+  <text x="134" y="268" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8" fill="#e65100">max log sigma(v'_c . v_w) + k E[log sigma(-v'_n . v_w)]</text>
+
+  <!-- Efficiency note -->
+  <text x="137" y="296" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8" fill="#888">k=5-20 negatives vs full |V| softmax</text>
+  <text x="137" y="310" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8" fill="#888">O(k) vs O(|V|) per step</text>
+
+  <!-- ===== CENTER SECTION: Architecture ===== -->
+  <rect x="275" y="36" width="270" height="290" rx="8" fill="#fff" stroke="#e0e0e0" stroke-width="1" filter="url(#shadow)"/>
+  <text x="410" y="55" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" font-weight="bold" fill="#333">Architecture</text>
+
+  <!-- One-hot input vector (tall thin rect) -->
+  <rect x="295" y="68" width="18" height="80" rx="2" fill="#f5f5f5" stroke="#bdbdbd" stroke-width="0.8"/>
+  <!-- One cell highlighted -->
+  <rect x="296" y="96" width="16" height="8" rx="1" fill="#7986cb"/>
+  <!-- Grid lines for cells -->
+  <line x1="295" y1="76" x2="313" y2="76" stroke="#e0e0e0" stroke-width="0.3"/>
+  <line x1="295" y1="84" x2="313" y2="84" stroke="#e0e0e0" stroke-width="0.3"/>
+  <line x1="295" y1="92" x2="313" y2="92" stroke="#e0e0e0" stroke-width="0.3"/>
+  <line x1="295" y1="100" x2="313" y2="100" stroke="#e0e0e0" stroke-width="0.3"/>
+  <line x1="295" y1="108" x2="313" y2="108" stroke="#e0e0e0" stroke-width="0.3"/>
+  <line x1="295" y1="116" x2="313" y2="116" stroke="#e0e0e0" stroke-width="0.3"/>
+  <line x1="295" y1="124" x2="313" y2="124" stroke="#e0e0e0" stroke-width="0.3"/>
+  <line x1="295" y1="132" x2="313" y2="132" stroke="#e0e0e0" stroke-width="0.3"/>
+  <line x1="295" y1="140" x2="313" y2="140" stroke="#e0e0e0" stroke-width="0.3"/>
+  <text x="304" y="162" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8" fill="#7986cb">w_I</text>
+  <text x="304" y="173" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="7" fill="#999">one-hot</text>
+  <text x="304" y="183" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="7" fill="#999">|V| dim</text>
+
+  <!-- Arrow down to W_in -->
+  <line x1="320" y1="108" x2="345" y2="108" stroke="#4a4a6a" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- W_in embedding matrix -->
+  <rect x="350" y="80" width="60" height="56" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="380" y="104" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9" font-weight="bold" fill="#1565c0">W_in</text>
+  <text x="380" y="118" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="7" fill="#1976d2">V x d</text>
+  <text x="380" y="128" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="7" fill="#1976d2">Embed</text>
+
+  <!-- Arrow to embedding vector -->
+  <line x1="412" y1="108" x2="430" y2="108" stroke="#4a4a6a" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Hidden layer / embedding vector -->
+  <rect x="434" y="96" width="72" height="24" rx="4" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="470" y="112" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9" font-weight="bold" fill="#e65100">v_wI</text>
+  <text x="470" y="132" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="7" fill="#999">embedding in R^d</text>
+
+  <!-- Arrows to positive and negative scoring -->
+  <!-- Positive path -->
+  <line x1="470" y1="120" x2="470" y2="160" stroke="#4a4a6a" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- W_out matrix -->
+  <rect x="440" y="165" width="60" height="36" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="470" y="180" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="9" font-weight="bold" fill="#1565c0">W_out</text>
+  <text x="470" y="194" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="7" fill="#1976d2">d x V</text>
+
+  <!-- Arrow to scoring -->
+  <line x1="470" y1="203" x2="470" y2="218" stroke="#4a4a6a" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- Positive pair node -->
+  <circle cx="430" cy="240" r="16" fill="#e8f5e9" stroke="#66bb6a" stroke-width="1.5"/>
+  <text x="430" y="244" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#2e7d32">+</text>
+  <text x="430" y="268" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="7" fill="#2e7d32">positive pair</text>
+  <text x="430" y="278" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="7" fill="#2e7d32">(center, context)</text>
+
+  <!-- Negative sample nodes -->
+  <circle cx="490" cy="240" r="12" fill="#fce4ec" stroke="#ef9a9a" stroke-width="1.2"/>
+  <text x="490" y="244" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="bold" fill="#c62828">-</text>
+  <circle cx="510" cy="258" r="10" fill="#fce4ec" stroke="#ef9a9a" stroke-width="1"/>
+  <text x="510" y="262" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="bold" fill="#c62828">-</text>
+  <circle cx="520" cy="238" r="10" fill="#fce4ec" stroke="#ef9a9a" stroke-width="1"/>
+  <text x="520" y="242" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="bold" fill="#c62828">-</text>
+  <text x="510" y="282" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="7" fill="#c62828">k negative</text>
+  <text x="510" y="292" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="7" fill="#c62828">samples</text>
+
+  <!-- Key insight -->
+  <rect x="290" y="300" width="240" height="18" rx="3" fill="#e8eaf6" stroke="#7986cb" stroke-width="0.6"/>
+  <text x="410" y="313" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8" fill="#3949ab">Lookup is just row selection — no multiply!</text>
+
+  <!-- ===== RIGHT SECTION: Resulting Geometry ===== -->
+  <rect x="558" y="36" width="330" height="290" rx="8" fill="#fff" stroke="#e0e0e0" stroke-width="1" filter="url(#shadow)"/>
+  <text x="723" y="55" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" font-weight="bold" fill="#333">Resulting Embedding Geometry</text>
+
+  <!-- 2D scatter plot area -->
+  <rect x="575" y="64" width="296" height="210" rx="4" fill="#fafafc" stroke="#e0e0e0" stroke-width="0.5"/>
+  <!-- Light grid -->
+  <line x1="575" y1="130" x2="871" y2="130" stroke="#f0f0f0" stroke-width="0.5"/>
+  <line x1="575" y1="195" x2="871" y2="195" stroke="#f0f0f0" stroke-width="0.5"/>
+  <line x1="672" y1="64" x2="672" y2="274" stroke="#f0f0f0" stroke-width="0.5"/>
+  <line x1="770" y1="64" x2="770" y2="274" stroke="#f0f0f0" stroke-width="0.5"/>
+
+  <!-- Animal cluster (bottom-left area) -->
+  <circle cx="610" cy="215" r="4" fill="#64b5f6"/>
+  <text x="620" y="218" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8" fill="#1565c0">cat</text>
+  <circle cx="625" cy="235" r="4" fill="#64b5f6"/>
+  <text x="635" y="238" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8" fill="#1565c0">dog</text>
+  <circle cx="598" cy="242" r="4" fill="#64b5f6"/>
+  <text x="607" y="245" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8" fill="#1565c0">fish</text>
+  <!-- Cluster circle -->
+  <ellipse cx="612" cy="230" rx="30" ry="25" fill="none" stroke="#64b5f6" stroke-width="0.6" stroke-dasharray="3,3"/>
+
+  <!-- Royal cluster (upper-right area) -->
+  <circle cx="780" cy="95" r="4" fill="#ffb74d"/>
+  <text x="792" y="98" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8" fill="#e65100">king</text>
+  <circle cx="820" cy="110" r="4" fill="#ffb74d"/>
+  <text x="832" y="113" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8" fill="#e65100">queen</text>
+  <circle cx="795" cy="125" r="4" fill="#ffb74d"/>
+  <text x="807" y="128" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8" fill="#e65100">prince</text>
+  <!-- Cluster circle -->
+  <ellipse cx="800" cy="108" rx="35" ry="25" fill="none" stroke="#ffb74d" stroke-width="0.6" stroke-dasharray="3,3"/>
+
+  <!-- Gender vectors: man and woman points -->
+  <circle cx="720" cy="160" r="3.5" fill="#7986cb"/>
+  <text x="732" y="163" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8" fill="#3949ab">man</text>
+  <circle cx="760" cy="175" r="3.5" fill="#ef9a9a"/>
+  <text x="772" y="178" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8" fill="#c62828">woman</text>
+
+  <!-- Vector arithmetic arrows -->
+  <!-- king -> queen (the analogy arrow, parallel to man -> woman) -->
+  <line x1="784" y1="95" x2="816" y2="110" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrGreen)"/>
+  <!-- man -> woman (parallel) -->
+  <line x1="724" y1="160" x2="756" y2="175" stroke="#2e7d32" stroke-width="1.5" marker-end="url(#arrGreen)"/>
+
+  <!-- Dashed lines showing parallelism -->
+  <line x1="780" y1="95" x2="720" y2="160" stroke="#999" stroke-width="0.5" stroke-dasharray="3,3"/>
+  <line x1="820" y1="110" x2="760" y2="175" stroke="#999" stroke-width="0.5" stroke-dasharray="3,3"/>
+
+  <!-- Some scattered other words -->
+  <circle cx="660" cy="150" r="3" fill="#bdbdbd"/>
+  <text x="668" y="153" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="7" fill="#999">run</text>
+  <circle cx="700" cy="200" r="3" fill="#bdbdbd"/>
+  <text x="708" y="203" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="7" fill="#999">walk</text>
+  <circle cx="690" cy="120" r="3" fill="#bdbdbd"/>
+  <text x="698" y="123" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="7" fill="#999">big</text>
+  <circle cx="840" cy="180" r="3" fill="#bdbdbd"/>
+  <text x="848" y="183" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="7" fill="#999">small</text>
+
+  <!-- Analogy formula box -->
+  <rect x="580" y="280" width="290" height="36" rx="5" fill="#fff8e1" stroke="#f9a825" stroke-width="0.8"/>
+  <text x="725" y="296" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10" font-weight="bold" fill="#e65100">v_king - v_man + v_woman ~ v_queen</text>
+  <text x="725" y="310" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="8" fill="#888">Parallel structure encodes semantic relationships</text>
+</svg>

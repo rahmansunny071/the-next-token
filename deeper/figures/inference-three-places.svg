@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 832" font-family="'Segoe UI', system-ui, -apple-system, sans-serif"><defs><marker id="a" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#455a64"/></marker><marker id="g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#2e7d32"/></marker><marker id="f" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#607d8b"/></marker></defs><rect width="790" height="832" rx="10" fill="#fafafa"/>
+<text x="395.0" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#2d2d44">Three places a weight can be, and why it is fetched again on every pass</text>
+<text x="395.0" y="47" text-anchor="middle" font-size="11.5" fill="#666">Only the last place can multiply, and it holds megabytes. The weights are gigabytes.</text>
+<rect x="20" y="66" width="170" height="104" rx="7" fill="#ffffff" stroke="#9e9e9e" stroke-width="1.5"/>
+<text x="105.0" y="85" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Disk</text>
+<text x="105.0" y="99" text-anchor="middle" font-size="10.5" font-style="italic" fill="#9e9e9e">hundreds of GB</text>
+<text x="105.0" y="114" text-anchor="middle" font-size="11" fill="#37474f">holds everything</text>
+<text x="105.0" y="129" text-anchor="middle" font-size="11" fill="#37474f">the weights rest here</text>
+<text x="105.0" y="144" text-anchor="middle" font-size="11" fill="#37474f">while the server is off</text>
+<rect x="266" y="66" width="258" height="104" rx="7" fill="#eceff1" stroke="#607d8b" stroke-width="1.5"/>
+<text x="395.0" y="85" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">The chip's memory (HBM)</text>
+<text x="395.0" y="99" text-anchor="middle" font-size="10.5" font-style="italic" fill="#607d8b">80 GB</text>
+<text x="395.0" y="114" text-anchor="middle" font-size="11" fill="#37474f">the weights stay here for as</text>
+<text x="395.0" y="129" text-anchor="middle" font-size="11" fill="#37474f">long as the server runs</text>
+<text x="395.0" y="144" text-anchor="middle" font-size="11" fill="#37474f">GPT-2 small 0.25 GB · Qwen3-4B 8.0 GB</text>
+<rect x="600" y="66" width="170" height="104" rx="7" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="685.0" y="85" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Arithmetic units</text>
+<text x="685.0" y="99" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1565c0">about 50 MB of fast storage</text>
+<text x="685.0" y="114" text-anchor="middle" font-size="11" fill="#37474f">a weight must be here to be</text>
+<text x="685.0" y="129" text-anchor="middle" font-size="11" fill="#37474f">multiplied. The running result</text>
+<text x="685.0" y="144" text-anchor="middle" font-size="11" fill="#37474f">stays here: about 8 KB</text>
+<path d="M192,118 L264,118" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="228" y="104" text-anchor="middle" font-size="10.5" fill="#37474f">copied once,</text>
+<text x="228" y="138" text-anchor="middle" font-size="10.5" fill="#37474f">at start-up</text>
+<path d="M526,118 L598,118" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<text x="562" y="96" text-anchor="middle" font-size="10.5" fill="#2e7d32">every pass,</text>
+<text x="562" y="109" text-anchor="middle" font-size="10.5" fill="#2e7d32">every weight</text>
+<text x="562" y="138" text-anchor="middle" font-size="10.5" fill="#2e7d32">≤ 3 TB/s</text>
+<text x="20" y="204" text-anchor="start" font-size="12.5" fill="#37474f" font-weight="700">How the sizes compare</text>
+<rect x="20" y="216" width="12" height="12" rx="2" fill="#e3f2fd" stroke="#1565c0" stroke-width="1"/>
+<text x="40" y="227" text-anchor="start" font-size="11" fill="#37474f">one square = 50 MB, what fits beside the arithmetic units at one moment</text>
+<text x="20" y="258" text-anchor="start" font-size="11" fill="#37474f" font-weight="700">GPT-2 small, 0.25 GB</text>
+<rect x="190" y="247" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="205" y="247" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="220" y="247" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="235" y="247" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="250" y="247" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<text x="275" y="258" text-anchor="start" font-size="11" fill="#37474f">5 squares</text>
+<text x="20" y="290" text-anchor="start" font-size="11" fill="#37474f" font-weight="700">Qwen3-4B, 8.0 GB</text>
+<rect x="190" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="205" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="220" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="235" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="250" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="265" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="280" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="295" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="310" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="325" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="340" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="355" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="370" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="385" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="400" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="415" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="430" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="445" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="460" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="475" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="490" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="505" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="520" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="535" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="550" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="565" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="580" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="595" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="610" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="625" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="640" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="655" y="279" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="190" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="205" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="220" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="235" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="250" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="265" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="280" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="295" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="310" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="325" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="340" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="355" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="370" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="385" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="400" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="415" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="430" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="445" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="460" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="475" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="490" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="505" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="520" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="535" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="550" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="565" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="580" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="595" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="610" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="625" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="640" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="655" y="294" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="190" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="205" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="220" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="235" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="250" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="265" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="280" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="295" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="310" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="325" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="340" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="355" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="370" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="385" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="400" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="415" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="430" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="445" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="460" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="475" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="490" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="505" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="520" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="535" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="550" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="565" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="580" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="595" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="610" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="625" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="640" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="655" y="309" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="190" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="205" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="220" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="235" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="250" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="265" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="280" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="295" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="310" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="325" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="340" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="355" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="370" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="385" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="400" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="415" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="430" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="445" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="460" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="475" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="490" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="505" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="520" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="535" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="550" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="565" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="580" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="595" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="610" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="625" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="640" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="655" y="324" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="190" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="205" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="220" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="235" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="250" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="265" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="280" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="295" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="310" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="325" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="340" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="355" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="370" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="385" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="400" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="415" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="430" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="445" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="460" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="475" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="490" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="505" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="520" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="535" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="550" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="565" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="580" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="595" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="610" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="625" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="640" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<rect x="655" y="339" width="12" height="12" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1"/>
+<text x="680" y="314" text-anchor="start" font-size="11" fill="#37474f">160 squares</text>
+<text x="20" y="374" text-anchor="start" font-size="11" fill="#37474f">The chip's memory, 80 GB, would be 1,600 squares: ten of the Qwen3-4B blocks above.</text>
+<text x="20" y="408" text-anchor="start" font-size="12.5" fill="#37474f" font-weight="700">So every pass streams all of them past, one piece at a time (GPT-2 small)</text>
+<text x="20" y="426" text-anchor="start" font-size="11" fill="#37474f">A piece is a run of weights small enough to fit beside the arithmetic units, taken in the order the pass uses them: the 12 blocks, then</text>
+<text x="20" y="442" text-anchor="start" font-size="11" fill="#37474f">the output layer. Three blocks are 3 × 14 MB = 43 MB. The output layer is 77 MB, too big for one piece, so it goes in two halves of 39 MB.</text>
+<text x="20" y="473" text-anchor="start" font-size="11.5" fill="#37474f" font-weight="700">Prefill</text>
+<text x="20" y="488" text-anchor="start" font-size="10.5" fill="#37474f">5 tokens go in</text>
+<rect x="132" y="460" width="80" height="28" rx="5" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="172.0" y="477.5" text-anchor="middle" font-size="10" fill="#263238">blocks 1–3</text>
+<path d="M212,474 L225,474" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<rect x="226" y="460" width="80" height="28" rx="5" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="266.0" y="477.5" text-anchor="middle" font-size="10" fill="#263238">blocks 4–6</text>
+<path d="M306,474 L319,474" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<rect x="320" y="460" width="80" height="28" rx="5" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="360.0" y="477.5" text-anchor="middle" font-size="10" fill="#263238">blocks 7–9</text>
+<path d="M400,474 L413,474" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<rect x="414" y="460" width="80" height="28" rx="5" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="454.0" y="477.5" text-anchor="middle" font-size="10" fill="#263238">blocks 10–12</text>
+<path d="M494,474 L507,474" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<rect x="508" y="460" width="80" height="28" rx="5" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="548.0" y="477.5" text-anchor="middle" font-size="10" fill="#263238">output, half 1</text>
+<path d="M588,474 L601,474" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<rect x="602" y="460" width="80" height="28" rx="5" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="642.0" y="477.5" text-anchor="middle" font-size="10" fill="#263238">output, half 2</text>
+<path d="M682,474 L695,474" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<rect x="696" y="460" width="84" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="738.0" y="477.5" text-anchor="middle" font-size="10" fill="#263238">“Paris” out</text>
+<text x="405" y="506" text-anchor="middle" font-size="10.5" fill="#2e7d32">decode step 1 needs “Paris” first, and starts with no weights in place</text>
+<path d="M780,474 L786,474 L786,512 L120,512 L120,544 L129,544" fill="none" stroke="#2e7d32" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#g)"/>
+<text x="20" y="543" text-anchor="start" font-size="11.5" fill="#37474f" font-weight="700">Decode step 1</text>
+<text x="20" y="558" text-anchor="start" font-size="10.5" fill="#37474f">“Paris” goes in</text>
+<rect x="132" y="530" width="80" height="28" rx="5" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="172.0" y="547.5" text-anchor="middle" font-size="10" fill="#263238">blocks 1–3</text>
+<path d="M212,544 L225,544" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<rect x="226" y="530" width="80" height="28" rx="5" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="266.0" y="547.5" text-anchor="middle" font-size="10" fill="#263238">blocks 4–6</text>
+<path d="M306,544 L319,544" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<rect x="320" y="530" width="80" height="28" rx="5" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="360.0" y="547.5" text-anchor="middle" font-size="10" fill="#263238">blocks 7–9</text>
+<path d="M400,544 L413,544" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<rect x="414" y="530" width="80" height="28" rx="5" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="454.0" y="547.5" text-anchor="middle" font-size="10" fill="#263238">blocks 10–12</text>
+<path d="M494,544 L507,544" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<rect x="508" y="530" width="80" height="28" rx="5" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="548.0" y="547.5" text-anchor="middle" font-size="10" fill="#263238">output, half 1</text>
+<path d="M588,544 L601,544" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<rect x="602" y="530" width="80" height="28" rx="5" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="642.0" y="547.5" text-anchor="middle" font-size="10" fill="#263238">output, half 2</text>
+<path d="M682,544 L695,544" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<rect x="696" y="530" width="84" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="738.0" y="547.5" text-anchor="middle" font-size="10" fill="#263238">“.” out</text>
+<text x="405" y="576" text-anchor="middle" font-size="10.5" fill="#2e7d32">decode step 2 needs “.” first, and starts with no weights in place</text>
+<path d="M780,544 L786,544 L786,582 L120,582 L120,614 L129,614" fill="none" stroke="#2e7d32" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#g)"/>
+<text x="20" y="613" text-anchor="start" font-size="11.5" fill="#37474f" font-weight="700">Decode step 2</text>
+<text x="20" y="628" text-anchor="start" font-size="10.5" fill="#37474f">“.” goes in</text>
+<rect x="132" y="600" width="80" height="28" rx="5" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="172.0" y="617.5" text-anchor="middle" font-size="10" fill="#263238">blocks 1–3</text>
+<path d="M212,614 L225,614" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<rect x="226" y="600" width="80" height="28" rx="5" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="266.0" y="617.5" text-anchor="middle" font-size="10" fill="#263238">blocks 4–6</text>
+<path d="M306,614 L319,614" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<rect x="320" y="600" width="80" height="28" rx="5" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="360.0" y="617.5" text-anchor="middle" font-size="10" fill="#263238">blocks 7–9</text>
+<path d="M400,614 L413,614" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<rect x="414" y="600" width="80" height="28" rx="5" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="454.0" y="617.5" text-anchor="middle" font-size="10" fill="#263238">blocks 10–12</text>
+<path d="M494,614 L507,614" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<rect x="508" y="600" width="80" height="28" rx="5" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="548.0" y="617.5" text-anchor="middle" font-size="10" fill="#263238">output, half 1</text>
+<path d="M588,614 L601,614" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<rect x="602" y="600" width="80" height="28" rx="5" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="642.0" y="617.5" text-anchor="middle" font-size="10" fill="#263238">output, half 2</text>
+<path d="M682,614 L695,614" fill="none" stroke="#2e7d32" stroke-width="1.8" marker-end="url(#g)"/>
+<rect x="696" y="600" width="84" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="738.0" y="617.5" text-anchor="middle" font-size="10" fill="#263238">end of turn out</text>
+<text x="20" y="652" text-anchor="start" font-size="11" fill="#37474f">Each piece is moved in, used on every token of the pass, and dropped to make room for the next. The arithmetic does not wait</text>
+<text x="20" y="668" text-anchor="start" font-size="11" fill="#37474f">for all six: it runs on each piece as it arrives. But the token comes out only after the last piece, the end of the output layer.</text>
+<text x="20" y="690" text-anchor="start" font-size="11" fill="#37474f">The running result, i.e. the residual stream (one vector of 768 numbers per token), stays beside the arithmetic units for the whole pass.</text>
+<text x="20" y="706" text-anchor="start" font-size="11" fill="#37474f">Only the keys and values are written out, to the cache in the chip's memory. Everything else a pass computed is dropped when it ends.</text>
+<text x="20" y="728" text-anchor="start" font-size="11" fill="#37474f">When a pass ends, blocks 1–3 were dropped long ago. The next pass needs them first, so they are fetched again.</text>
+<text x="20" y="744" text-anchor="start" font-size="11" fill="#37474f">Nothing was removed from the chip's memory: what moves is a copy.</text>
+<text x="20" y="770" text-anchor="start" font-size="11.5" fill="#37474f" font-weight="700">Time for one pass that is waiting on memory = bytes fetched ÷ bandwidth</text>
+<text x="20" y="788" text-anchor="start" font-size="11" fill="#37474f">GPT-2 small: 0.25 GB ÷ 3 TB/s = 0.083 ms.     Qwen3-4B: 8.0 GB ÷ 3 TB/s = 2.7 ms.</text>
+<text x="20" y="812" text-anchor="start" font-size="10.5" fill="#37474f">The 50 MB is the on-chip cache of an Nvidia H100. The other numbers are the reference accelerator's.</text></svg>

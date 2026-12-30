@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="780" height="520" viewBox="0 0 780 520" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#607d8b"/></marker>
+  </defs>
+  <rect width="780" height="520" fill="#fafafa" rx="10"/>
+  <text x="390" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#263238">Qwen3-4B: the whole stack, and one decoder block</text>
+
+  <!-- left stack -->
+  <g font-size="11">
+    <rect x="40" y="56" width="200" height="34" rx="6" fill="#e6f4ea" stroke="#34a853"/>
+    <text x="140" y="77" text-anchor="middle" fill="#1e6b34">token ids</text>
+    <line x1="140" y1="90" x2="140" y2="106" stroke="#607d8b" stroke-width="1.5" marker-end="url(#ar)"/>
+    <rect x="40" y="110" width="200" height="40" rx="6" fill="#e3f0fd" stroke="#1e88e5"/>
+    <text x="140" y="127" text-anchor="middle" fill="#0d47a1" font-weight="700">embedding</text>
+    <text x="140" y="142" text-anchor="middle" fill="#0d47a1">151,936 × 2,560</text>
+    <line x1="140" y1="150" x2="140" y2="166" stroke="#607d8b" stroke-width="1.5" marker-end="url(#ar)"/>
+    <rect x="40" y="170" width="200" height="150" rx="8" fill="#f3e8fd" stroke="#8e24aa" stroke-width="1.5"/>
+    <rect x="52" y="182" width="176" height="24" rx="4" fill="#fff"/><text x="140" y="198" text-anchor="middle" fill="#5e1a7a">decoder block 0</text>
+    <rect x="52" y="210" width="176" height="24" rx="4" fill="#fff"/><text x="140" y="226" text-anchor="middle" fill="#5e1a7a">decoder block 1</text>
+    <text x="140" y="254" text-anchor="middle" fill="#5e1a7a" font-size="14">⋮</text>
+    <rect x="52" y="266" width="176" height="24" rx="4" fill="#fff"/><text x="140" y="282" text-anchor="middle" fill="#5e1a7a">decoder block 35</text>
+    <text x="140" y="310" text-anchor="middle" fill="#5e1a7a" font-weight="700">× 36 layers</text>
+    <line x1="140" y1="320" x2="140" y2="336" stroke="#607d8b" stroke-width="1.5" marker-end="url(#ar)"/>
+    <rect x="40" y="340" width="200" height="28" rx="6" fill="#eceff1" stroke="#78909c"/>
+    <text x="140" y="358" text-anchor="middle" fill="#37474f">final RMSNorm</text>
+    <line x1="140" y1="368" x2="140" y2="384" stroke="#607d8b" stroke-width="1.5" marker-end="url(#ar)"/>
+    <rect x="40" y="388" width="200" height="40" rx="6" fill="#e3f0fd" stroke="#1e88e5"/>
+    <text x="140" y="405" text-anchor="middle" fill="#0d47a1" font-weight="700">LM head = embeddingᵀ</text>
+    <text x="140" y="420" text-anchor="middle" fill="#0d47a1">(tied weights)</text>
+    <line x1="140" y1="428" x2="140" y2="444" stroke="#607d8b" stroke-width="1.5" marker-end="url(#ar)"/>
+    <rect x="40" y="448" width="200" height="34" rx="6" fill="#fff4d6" stroke="#f2a900"/>
+    <text x="140" y="469" text-anchor="middle" fill="#8a5a00">next-token logits (151,936)</text>
+  </g>
+  <!-- zoom lines -->
+  <line x1="228" y1="194" x2="300" y2="62" stroke="#b0bec5" stroke-dasharray="4 3"/>
+  <line x1="228" y1="194" x2="300" y2="478" stroke="#b0bec5" stroke-dasharray="4 3"/>
+
+  <!-- one block -->
+  <rect x="300" y="62" width="456" height="416" rx="10" fill="#ffffff" stroke="#8e24aa" stroke-width="1.5"/>
+  <text x="528" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#5e1a7a">one decoder block (pre-norm, residual)</text>
+  <g font-size="11">
+    <rect x="320" y="98" width="200" height="26" rx="5" fill="#eceff1"/><text x="420" y="115" text-anchor="middle" fill="#37474f">RMSNorm</text>
+    <line x1="420" y1="124" x2="420" y2="136" stroke="#607d8b" stroke-width="1.5" marker-end="url(#ar)"/>
+    <rect x="320" y="140" width="200" height="130" rx="8" fill="#e3f0fd" stroke="#1e88e5"/>
+    <text x="420" y="158" text-anchor="middle" font-weight="700" fill="#0d47a1">grouped-query attention</text>
+    <text x="332" y="178" fill="#0d47a1">q_proj  2,560 → 32 heads × 128</text>
+    <text x="332" y="195" fill="#0d47a1">k_proj  2,560 → 8 heads × 128</text>
+    <text x="332" y="212" fill="#0d47a1">v_proj  2,560 → 8 heads × 128</text>
+    <text x="332" y="229" fill="#0d47a1">QK-RMSNorm · RoPE θ = 5,000,000</text>
+    <text x="332" y="246" fill="#0d47a1">4 query heads share each K/V head</text>
+    <text x="332" y="263" fill="#0d47a1">o_proj  4,096 → 2,560</text>
+    <line x1="420" y1="270" x2="420" y2="290" stroke="#607d8b" stroke-width="1.5" marker-end="url(#ar)"/>
+    <circle cx="420" cy="300" r="9" fill="#fff" stroke="#607d8b"/><text x="420" y="304" text-anchor="middle" fill="#37474f">+</text>
+    <line x1="420" y1="309" x2="420" y2="322" stroke="#607d8b" stroke-width="1.5" marker-end="url(#ar)"/>
+    <rect x="320" y="326" width="200" height="26" rx="5" fill="#eceff1"/><text x="420" y="343" text-anchor="middle" fill="#37474f">RMSNorm</text>
+    <line x1="420" y1="352" x2="420" y2="364" stroke="#607d8b" stroke-width="1.5" marker-end="url(#ar)"/>
+    <rect x="320" y="368" width="200" height="72" rx="8" fill="#e3f0fd" stroke="#1e88e5"/>
+    <text x="420" y="386" text-anchor="middle" font-weight="700" fill="#0d47a1">SwiGLU MLP</text>
+    <text x="332" y="404" fill="#0d47a1">gate_proj, up_proj  2,560 → 9,728</text>
+    <text x="332" y="420" fill="#0d47a1">silu(gate) ⊙ up</text>
+    <text x="332" y="436" fill="#0d47a1">down_proj  9,728 → 2,560</text>
+    <line x1="420" y1="440" x2="420" y2="452" stroke="#607d8b" stroke-width="1.5"/>
+    <circle cx="420" cy="461" r="9" fill="#fff" stroke="#607d8b"/><text x="420" y="465" text-anchor="middle" fill="#37474f">+</text>
+    <!-- residual paths -->
+    <path d="M318,111 L306,111 L306,300 L411,300" fill="none" stroke="#b0bec5" stroke-width="1.5"/>
+    <path d="M318,339 L306,339 L306,461 L411,461" fill="none" stroke="#b0bec5" stroke-width="1.5"/>
+  </g>
+  <text x="390" y="506" text-anchor="middle" font-size="10" fill="#607d8b">Dimensions from the model's config.json (hidden 2,560, 36 layers, 32 Q / 8 KV heads, head dim 128, MLP 9,728, vocab 151,936, tie_word_embeddings true).</text>
+</svg>

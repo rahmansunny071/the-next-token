@@ -221,3 +221,32 @@ svg.line{display:block;width:min(570px,100%);margin:0 0 8px -8px;font-family:sys
 .over-all button{margin-right:10px}
 @media(max-width:700px){.tape{padding:20px}.tape .said{font-size:22px;min-height:220px}.stories{columns:1}}
 .see{margin:10px auto 0;display:block;border:1px solid var(--accent);color:var(--accent);font:15px system-ui,sans-serif}
+/* Dive deeper: the chapter beside the story */
+#deeper{position:fixed;top:0;right:0;bottom:0;width:min(780px,96vw);background:#fff;border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(0,0,0,.14);overflow:auto;transform:translateX(105%);visibility:hidden;transition:transform .2s,visibility .2s;z-index:6;padding:0 34px 60px;outline:0;overscroll-behavior:contain}
+#deeper.show{transform:none;visibility:visible}
+#deeper .top{position:sticky;top:0;z-index:1;display:flex;gap:12px;align-items:center;margin:0 -34px;padding:12px 34px;background:var(--card);border-bottom:1px solid var(--line)}
+#deeper .top span{flex:1;color:var(--mute);font:600 13px system-ui,sans-serif}
+#deeper article{font-size:17px;line-height:1.62}
+#deeper .where{margin:26px 0 -14px;color:var(--accent2);font:600 13px system-ui,sans-serif}
+#deeper h2{font:600 28px/1.25 Georgia,serif;margin:24px 0 14px}#deeper p{margin:0 0 15px}#deeper li{margin:0 0 7px}#deeper li>p{margin:0 0 7px}
+#deeper a{color:var(--blue)}
+#deeper math{font-size:1.06em}#deeper math[display=block]{font-size:1.2em;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:8px 0}
+#deeper code{font:.86em ui-monospace,Menlo,Consolas,monospace;background:#f3f0e7;border-radius:4px;padding:1px 5px}
+#deeper pre{background:#faf8f2;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;line-height:1.5}#deeper pre code{background:none;padding:0}
+#deeper .wide{overflow-x:auto;margin:0 0 18px}#deeper table{border-collapse:collapse;font:15px/1.45 system-ui,sans-serif;min-width:60%}
+#deeper .wide:not(.with) .o{display:none}#deeper .more{display:block;margin:0 0 6px;padding:4px 10px;color:var(--mute);font:13px system-ui,sans-serif}
+#deeper th{background:var(--bg);text-align:left}#deeper td,#deeper th{vertical-align:top;padding:7px 11px}
+#deeper figure{margin:6px 0 22px;text-align:center}#deeper figure p{margin:0}#deeper figure img{max-width:100%;cursor:zoom-in;border:1px solid var(--line);border-radius:12px;background:#fff}
+#deeper figcaption{margin-top:8px;color:var(--mute);font:14px/1.5 system-ui,sans-serif;text-align:left}
+#deeper figure.big{overflow-x:auto}#deeper figure.big img{max-width:none;width:1200px;cursor:zoom-out}
+#deeper .box{border-left:4px solid var(--accent);background:#f1f7f5;border-radius:0 10px 10px 0;padding:12px 16px 2px;margin:0 0 18px}#deeper .box>b{display:block;margin-bottom:6px}
+#deeper .box.warning{border-color:var(--accent2);background:#fcf3ec}
+#deeper details{margin:0 0 16px;border:1px solid var(--line);border-radius:10px;background:#faf8f2}
+#deeper summary{cursor:pointer;padding:10px 14px;font:600 15px system-ui,sans-serif;color:var(--accent)}#deeper summary small{margin-right:8px;color:var(--mute);font-weight:400}
+#deeper details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:14px}#deeper details>:not(summary):not(#x){margin-left:16px;margin-right:16px}
+#deeper .math>summary{color:var(--blue)}#deeper .math{font:inherit;padding:0}#deeper .other>summary{color:var(--mute)}#deeper .example>summary{color:var(--accent2)}
+#deeper .sub{background:none}#deeper .sub>summary{font:600 18px Georgia,serif;color:var(--ink)}
+#deeper .near{display:flex;gap:12px;margin:30px 0 18px}#deeper .near button{flex:1;text-align:left;font:16px/1.35 Georgia,serif}#deeper .near .next{text-align:right}#deeper .near small{display:block;color:var(--mute);font:12px system-ui,sans-serif}
+#deeper .all h3{margin:14px 0 4px;font:600 14px system-ui,sans-serif;color:var(--mute)}#deeper .all button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 8px;font:15px/1.4 system-ui,sans-serif}
+#deeper .all button:hover{background:#fff}#deeper .all [aria-current]{background:#e4f0ec;font-weight:600}#deeper .all i{color:var(--mute);font-size:13px}
+@media(max-width:700px){#deeper{width:100vw;padding:0 18px 60px}#deeper .top{margin:0 -18px;padding:10px 18px}#deeper h2{font-size:24px}#deeper td{min-width:84px}#deeper td:last-child{min-width:190px}#bar{flex-wrap:wrap}#bar .src{flex-basis:100%}}
