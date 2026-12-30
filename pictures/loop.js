@@ -5,6 +5,7 @@
   const text = (par, x, y, t, s, c, at) => show(T(par, x, y, t, s, c || C.ink, at || BOLD));
   const model = (par, x, y, s, c, t, z) => { const h = sheet(par, x, y, s, c, Math.round(s / 26)); T(h, s / 2, s / 2 + 12, t, z || 36, '#fff', BOLD); return h; };
   const POL = C.blue, REW = C.gold, reward = (par, x, y, s) => { const h = sheet(par, x, y, s, '#a87a16', Math.round(s / 26)); T(h, s / 2, s / 2 - 6, 'reward', s / 6, '#fff', BOLD); T(h, s / 2, s / 2 + s / 6, 'model', s / 6, '#fff', BOLD); return h; };
+  Object.assign(PLAY.film.post, { model, reward, text }); // the other pictures of this chapter use them
 
   picture('loop-nokey', (p, svg) => {
     const g = G(svg);

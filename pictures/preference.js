@@ -4,6 +4,7 @@
   const GREY = '#8d97ab', PINK = '#f0c2b8', MINT = '#a9d3c3', sig = u => 1 / (1 + Math.exp(-u));
   const text = (par, x, y, t, s, c, at) => show(T(par, x, y, t, s, c || C.ink, at || BOLD));
   const person = (par, x, y, c, s) => { const g = G(par, x, y); S('circle', { cy: -34 * (s || 1), r: 20 * (s || 1), fill: c }, g); S('path', { d: 'M-32 38 C-32 -8 32 -8 32 38 Z', fill: c, transform: `scale(${s || 1})` }, g); return g; };
+  PLAY.film.post.person = person;
   const crowd = (par, x, y, d) => range(100).map(i => S('circle', { cx: x + (i % 20) * d, cy: y + Math.floor(i / 20) * d, r: d * .36, fill: '#d8cdb0' }, par));
 
   picture('pref-easier', (p, svg) => {
