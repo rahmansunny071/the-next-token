@@ -47,6 +47,8 @@ In a Claude Code cloud session `gh issue`, `gh pr` and GraphQL are refused. Run 
 
 A new or changed script also needs `tools/faithful.js` (README, "Checking a script against the chapters"). It needs the lab's folder, so it is not in ci.yml.
 
+The checks run locally, not on GitHub: the maintainer asked for no GitHub Actions (2026-12-30, the free minutes were nearly used up). Run all of them on the branch's last commit before a merge, and say so in the PR. `ci.yml` holds the same list and starts only by hand.
+
 If ci.yml changes, update this list to match. Never fix a failure by skipping a story or loosening a check.
 
 ## Hard rules
