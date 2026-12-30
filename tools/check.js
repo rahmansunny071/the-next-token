@@ -31,7 +31,7 @@ for (const f of fs.readdirSync(path.join(root, 'scripts'))) for (const l of read
   const card = page.match(new RegExp('href="#' + h + '"[^>]*data-story="([^"]+)"'));
   if (!card || card[1].split(' ').reduce((n, x) => n + (read('scripts/' + x + '.js').match(/^topic:/gm) || []).length, 0) <= +(k || 0)) bad.push('scripts/' + f + ': no topic at ' + h + '/' + (k || 0));
 }
-// Every line that "Listen" changes is a line of a script.
+// Every line that a tape changes is a line of a script.
 const ear = {}; new Function('window', read('by-ear.js'))(ear);
 const voice = recorded.VOICE;
 const lines = JSON.parse(execFileSync('node', [path.join(__dirname, 'lines.js')], { encoding: 'utf8' }));
