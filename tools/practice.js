@@ -72,10 +72,14 @@ module.exports = {
     }
     press('Back to the board'); if (!document.querySelector('.quiz').hidden) return 'the questions do not close';
   }),
-  // Every place has a tape whose recordings are there, and a tape goes on with every timer of the page stopped, as on a locked phone.
-  'listen/inference/3': async page => {
+  // Every place is listed, and every story in it has a tape whose recordings are there.
+  listen: async page => {
     const lost = await page.evaluate(() => EXTRAS.listen.places().flatMap(p => p.cards).flatMap(c => { const t = EXTRAS.listen.story(c); return t.filter(x => x.text).length < 5 || t.some(x => !(x.d > 0) || !x.src) ? [c.dataset.name] : []; }));
     if (lost.length) return 'no whole tape for ' + lost.join(', ');
+    if (await page.evaluate(() => document.querySelectorAll('#extra .deck').length !== document.querySelectorAll('#home .place [data-story]:first-of-type').length + 1)) return 'a place is missing from the list';
+  },
+  // A tape goes on with every timer of the page stopped, as on a locked phone.
+  'listen/inference/3': async page => {
     const topic = () => page.evaluate(() => document.querySelector('.tape .title').textContent + ' | ' + document.querySelector('.tape .said').textContent), seen = new Set();
     await page.evaluate(() => { window.setTimeout = window.setInterval = window.requestAnimationFrame = () => 0; });
     for (let i = 0; i < 200 && seen.size < 8; i++) { seen.add(await topic()); await new Promise(r => setTimeout(r, 100)); }
