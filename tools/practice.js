@@ -88,4 +88,16 @@ module.exports = {
     const held = await topic(); await new Promise(r => setTimeout(r, 1500)); if (held !== await topic()) return 'Pause does not hold the tape';
     await page.evaluate(() => { [...document.querySelectorAll('.tape button')].find(b => b.textContent === 'Next story').click(); }); if (!/Four ways to a smaller cache/.test(await page.evaluate(() => document.querySelector('.tape').textContent))) return 'Next story does not go to the next story';
   },
+  // Only the questions of finished stories are asked, and they play to their end without a click: question, pause, answer.
+  recall: async page => {
+    const text = () => page.evaluate(() => document.querySelector('#extra').textContent);
+    if (!/There is none yet/.test(await text())) return 'questions are asked before a story is finished';
+    const want = await page.evaluate(() => { localStorage.setItem('llm-playground-finished', '["batching","attention"]'); const own = ['batching', 'attention'].flatMap(h => document.querySelector('[data-story][href="#' + h + '"]').dataset.story.split(' ')).flatMap(id => PLAY.parse(PLAY.scenes[id].script).steps).filter(s => s.t === 'aloud'); EXTRAS.open('recall'); return own.map(s => [s.q, s.a]); });
+    const heard = [];
+    for (let i = 0; i < 1500; i++) { const t = await page.evaluate(() => { const s = document.querySelector('.said p'); return s ? s.textContent : 'over'; }); if (t !== heard[heard.length - 1]) heard.push(t); if (t === 'over') break; await new Promise(r => setTimeout(r, 40)); }
+    if (heard[heard.length - 1] !== 'over') return 'recall does not end by itself';
+    const flat = t => t.replace(/\s+/g, ' ');
+    if (heard.length !== want.length * 2 + 1) return heard.length - 1 + ' lines heard in place of ' + want.length * 2;
+    for (const [q, a] of want) { const i = heard.indexOf(flat(q)); if (i < 0 || heard[i + 1] !== flat(a)) return 'not asked, or without its answer: ' + q; }
+  },
 };
