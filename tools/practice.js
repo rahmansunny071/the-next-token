@@ -1,7 +1,7 @@
 // What the robot viewer (tools/play.js) checks in the places beside the stories. Each check gets a page that is open
 // at its address, and returns what went wrong, or nothing.
 module.exports = {
-  // Every deck opens, and every card of it turns to an answer that is there and that fits on the card.
+  // Every deck opens, and every card of it turns to an answer that is there and that fits on the card, also with its math open.
   cards: async page => {
     const decks = await page.evaluate(() => document.querySelectorAll('.deck').length); let seen = 0;
     if (decks !== 10) return decks + ' decks in place of 10';
@@ -15,6 +15,13 @@ module.exports = {
           if (front.textContent.includes(a)) return 'the front shows the answer in ' + at;
           if ([front, back].some(f => f.scrollWidth > f.clientWidth + 1 || f.scrollHeight > f.clientHeight + 1)) return 'text past the edge in ' + at;
           if (!card.classList.contains('turned')) card.click(); await tick(); n++;
+          const m = card.isConnected && back.querySelector('.mathBtn'), pause = document.querySelector('#extra .tools button');
+          if (m) {
+            m.click(); if (back.querySelector('.math').hidden || !back.querySelector('.math').textContent) return 'no math behind the button in ' + at;
+            if (pause.textContent !== 'Play') return 'a card that does not wait while its math is open in ' + at;
+            if (back.scrollWidth > back.clientWidth + 1 || back.scrollHeight > back.clientHeight + 1) return 'math past the edge in ' + at;
+            m.click(); if (!back.querySelector('.math').hidden) return 'math that does not close in ' + at; EXTRAS.maths = (EXTRAS.maths || 0) + 1;
+          }
           if (card.isConnected && !card.classList.contains('turned')) return 'a card that does not turn in ' + at;
           if (card.isConnected) card.click(); for (let i = 0; i < 40 && card.isConnected; i++) await tick();
           if (card.isConnected) return 'a card that stays on the table in ' + at;
@@ -25,6 +32,7 @@ module.exports = {
     }
     const all = await page.evaluate(() => CONCEPTS.cards.reduce((n, c) => n + c.asks.length, 0));
     if (seen !== all) return seen + ' cards seen of ' + all;
+    if (!await page.evaluate(() => EXTRAS.maths)) return 'no card has "Show the math"';
   },
   // A deck goes through all its cards by itself, with nobody there.
   'cards/generalisation': async page => { for (let i = 0; i < 300; i++) { if (await page.evaluate(() => !!document.querySelector('.over'))) return; await new Promise(r => setTimeout(r, 200)); } return 'the deck does not end by itself'; },

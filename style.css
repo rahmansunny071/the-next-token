@@ -188,6 +188,7 @@ body:not(.playing) #outline,body:not(.playing) #topics{display:none}
 .reverse{transform:rotateY(180deg);border-top:8px solid var(--c)}
 .reverse .q{margin:0 0 12px;font:16px system-ui,sans-serif;color:var(--c)}.reverse .a{font-size:25px;line-height:1.42;margin:0 0 20px}
 .rest{border-top:1px solid var(--line);padding-top:12px;font-size:16.5px;color:#4b5261}.rest p{margin:0 0 8px}
+.reverse .math{margin:12px 0}.math p{margin:0 0 6px}.math p:last-child{margin:0}
 .face .left{position:absolute;left:0;bottom:0;height:6px;width:100%;background:rgba(255,255,255,.6)}.reverse .left{background:var(--c);opacity:.35}
 .links .missed{border-color:#a23b3b;color:#a23b3b}.links .known{border-color:var(--accent);background:var(--accent);color:#fff}
 .told{border-color:var(--accent);color:var(--accent)}

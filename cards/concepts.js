@@ -67,10 +67,16 @@ window.CONCEPTS = {
     },
     {
      "q": "What does it cost?",
-     "a": "It is the expensive part. The table of attention weights has <i>n</i> × <i>n</i> entries per head, so doubling the sequence length quadruples it. For GPT-2 small at 1,024 tokens that table is about 302 MB over the 12 blocks."
+     "a": "It is the expensive part. The table of attention weights has one entry per head for every pair of positions, so doubling the sequence length quadruples it. For GPT-2 small at 1,024 tokens that table is about 302 MB over the 12 blocks.",
+     "math": [
+      "The table of attention weights has <i>n</i> × <i>n</i> entries per head, so doubling the sequence length quadruples it."
+     ]
     }
    ],
-   "what": "A layer in which every position looks at the other positions and takes in a weighted mix of their vectors. Each position makes a query, every position offers a key and a value, and the match between a query and a key decides how much of that value is taken. The matrices are <i>W</i><sup>Q</sup>, <i>W</i><sup>K</sup>, <i>W</i><sup>V</sup> and <i>W</i><sup>O</sup>.",
+   "what": "A layer in which every position looks at the other positions and takes in a weighted mix of their vectors. Each position makes a query, every position offers a key and a value, and the match between a query and a key decides how much of that value is taken. The matrices are the query, key and value matrices and the attention output matrix.",
+   "math": [
+    "The matrices are <i>W</i><sup>Q</sup>, <i>W</i><sup>K</sup>, <i>W</i><sup>V</sup> and <i>W</i><sup>O</sup>."
+   ],
    "also": "Compute efficiency: unlike a recurrent network, all positions are computed in parallel.",
    "more": [
     "chapter 2, section 3",
@@ -94,7 +100,10 @@ window.CONCEPTS = {
      "a": "Nothing in parameters: twelve heads of 64 hold the same number of weights as one head of 768. Each head is narrower, so each can express less."
     }
    ],
-   "what": "Attention done several times side by side in one layer, each time with its own small query, key and value projections. GPT-2 small has <i>h</i> = 12 heads, each of size <i>d</i><sub>k</sub> = 64, and 12 × 64 = 768 = <i>d</i><sub>model</sub>.",
+   "what": "Attention done several times side by side in one layer, each time with its own small query, key and value projections. GPT-2 small has 12 heads, each of size 64, and together they make up its width of 768.",
+   "math": [
+    "GPT-2 small has <i>h</i> = 12 heads, each of size <i>d</i><sub>k</sub> = 64, and 12 × 64 = 768 = <i>d</i><sub>model</sub>."
+   ],
    "more": [
     "chapter 2, section 4"
    ]
@@ -109,14 +118,20 @@ window.CONCEPTS = {
     },
     {
      "q": "What does it enable?",
-     "a": "Attention only moves information between positions. The feed-forward network is where something is computed from it: <i>W</i><sub>1</sub> detects patterns and <i>W</i><sub>2</sub> writes the result."
+     "a": "Attention only moves information between positions. The feed-forward network is where something is computed from it: the first matrix detects patterns and the second writes the result.",
+     "math": [
+      "The feed-forward network is where something is computed from it: <i>W</i><sub>1</sub> detects patterns and <i>W</i><sub>2</sub> writes the result."
+     ]
     },
     {
      "q": "What does it cost?",
      "a": "It holds about two thirds of a block's weights: 4.7 million of GPT-2 small's 7.1 million per block."
     }
    ],
-   "what": "Two matrices applied to each position separately, with a non-linear function between them: <i>W</i><sub>1</sub> widens the vector from <i>d</i><sub>model</sub> to <i>d</i><sub>ff</sub> and <i>W</i><sub>2</sub> brings it back. In GPT-2 small that is 768 to 3,072 and back.",
+   "what": "Two matrices applied to each position separately, with a non-linear function between them: the first widens the vector from the model's width to the feed-forward width and the second brings it back. In GPT-2 small that is 768 to 3,072 and back.",
+   "math": [
+    "Two matrices applied to each position separately, with a non-linear function between them: <i>W</i><sub>1</sub> widens the vector from <i>d</i><sub>model</sub> to <i>d</i><sub>ff</sub> and <i>W</i><sub>2</sub> brings it back."
+   ],
    "more": [
     "chapter 2, section 6"
    ]
@@ -185,7 +200,10 @@ window.CONCEPTS = {
      "a": "It grows with the vocabulary. In GPT-2 small it is almost a third of the model."
     }
    ],
-   "what": "A table with one row per vocabulary entry, each row a vector of length <i>d</i><sub>model</sub>. A token id selects its row. GPT-2 small's table is 50,257 × 768, which is 38.6 million numbers.",
+   "what": "A table with one row per vocabulary entry, each row a vector as long as the model's width. A token id selects its row. GPT-2 small's table is 50,257 × 768, which is 38.6 million numbers.",
+   "math": [
+    "A table with one row per vocabulary entry, each row a vector of length <i>d</i><sub>model</sub>."
+   ],
    "more": [
     "chapter 1, section 7"
    ]
@@ -433,11 +451,17 @@ window.CONCEPTS = {
     },
     {
      "q": "What does it fix?",
-     "a": "The first forward pass gives sensible numbers and the first loss is close to log <i>V</i>, which is 10.8 for GPT-2 small."
+     "a": "The first forward pass gives sensible numbers and the first loss is close to the log of the vocabulary's size, which is 10.8 for GPT-2 small.",
+     "math": [
+      "The first forward pass gives sensible numbers and the first loss is close to log <i>V</i>, which is 10.8 for GPT-2 small."
+     ]
     },
     {
      "q": "What does it cost?",
-     "a": "Nothing at run time. Too large and the first loss is far above log <i>V</i>. Too small and the gradient vanishes."
+     "a": "Nothing at run time. Too large and the first loss is far above the log of the vocabulary's size. Too small and the gradient vanishes.",
+     "math": [
+      "Too large and the first loss is far above log <i>V</i>."
+     ]
     }
    ],
    "what": "The random values given to every weight before the first step. They are drawn small, with a spread chosen so that a vector keeps about the same size as it passes through a layer.",
@@ -525,14 +549,21 @@ window.CONCEPTS = {
     },
     {
      "q": "What does it fix?",
-     "a": "A dot product of two vectors of length <i>d</i><sub>k</sub> grows with <i>d</i><sub>k</sub>. Large scores push the softmax to put everything on one token, where its gradient is nearly zero."
+     "a": "A dot product of a query and a key grows with the key size. Large scores push the softmax to put everything on one token, where its gradient is nearly zero.",
+     "math": [
+      "A dot product of two vectors of length <i>d</i><sub>k</sub> grows with <i>d</i><sub>k</sub>."
+     ]
     },
     {
      "q": "What does it cost?",
      "a": "Nothing."
     }
    ],
-   "what": "Before the softmax, every attention score is divided by √<i>d</i><sub>k</sub>. For GPT-2 small that is √64 = 8.",
+   "what": "Before the softmax, every attention score is divided by the square root of the key size. For GPT-2 small that is the square root of 64, which is 8.",
+   "math": [
+    "Before the softmax, every attention score is divided by √<i>d</i><sub>k</sub>.",
+    "For GPT-2 small that is √64 = 8."
+   ],
    "more": [
     "chapter 2, why divide"
    ]
@@ -584,11 +615,15 @@ window.CONCEPTS = {
   },
   {
    "name": "Momentum: Adam's first average, m",
+   "title": "Momentum: Adam's first average",
    "theme": "Training stability",
    "asks": [
     {
      "q": "Where is it used?",
-     "a": "In the update of every step. <i>m</i> is created once, at zero, and carried from step to step."
+     "a": "In the update of every step. The average is created once, at zero, and carried from step to step.",
+     "math": [
+      "<i>m</i> is created once, at zero, and carried from step to step."
+     ]
     },
     {
      "q": "What does it fix?",
@@ -599,7 +634,12 @@ window.CONCEPTS = {
      "a": "One extra number per weight: 0.5 GB for GPT-2 small at 4 bytes each."
     }
    ],
-   "what": "For every weight, the optimiser keeps a running average of its recent gradients, written <i>m</i>. The update follows <i>m</i>, not the latest gradient. The setting β<sub>1</sub>, usually 0.9, says how much of the old average is kept at each step.",
+   "what": "For every weight, the optimiser keeps a running average of its recent gradients. The update follows this average, not the latest gradient. A setting, usually 0.9, says how much of the old average is kept at each step.",
+   "math": [
+    "For every weight, the optimiser keeps a running average of its recent gradients, written <i>m</i>.",
+    "The update follows <i>m</i>, not the latest gradient.",
+    "The setting β<sub>1</sub>, usually 0.9, says how much of the old average is kept at each step."
+   ],
    "also": "Memory efficiency: it is 4 of the 16 bytes per parameter of training state.",
    "more": [
     "chapter 3, the update"
@@ -607,22 +647,34 @@ window.CONCEPTS = {
   },
   {
    "name": "The adaptive scale: Adam's second average, v",
+   "title": "The adaptive scale: Adam's second average",
    "theme": "Training stability",
    "asks": [
     {
      "q": "Where is it used?",
-     "a": "In the update of every step, alongside <i>m</i>."
+     "a": "In the update of every step, alongside the momentum.",
+     "math": [
+      "In the update of every step, alongside <i>m</i>."
+     ]
     },
     {
      "q": "What does it fix?",
-     "a": "Weights in different parts of the model have gradients of very different sizes. Dividing by √<i>v</i> gives each weight a step suited to its own gradients, so one learning rate serves all of them."
+     "a": "Weights in different parts of the model have gradients of very different sizes. Dividing by the square root of this average gives each weight a step suited to its own gradients, so one learning rate serves all of them.",
+     "math": [
+      "Dividing by √<i>v</i> gives each weight a step suited to its own gradients, so one learning rate serves all of them."
+     ]
     },
     {
      "q": "What does it cost?",
      "a": "Another number per weight: another 0.5 GB for GPT-2 small."
     }
    ],
-   "what": "For every weight, a running average of its recent <em>squared</em> gradients, written <i>v</i>. Each weight's step is divided by √<i>v</i>. The setting β<sub>2</sub>, usually 0.999, gives it a memory of about 1,000 steps.",
+   "what": "For every weight, a running average of its recent <em>squared</em> gradients. Each weight's step is divided by the square root of this average. A setting, usually 0.999, gives it a memory of about 1,000 steps.",
+   "math": [
+    "For every weight, a running average of its recent <em>squared</em> gradients, written <i>v</i>.",
+    "Each weight's step is divided by √<i>v</i>.",
+    "The setting β<sub>2</sub>, usually 0.999, gives it a memory of about 1,000 steps."
+   ],
    "also": "Memory efficiency: it is 4 more of the 16 bytes per parameter.",
    "more": [
     "chapter 3, the update"
@@ -638,14 +690,20 @@ window.CONCEPTS = {
     },
     {
      "q": "What does it fix?",
-     "a": "<i>m</i> and <i>v</i> start at zero, so early on they are far smaller than the true averages. Uncorrected, the first steps would be the wrong size."
+     "a": "The momentum and the adaptive scale start at zero, so early on they are far smaller than the true averages. Uncorrected, the first steps would be the wrong size.",
+     "math": [
+      "<i>m</i> and <i>v</i> start at zero, so early on they are far smaller than the true averages."
+     ]
     },
     {
      "q": "What does it cost?",
      "a": "Nothing."
     }
    ],
-   "what": "A correction applied to <i>m</i> and <i>v</i> in the first steps, which divides each by how much of it has been filled in so far.",
+   "what": "A correction applied to the momentum and the adaptive scale in the first steps, which divides each by how much of it has been filled in so far.",
+   "math": [
+    "A correction applied to <i>m</i> and <i>v</i> in the first steps, which divides each by how much of it has been filled in so far."
+   ],
    "more": [
     "chapter 3, the update"
    ]
@@ -660,7 +718,10 @@ window.CONCEPTS = {
     },
     {
      "q": "What does it fix?",
-     "a": "In the first steps the momentum <i>m</i> and the adaptive scale <i>v</i> have seen too few gradients to be good estimates, so the update is badly aimed. Small steps while they settle keep the run from diverging at the start."
+     "a": "In the first steps the momentum and the adaptive scale have seen too few gradients to be good estimates, so the update is badly aimed. Small steps while they settle keep the run from diverging at the start.",
+     "math": [
+      "In the first steps the momentum <i>m</i> and the adaptive scale <i>v</i> have seen too few gradients to be good estimates, so the update is badly aimed."
+     ]
     },
     {
      "q": "What does it cost?",
@@ -736,7 +797,10 @@ window.CONCEPTS = {
      "a": "Progress per iteration is capped."
     }
    ],
-   "what": "For each token, the ratio of its probability under the current policy to its probability when the batch was sampled. The loss stops rewarding a move once the ratio leaves the range 1 − ε to 1 + ε, with ε about 0.2.",
+   "what": "For each token, the ratio of its probability under the current policy to its probability when the batch was sampled. The loss stops rewarding a move once the ratio leaves the clip range, about 0.8 to 1.2.",
+   "math": [
+    "The loss stops rewarding a move once the ratio leaves the range 1 − ε to 1 + ε, with ε about 0.2."
+   ],
    "also": "Control and safety: it limits how far one iteration can move the policy. Compute efficiency: it lets expensive samples be reused.",
    "more": [
     "chapter 5, why PPO",
@@ -745,6 +809,7 @@ window.CONCEPTS = {
   },
   {
    "name": "Zero start for LoRA's B",
+   "title": "Zero start for LoRA's second matrix",
    "theme": "Training stability",
    "asks": [
     {
@@ -760,7 +825,10 @@ window.CONCEPTS = {
      "a": "Nothing. If both were zero neither could ever learn. If both were random, noise would be added to every layer from the first step."
     }
    ],
-   "what": "In a LoRA adapter, <i>A</i> starts as small random numbers and <i>B</i> starts as all zeros, so their product is zero.",
+   "what": "In a LoRA adapter, the first matrix starts as small random numbers and the second starts as all zeros, so their product is zero.",
+   "math": [
+    "In a LoRA adapter, <i>A</i> starts as small random numbers and <i>B</i> starts as all zeros, so their product is zero."
+   ],
    "more": [
     "chapter 4, section 3",
     "pseudocode B3"
@@ -943,7 +1011,10 @@ window.CONCEPTS = {
      "a": "In training the model never sees its own mistakes, so at inference one early mistake can lead it somewhere it was never trained on."
     }
    ],
-   "what": "In training, the model is given the true earlier tokens at every position, not its own earlier predictions. With the causal mask, one sequence of <i>n</i> tokens then gives <i>n</i> predictions in one forward pass.",
+   "what": "In training, the model is given the true earlier tokens at every position, not its own earlier predictions. With the causal mask, one sequence then gives as many predictions as it has tokens, in one forward pass.",
+   "math": [
+    "With the causal mask, one sequence of <i>n</i> tokens then gives <i>n</i> predictions in one forward pass."
+   ],
    "also": "Compute efficiency: all positions are computed in parallel.",
    "more": [
     "chapter 3, teacher forcing"
@@ -1075,7 +1146,10 @@ window.CONCEPTS = {
     },
     {
      "q": "What does it enable?",
-     "a": "A batch of <i>N</i> pairs gives every query <i>N</i> − 1 wrong answers to tell apart, with no labelling of negatives."
+     "a": "A batch of pairs gives every query a wrong answer from each of the other pairs to tell apart, with no labelling of negatives.",
+     "math": [
+      "A batch of <i>N</i> pairs gives every query <i>N</i> − 1 wrong answers to tell apart, with no labelling of negatives."
+     ]
     },
     {
      "q": "What does it cost?",
@@ -1105,7 +1179,10 @@ window.CONCEPTS = {
      "a": "Memory for activations and logits grows with the batch: for GPT-2 small in training, about 0.4 GB at a batch of 1 and about 12 GB at a batch of 32. In serving, each user's tokens arrive more slowly: 0.096 ms per token becomes 0.49 ms."
     }
    ],
-   "what": "Several sequences are run through the model in one forward pass, in place of one at a time. Their token vectors are stacked, and each weight matrix, such as <i>W</i><sup>Q</sup>, is multiplied against all of them at once.",
+   "what": "Several sequences are run through the model in one forward pass, in place of one at a time. Their token vectors are stacked, and each weight matrix, such as the query matrix, is multiplied against all of them at once.",
+   "math": [
+    "Their token vectors are stacked, and each weight matrix, such as <i>W</i><sup>Q</sup>, is multiplied against all of them at once."
+   ],
    "also": "Training stability: a larger batch gives a less noisy gradient. Serving quality: continuous batching is how a server forms its batches.",
    "more": [
     "chapter 3, batch size",
@@ -1122,7 +1199,10 @@ window.CONCEPTS = {
     },
     {
      "q": "What does it enable?",
-     "a": "Without it, producing each new token would re-run the whole sequence, and a reply of <i>n</i> tokens would cost on the order of <i>n</i><sup>2</sup> token-passes. With it, each new token costs one."
+     "a": "Without it, producing each new token would re-run the whole sequence, and the token-passes for a reply would grow with the square of its length. With it, each new token costs one.",
+     "math": [
+      "Without it, producing each new token would re-run the whole sequence, and a reply of <i>n</i> tokens would cost on the order of <i>n</i><sup>2</sup> token-passes."
+     ]
     },
     {
      "q": "What does it cost?",
@@ -1330,7 +1410,10 @@ window.CONCEPTS = {
     },
     {
      "q": "What does it fix?",
-     "a": "A second <i>V</i> × <i>d</i><sub>model</sub> matrix. For GPT-2 small that would be another 38.6 million weights, on top of 124 million."
+     "a": "A second matrix of the size of the embedding table. For GPT-2 small that would be another 38.6 million weights, on top of 124 million.",
+     "math": [
+      "A second <i>V</i> × <i>d</i><sub>model</sub> matrix."
+     ]
     },
     {
      "q": "What does it cost?",
@@ -1352,14 +1435,24 @@ window.CONCEPTS = {
     },
     {
      "q": "What does it enable?",
-     "a": "A frozen weight needs no gradient, no <i>m</i> and no <i>v</i>, and can be held in 16 bits: 2 bytes in place of 16. For GPT-2 small at rank 16 on every matrix, 2.65 million numbers are trained in place of 124 million."
+     "a": "A frozen weight needs no gradient, no momentum and no adaptive scale, and can be held in 16 bits: 2 bytes in place of 16. For GPT-2 small at rank 16 on every matrix, 2.65 million numbers are trained in place of 124 million.",
+     "math": [
+      "A frozen weight needs no gradient, no <i>m</i> and no <i>v</i>, and can be held in 16 bits: 2 bytes in place of 16."
+     ]
     },
     {
      "q": "What does it cost?",
-     "a": "The change to each matrix is limited to rank <i>r</i>, which can be too little for a task far from what the model knows."
+     "a": "The change to each matrix is limited to the adapter's rank, which can be too little for a task far from what the model knows.",
+     "math": [
+      "The change to each matrix is limited to rank <i>r</i>, which can be too little for a task far from what the model knows."
+     ]
     }
    ],
-   "what": "The pretrained weights are frozen. Beside each chosen matrix <i>W</i><sub>0</sub>, two small matrices are trained: <i>A</i> of shape <i>d</i><sub>in</sub> × <i>r</i> and <i>B</i> of shape <i>r</i> × <i>d</i><sub>out</sub>. Their product is added to what <i>W</i><sub>0</sub> computes.",
+   "what": "The pretrained weights are frozen. Beside each chosen matrix, two small matrices are trained: the first goes from the size of the input to the rank, and the second from the rank to the size of the output. Their product is added to what the chosen matrix computes.",
+   "math": [
+    "Beside each chosen matrix <i>W</i><sub>0</sub>, two small matrices are trained: <i>A</i> of shape <i>d</i><sub>in</sub> × <i>r</i> and <i>B</i> of shape <i>r</i> × <i>d</i><sub>out</sub>.",
+    "Their product is added to what <i>W</i><sub>0</sub> computes."
+   ],
    "also": "Generalisation: the low rank limits how much can be memorised. Serving quality: one base model can serve many adapters.",
    "more": [
     "chapter 4, section 3",
@@ -1476,7 +1569,12 @@ window.CONCEPTS = {
     },
     {
      "q": "What is a typical value?",
-     "a": "Pretraining 10<sup>−4</sup> to 3 × 10<sup>−4</sup>. SFT about ten times lower. LoRA about 10<sup>−4</sup>. Reinforcement learning about 10<sup>−6</sup>."
+     "a": "Pretraining 0.0001 to 0.0003. SFT about ten times lower. LoRA about 0.0001. Reinforcement learning about 0.000001.",
+     "math": [
+      "Pretraining 10<sup>−4</sup> to 3 × 10<sup>−4</sup>.",
+      "LoRA about 10<sup>−4</sup>.",
+      "Reinforcement learning about 10<sup>−6</sup>."
+     ]
     }
    ],
    "what": "The size of each update: how far the weights move along the direction the optimiser chose.",
@@ -1515,6 +1613,7 @@ window.CONCEPTS = {
   },
   {
    "name": "Adam's β₁ and β₂",
+   "title": "The settings of Adam's two averages",
    "theme": "Hyperparameters and tuning",
    "asks": [
     {
@@ -1531,10 +1630,16 @@ window.CONCEPTS = {
     },
     {
      "q": "What is a typical value?",
-     "a": "β<sub>1</sub> = 0.9 and β<sub>2</sub> = 0.999. They are rarely worth searching."
+     "a": "0.9 for the momentum and 0.999 for the adaptive scale. They are rarely worth searching.",
+     "math": [
+      "β<sub>1</sub> = 0.9 and β<sub>2</sub> = 0.999."
+     ]
     }
    ],
-   "what": "How long the optimiser's two averages remember: β<sub>1</sub> for the momentum <i>m</i> and β<sub>2</sub> for the adaptive scale <i>v</i>.",
+   "what": "How long the optimiser's two averages remember: one setting for the momentum and one for the adaptive scale.",
+   "math": [
+    "How long the optimiser's two averages remember: β<sub>1</sub> for the momentum <i>m</i> and β<sub>2</sub> for the adaptive scale <i>v</i>."
+   ],
    "more": [
     "chapter 3, the update"
    ]
@@ -1621,6 +1726,7 @@ window.CONCEPTS = {
   },
   {
    "name": "LoRA rank and α",
+   "title": "LoRA rank and scale",
    "theme": "Hyperparameters and tuning",
    "asks": [
     {
@@ -1629,7 +1735,10 @@ window.CONCEPTS = {
     },
     {
      "q": "What happens when you raise it?",
-     "a": "A higher rank gives more capacity and more numbers to train. A higher α makes the adapter push harder, like a higher learning rate."
+     "a": "A higher rank gives more capacity and more numbers to train. A higher scale makes the adapter push harder, like a higher learning rate.",
+     "math": [
+      "A higher α makes the adapter push harder, like a higher learning rate."
+     ]
     },
     {
      "q": "What happens when you lower it?",
@@ -1637,10 +1746,17 @@ window.CONCEPTS = {
     },
     {
      "q": "What is a typical value?",
-     "a": "Rank 8 to 64, with α between <i>r</i> and 2<i>r</i>."
+     "a": "Rank 8 to 64, with a scale between 1 and 2.",
+     "math": [
+      "Rank 8 to 64, with α between <i>r</i> and 2<i>r</i>."
+     ]
     }
    ],
-   "what": "The rank <i>r</i> is the width of the adapter's two matrices, and so how much change it can hold. α sets the scale α / <i>r</i> that the adapter's output is multiplied by.",
+   "what": "The rank is the width of the adapter's two matrices, and so how much change it can hold. The scale is what the adapter's output is multiplied by.",
+   "math": [
+    "The rank <i>r</i> is the width of the adapter's two matrices, and so how much change it can hold.",
+    "α sets the scale α / <i>r</i> that the adapter's output is multiplied by."
+   ],
    "more": [
     "chapter 4, LoRA's settings"
    ]
@@ -1675,6 +1791,7 @@ window.CONCEPTS = {
   },
   {
    "name": "The KL penalty strength β",
+   "title": "The KL penalty strength",
    "theme": "Hyperparameters and tuning",
    "asks": [
     {
@@ -1698,10 +1815,14 @@ window.CONCEPTS = {
    "also": "Control and safety: it is the dial on the KL penalty.",
    "more": [
     "chapter 5, the KL penalty"
+   ],
+   "math": [
+    "The KL penalty strength β"
    ]
   },
   {
    "name": "Group size G",
+   "title": "Group size",
    "theme": "Hyperparameters and tuning",
    "asks": [
     {
@@ -1724,6 +1845,9 @@ window.CONCEPTS = {
    "what": "In GRPO, how many responses are sampled for each prompt.",
    "more": [
     "chapter 5, one GRPO step"
+   ],
+   "math": [
+    "Group size G"
    ]
   },
   {
@@ -1920,10 +2044,16 @@ window.CONCEPTS = {
     },
     {
      "q": "What does it cost?",
-     "a": "Some variety. Top-p adapts to how sure the model is, which a fixed <i>k</i> cannot."
+     "a": "Some variety. Top-p adapts to how sure the model is, which a fixed number of tokens cannot.",
+     "math": [
+      "Top-p adapts to how sure the model is, which a fixed <i>k</i> cannot."
+     ]
     }
    ],
-   "what": "Before a token is drawn, the unlikely tail is removed: top-k keeps the <i>k</i> most probable tokens, and top-p keeps the smallest set whose probabilities add up to <i>p</i>.",
+   "what": "Before a token is drawn, the unlikely tail is removed: top-k keeps a set number of the most probable tokens, and top-p keeps the smallest set whose probabilities add up to a set share.",
+   "math": [
+    "Before a token is drawn, the unlikely tail is removed: top-k keeps the <i>k</i> most probable tokens, and top-p keeps the smallest set whose probabilities add up to <i>p</i>."
+   ],
    "more": [
     "chapter 7, top-k and top-p",
     "pseudocode C2"
@@ -2007,7 +2137,10 @@ window.CONCEPTS = {
     },
     {
      "q": "What does it tell you?",
-     "a": "How surprised the model is by the text, on average. An untrained GPT-2 small scores log 50,257 = 10.8."
+     "a": "How surprised the model is by the text, on average. An untrained GPT-2 small scores the log of 50,257, which is 10.8.",
+     "math": [
+      "An untrained GPT-2 small scores log 50,257 = 10.8."
+     ]
     },
     {
      "q": "What does it hide?",
@@ -2151,7 +2284,10 @@ window.CONCEPTS = {
      "a": "Nothing. A different first value means a bug."
     }
    ],
-   "what": "Numbers that can be predicted before a run starts: the first pretraining loss is log <i>V</i>, and the first DPO loss is log 2 = 0.693.",
+   "what": "Numbers that can be predicted before a run starts: the first pretraining loss is the log of the vocabulary's size, and the first DPO loss is the log of 2, which is 0.693.",
+   "math": [
+    "Numbers that can be predicted before a run starts: the first pretraining loss is log <i>V</i>, and the first DPO loss is log 2 = 0.693."
+   ],
    "more": [
     "chapter 3, the first loss",
     "chapter 5, DPO's loss"

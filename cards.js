@@ -1,6 +1,6 @@
 // Flash cards: one deck for each theme of chapter 12. A card turns itself after a pause, and a tap turns it sooner.
 (function () {
-  const ALL = CONCEPTS.cards.flatMap(c => c.asks.map((k, n) => ({ id: c.name + '|' + k.q, c, q: k.q, a: k.a, n })));
+  const ALL = CONCEPTS.cards.flatMap(c => c.asks.map((k, n) => ({ id: c.name + '|' + k.q, c, q: k.q, a: k.a, math: k.math, n })));
   const slug = t => t.toLowerCase().replace(/[^a-z]+/g, '-');
   // The order of a deck: missed cards first, then the ones without a mark, then the known ones. Within each, the first
   // question of every concept comes before the second, so that a card does not give the next one away.
@@ -10,7 +10,7 @@
   const again = (queue, k) => { queue.splice(4, 0, k); return queue; };
   if (typeof document === 'undefined') { module.exports = { order, again, ALL }; return; }
 
-  const { el, esc } = PLAY, { place, open, button, told, keep, kept } = EXTRAS, COLOURS = PLAY.themeColours, KEY = 'the-next-token-cards';
+  const { el, esc } = PLAY, { place, open, button, told, math, keep, kept } = EXTRAS, COLOURS = PLAY.themeColours, KEY = 'the-next-token-cards';
   let marks = kept(KEY, {});                // { card: 'missed' or 'known' }
   let turn = null;                         // what a tap or a key does to the card on the table
   place('cards', (box, [name], pace) => {
@@ -55,12 +55,14 @@
   // One card: its question, the turn, its answer. Ends when the answer has had its time, or when the next card is asked for.
   // Gives 'missed' or 'known' when the viewer says so. A card without a word keeps its mark.
   async function show(table, k, pace, hold) {
-    table.innerHTML = '<div class="flash" tabindex="0" role="button" aria-label="Turn the card"><div class="face front"><h3>' + esc(k.c.name) + '</h3><p class="q">' + k.q + '</p><i class="left"></i></div>' +
-      '<div class="face reverse"><p class="q">' + esc(k.c.name) + ' <b>' + k.q + '</b></p><p class="a">' + k.a + '</p><div class="rest"><p><b>What it is.</b> ' + k.c.what + '</p>' + (k.c.also ? '<p><b>Also under.</b> ' + k.c.also + '</p>' : '') +
-      '<p><b>Read more in the lab.</b> ' + k.c.more.join(' · ') + '</p></div><div class="row links"></div><i class="left"></i></div></div>';
+    table.innerHTML = '<div class="flash" tabindex="0" role="button" aria-label="Turn the card"><div class="face front"><h3>' + esc(k.c.title || k.c.name) + '</h3><p class="q">' + k.q + '</p><i class="left"></i></div>' +
+      '<div class="face reverse"><p class="q">' + esc(k.c.title || k.c.name) + ' <b>' + k.q + '</b></p><p class="a">' + k.a + '</p><div class="rest"><p><b>What it is.</b> ' + k.c.what + '</p>' + (k.c.also ? '<p><b>Also under.</b> ' + k.c.also + '</p>' : '') +
+      '<p><b>Read more in the lab.</b> ' + k.c.more.join(' · ') + '</p></div><div class="math" hidden></div><div class="row links"></div><i class="left"></i></div></div>';
     const card = table.firstChild, bars = card.querySelectorAll('.left'), reverse = card.querySelector('.reverse'); let turned = false, over = false, said = '';
     const links = card.querySelector('.links'), say = m => () => { said = m; turn.next(); };
     button(links, 'I missed it', say('missed'), 'missed'); button(links, 'I knew it', say('known'), 'known'); told(links, PLACES[k.c.name][0]);
+    // The card waits while its math is open.
+    math(links, card.querySelector('.math'), [...(k.math || []), ...(k.c.math || [])], hold);
     // The side that cannot be seen is out of reach of the keyboard and of a screen reader too.
     const sides = () => { card.classList.toggle('turned', turned); card.querySelector('.front').inert = turned; reverse.inert = !turned; };
     turn = { card: () => { hold(false); turned ? (over = true) : (turned = true); }, next: () => { hold(false); turned = over = true; }, say: m => { if (turned) say(m)(); } };

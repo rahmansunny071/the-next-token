@@ -52,19 +52,24 @@ ${lookup || '| [Knob](#knob) | Dials | x |'}
 
 ## Check yourself
 `;
-const d = read(chapter());
+const words = { names: { Boxes: 'Crates' }, sentences: { 'There are $2 \\times 1{,}024$ of them in $W^Q$.': 'There are 2,048 of them in the query matrix.', '$10^{-4}$ to $\\sqrt{d_k}$.': '0.0001 to the root of the key size.' } };
+const d = read(chapter(), words);
 assert.deepStrictEqual(d.themes, [{ name: 'Speed', question: 'What makes it fast?', line: 'Less time.' }, { name: 'Dials', question: 'What can you turn?', line: 'Turn them.' }]);
 assert.deepStrictEqual(d.cards.map(c => c.name), ['Boxes', 'Knob'], 'the "Also relevant" block and the glossary make no card');
 const [box, knob] = d.cards;
-assert.strictEqual(box.what, 'Things in a box. There are 2 × 1,024 of them in <i>W</i><sup>Q</sup>.');
+assert.strictEqual(box.what, 'Things in a box. There are 2,048 of them in the query matrix.');
+assert.deepStrictEqual(box.math, ['There are 2 × 1,024 of them in <i>W</i><sup>Q</sup>.'], "the chapter's own sentence stays, for Show the math"); assert.strictEqual(box.title, 'Crates');
 assert.deepStrictEqual(box.asks, [{ q: 'Where is it used?', a: 'In the store, <em>always</em>.' }, { q: 'What does it enable?', a: 'Speed &lt; light.' }, { q: 'What does it cost?', a: 'Room.' }]);
 assert.strictEqual(box.also, 'Dials: the size of a box.'); assert.deepStrictEqual(box.more, ['chapter 1, section 2', 'pseudocode A1']);
-assert.strictEqual(knob.asks[3].a, '10<sup>−4</sup> to √<i>d</i><sub>k</sub>.');
-assert.throws(() => read(chapter('    - **What it weighs.** Nothing.')), /does not know: What it weighs/);
-assert.throws(() => read(chapter('    A loose line.')), /cannot read/);
-assert.throws(() => read(chapter('    - **What it costs.** Room.')), /not complete/);
-assert.throws(() => read(chapter('', '| [Lever](#lever) | Dials | x |')), /lookup list and the entries differ: Lever, Knob/);
-assert.throws(() => read(chapter('    - **Where it is used.** In $\\zeta$.\n    - **What it costs.** Room.')), /Cannot write \\zeta/);
+assert.strictEqual(knob.asks[3].a, '0.0001 to the root of the key size.'); assert.deepStrictEqual(knob.asks[3].math, ['10<sup>−4</sup> to √<i>d</i><sub>k</sub>.']);
+assert.strictEqual(knob.math, undefined);
+assert.throws(() => read(chapter(), { names: {}, sentences: {} }), /needs its words in tools\/cards-words.js: There are/);
+assert.throws(() => read(chapter(), { ...words, sentences: { ...words.sentences, 'Old $x$.': 'Old.' } }), /no longer has: Old \$x\$/);
+assert.throws(() => read(chapter('    - **What it weighs.** Nothing.'), words), /does not know: What it weighs/);
+assert.throws(() => read(chapter('    A loose line.'), words), /cannot read/);
+assert.throws(() => read(chapter('    - **What it costs.** Room.'), words), /not complete/);
+assert.throws(() => read(chapter('', '| [Lever](#lever) | Dials | x |'), words), /lookup list and the entries differ: Lever, Knob/);
+assert.throws(() => read(chapter('    - **Where it is used.** In $\\zeta$.\n    - **What it costs.** Room.'), { ...words, sentences: { ...words.sentences, 'In $\\zeta$.': 'In it.' } }), /Cannot write \\zeta/);
 
 // The order of a deck, and the way back of a missed card
 global.CONCEPTS = { cards: ['a', 'b', 'c'].map(name => ({ name, asks: [{ q: '1' }, { q: '2' }] })) };
