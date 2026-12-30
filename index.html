@@ -42,6 +42,7 @@
         <a class="card" href="#mask" data-name="What the mask does, and what it does not" data-story="copying-5-mask"><h4>What the mask does, and what it does not</h4><p>The question is still read, a tool call is graded and its result is not, and the first thing a model learns is to stop. At the end you switch the grading.</p></a>
         <a class="card" href="#sft-run" data-name="One run of supervised fine-tuning" data-story="copying-6-run"><h4>One run of supervised fine-tuning</h4><p>What the first loss should be, how many steps 10,000 conversations take, and why packing is not a conversation. At the end you set up a run.</p></a>
         <a class="card" href="#gentle" data-name="A gentle run, and where copying stops" data-story="copying-7-gentle"><h4>A gentle run, and where copying stops</h4><p>Small steps and few passes keep what the model already knows. Most faults sit in the data, and copying has a limit. At the end you find the cause of a symptom.</p></a>
+        <a class="card" href="#rank" data-name="What a low-rank change is" data-story="copying-8-rank"><h4>What a low-rank change is</h4><p>Training every weight costs memory and a whole model for each job. Rank says how much a change really contains. At the end you send inputs through a rank 1 change.</p></a>
       </div>
     </section>
     <section class="stage s2"><svg class="icon" data-stage="2" viewBox="-50 -50 100 100" aria-hidden="true"></svg><h2>Feedback</h2>
@@ -145,6 +146,7 @@
 <script src="voice/copying-5-mask.js"></script>
 <script src="voice/copying-6-run.js"></script>
 <script src="voice/copying-7-gentle.js"></script>
+<script src="voice/copying-8-rank.js"></script>
 <script src="engine.js"></script>
 <script src="widgets/kitchen.js"></script><script src="pictures/film.js"></script><script src="pictures/opening.js"></script><script src="pictures/opening-3.js"></script><script src="pictures/bottlenecks.js"></script>
 <script src="pictures/opening-4.js"></script>
@@ -197,6 +199,7 @@
 <script src="pictures/mask-targets.js"></script>
 <script src="pictures/sftrun.js"></script>
 <script src="pictures/gentle.js"></script>
+<script src="pictures/rank.js"></script>
 <script src="scripts/opening-1-a-conversation.js"></script><script src="scripts/opening-2-the-next-token.js"></script><script src="scripts/opening-3-where-the-inclinations-come-from.js"></script><script src="scripts/inference-why-the-bottlenecks-differ.js"></script>
 <script src="scripts/opening-4-text-becomes-numbers.js"></script>
 <script src="scripts/opening-5-learning-becomes-arithmetic.js"></script>
@@ -248,6 +251,7 @@
 <script src="scripts/copying-5-mask.js"></script>
 <script src="scripts/copying-6-run.js"></script>
 <script src="scripts/copying-7-gentle.js"></script>
+<script src="scripts/copying-8-rank.js"></script>
 <script src="home.js"></script>
 <script>PLAY.ready();</script>
 </body>
