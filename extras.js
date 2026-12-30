@@ -39,5 +39,6 @@
     document.querySelector('#back').addEventListener('click', close);
     open(location.hash.slice(1));
   }
+  PLAY.themeColours = ['#1f6f5c', '#2d5fa8', '#7a4fa3', '#b4541a', '#0f7c8c', '#8a5a12', '#a23b6b', '#a23b3b', '#4a5a9a', '#4c7a1f'];      // one for each theme of chapter 12, in its order
   window.EXTRAS = { place(name, f) { places[name] = f; }, open, close, button, told, keep, kept, ready };
 })();

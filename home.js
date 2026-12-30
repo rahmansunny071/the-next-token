@@ -10,6 +10,7 @@
   }
   document.querySelectorAll('[data-stage]').forEach(svg => PLAY.film.stage(svg, +svg.dataset.stage));
   // The player adds an .end section when a story has been told to its end; the address still names the story.
-  new MutationObserver(() => { if (!story.querySelector('.end')) return; const name = location.hash.slice(1).split('/')[0], done = read(); if (name && !done.includes(name)) { write([...done, name]); show(); } }).observe(story, { childList: true, subtree: true });
+  new MutationObserver(() => { if (!story.querySelector('.end')) return; const name = location.hash.slice(1).split('/')[0], done = read(); if (name && !done.includes(name)) { write([...done, name]); show(); } if (name && PLAY.onfinished) PLAY.onfinished(name); }).observe(story, { childList: true, subtree: true });
+  PLAY.finished = read;
   show();
 })();
