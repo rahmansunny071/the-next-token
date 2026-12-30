@@ -30,6 +30,7 @@
         <a class="card" href="#devices" data-name="What if the model does not fit on one device?" data-story="pretraining-14-devices"><h4>What if the model does not fit on one device?</h4><p>One training run, cut over many devices: the batch, the training state, each matrix, the layers or the sequence. At the end you run a pipeline.</p></a>
         <a class="card" href="#context" data-name="How long can a sequence be?" data-story="pretraining-15-context"><h4>How long can a sequence be?</h4><p>The people who build a model choose its context length, and then pay for it in memory and in data. At the end you choose one.</p></a>
         <a class="card" href="#stretch" data-name="How is RoPE stretched to a longer context?" data-story="pretraining-16-stretch"><h4>How is RoPE stretched to a longer context?</h4><p>Position in RoPE comes from a formula, a row of clocks. Watch the slow ones turn to angles the model has never seen, and bring them back.</p></a>
+        <a class="card" href="#break" data-name="What do you check when a run breaks?" data-story="pretraining-17-break"><h4>What do you check when a run breaks?</h4><p>The loss becomes "not a number". Follow the order of the checks, from the data to the architecture, and work one case to its cause.</p></a>
       </div>
     </section>
     <section class="stage s1"><svg class="icon" data-stage="1" viewBox="-50 -50 100 100" aria-hidden="true"></svg><h2>Carrying out tasks</h2>
@@ -110,6 +111,7 @@
 <script src="voice/pretraining-14-devices.js"></script>
 <script src="voice/pretraining-15-context.js"></script>
 <script src="voice/pretraining-16-stretch.js"></script>
+<script src="voice/pretraining-17-break.js"></script>
 <script src="engine.js"></script>
 <script src="widgets/kitchen.js"></script><script src="pictures/film.js"></script><script src="pictures/opening.js"></script><script src="pictures/opening-3.js"></script><script src="pictures/bottlenecks.js"></script>
 <script src="pictures/opening-4.js"></script>
@@ -146,6 +148,7 @@
 <script src="pictures/devices.js"></script>
 <script src="pictures/context.js"></script>
 <script src="pictures/stretch.js"></script>
+<script src="pictures/broken-run.js"></script>
 <script src="scripts/opening-1-a-conversation.js"></script><script src="scripts/opening-2-the-next-token.js"></script><script src="scripts/opening-3-where-the-inclinations-come-from.js"></script><script src="scripts/inference-why-the-bottlenecks-differ.js"></script>
 <script src="scripts/opening-4-text-becomes-numbers.js"></script>
 <script src="scripts/opening-5-learning-becomes-arithmetic.js"></script>
@@ -181,6 +184,7 @@
 <script src="scripts/pretraining-14-devices.js"></script>
 <script src="scripts/pretraining-15-context.js"></script>
 <script src="scripts/pretraining-16-stretch.js"></script>
+<script src="scripts/pretraining-17-break.js"></script>
 <script src="home.js"></script>
 <script>PLAY.ready();</script>
 </body>
