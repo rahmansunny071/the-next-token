@@ -1,0 +1,523 @@
+window.VOICE=Object.assign(window.VOICE||{},{
+"Guide|Without a cache, each new token would mean running the whole sequence so far through the model again.": {
+"id": "infer-4-cache/fbb17ce313",
+"d": 5.8,
+"s": [
+0.0,
+0.46,
+0.65,
+1.17,
+1.43,
+1.63,
+2.09,
+2.35,
+2.61,
+3.0,
+3.19,
+3.52,
+4.04,
+4.3,
+4.56,
+4.82,
+5.02,
+5.41
+]
+},
+"Guide|Token 1,000 would process 999 tokens again, to add one.": {
+"id": "infer-4-cache/695132adb8",
+"d": 5.12,
+"s": [
+0.0,
+0.44,
+1.19,
+1.44,
+1.87,
+3.37,
+3.87,
+4.43,
+4.62,
+4.81
+]
+},
+"Guide|For an answer of 1,000 tokens, that is 500 times the necessary work.": {
+"id": "infer-4-cache/971b235ec5",
+"d": 5.25,
+"s": [
+0.0,
+0.26,
+0.45,
+0.78,
+0.97,
+1.75,
+2.53,
+2.79,
+2.98,
+3.76,
+4.15,
+4.34,
+4.92
+]
+},
+"Guide|To see where the 500 comes from, press Show the math.": {
+"id": "infer-4-cache/a2b1922cb0",
+"d": 3.22,
+"s": [
+0.0,
+0.17,
+0.35,
+0.58,
+0.75,
+1.44,
+1.73,
+2.24,
+2.53,
+2.76,
+2.93
+]
+},
+"Guide|Every layer has its own keys and values, so there is one cache for each layer.": {
+"id": "infer-4-cache/ea6ef10c0d",
+"d": 4.54,
+"s": [
+0.0,
+0.31,
+0.61,
+0.86,
+1.11,
+1.35,
+1.6,
+1.84,
+2.52,
+2.76,
+3.01,
+3.19,
+3.44,
+3.68,
+3.93,
+4.18
+]
+},
+"Guide|In each layer, GPT-2 small has 12 heads, and every head keeps its own key and its own value.": {
+"id": "infer-4-cache/f9b23e3a2d",
+"d": 6.46,
+"s": [
+0.0,
+0.2,
+0.46,
+1.04,
+1.76,
+2.09,
+2.35,
+2.74,
+3.33,
+3.59,
+3.92,
+4.18,
+4.51,
+4.77,
+5.03,
+5.22,
+5.48,
+5.75,
+6.01
+]
+},
+"Guide|All together, one token leaves 36 kibibytes. That is the memory of one token.": {
+"id": "infer-4-cache/06a2fbdf7f",
+"d": 5.4,
+"s": [
+0.0,
+0.18,
+0.84,
+1.08,
+1.5,
+1.79,
+2.39,
+3.37,
+3.62,
+3.81,
+4.0,
+4.45,
+4.64,
+4.89
+]
+},
+"Guide|To see the size as a formula, press Show the math.": {
+"id": "infer-4-cache/e67064e4d2",
+"d": 2.86,
+"s": [
+0.0,
+0.17,
+0.34,
+0.51,
+0.8,
+0.97,
+1.14,
+1.89,
+2.17,
+2.4,
+2.57
+]
+},
+"Guide|A full sequence of 1,024 tokens holds 38 megabytes.": {
+"id": "infer-4-cache/f78a0421fa",
+"d": 4.93,
+"s": [
+0.0,
+0.19,
+0.45,
+0.97,
+1.17,
+2.66,
+3.18,
+3.63,
+4.21
+]
+},
+"Asker|The weights of GPT-2 small are 249 megabytes. How many such sequences hold more than that?": {
+"id": "infer-4-cache/ac70546898",
+"d": 8.04,
+"s": [
+0.0,
+0.23,
+0.7,
+0.94,
+1.8,
+2.19,
+2.42,
+4.07,
+5.25,
+5.51,
+5.83,
+6.16,
+6.81,
+7.2,
+7.46,
+7.72
+]
+},
+"Guide|Seven. After that, the model has more cache than weights.": {
+"id": "infer-4-cache/a157e2d116",
+"d": 3.84,
+"s": [
+0.0,
+1.07,
+1.37,
+1.87,
+2.05,
+2.42,
+2.67,
+2.92,
+3.16,
+3.41
+]
+},
+"Guide|In Qwen3-4B, one token leaves 144 kibibytes. There, seven sequences of 8,192 tokens hold more than the weights.": {
+"id": "infer-4-cache/e5519e7493",
+"d": 10.79,
+"s": [
+0.0,
+0.19,
+1.86,
+2.11,
+2.56,
+2.88,
+4.22,
+5.25,
+5.73,
+6.09,
+6.69,
+6.88,
+8.87,
+9.35,
+9.71,
+9.95,
+10.19,
+10.37
+]
+},
+"Guide|To see both models side by side, press Show the math.": {
+"id": "infer-4-cache/93c4f58cca",
+"d": 3.16,
+"s": [
+0.0,
+0.18,
+0.36,
+0.66,
+1.07,
+1.37,
+1.61,
+2.14,
+2.44,
+2.68,
+2.86
+]
+},
+"Guide|In a batch, the weights are read once and shared. The caches are not. Each one is read in full, for its own request only.": {
+"id": "infer-4-cache/12148a07cd",
+"d": 7.3,
+"s": [
+0.0,
+0.15,
+0.3,
+0.76,
+0.91,
+1.21,
+1.36,
+1.57,
+1.82,
+2.02,
+2.65,
+2.87,
+3.32,
+3.55,
+4.25,
+4.48,
+4.71,
+4.88,
+5.11,
+5.28,
+5.74,
+5.97,
+6.2,
+6.43,
+6.89
+]
+},
+"Guide|With a batch of 8, most of what is read is already cache.": {
+"id": "infer-4-cache/ee0467e421",
+"d": 3.2,
+"s": [
+0.0,
+0.22,
+0.39,
+0.66,
+0.83,
+1.27,
+1.6,
+1.77,
+1.99,
+2.15,
+2.37,
+2.54,
+2.92
+]
+},
+"Guide|From 48 requests to 200, the batch is four times larger. The arithmetic for each byte hardly moves.": {
+"id": "infer-4-cache/8491407e09",
+"d": 6.98,
+"s": [
+0.0,
+0.3,
+0.89,
+1.42,
+1.6,
+2.42,
+2.6,
+2.9,
+3.07,
+3.31,
+3.67,
+4.46,
+4.65,
+5.3,
+5.56,
+5.81,
+6.14,
+6.59
+]
+},
+"Guide|Once the batch is large, the weights hardly count. Each new request brings its own work, and its own cache to read.": {
+"id": "infer-4-cache/2a1c9bcf7a",
+"d": 6.85,
+"s": [
+0.0,
+0.29,
+0.47,
+0.76,
+0.94,
+1.53,
+1.7,
+2.06,
+2.47,
+3.2,
+3.44,
+3.62,
+4.1,
+4.46,
+4.7,
+4.93,
+5.41,
+5.65,
+5.89,
+6.13,
+6.37,
+6.55
+]
+},
+"Guide|To see the table for GPT-2 small, press Show the math.": {
+"id": "infer-4-cache/a777d7c171",
+"d": 3.63,
+"s": [
+0.0,
+0.19,
+0.38,
+0.57,
+1.02,
+1.27,
+1.97,
+2.55,
+2.86,
+3.12,
+3.31
+]
+},
+"Guide|The limit depends on the length of the context. In Qwen3-4B, at 2,000 tokens, a larger batch helps a lot.": {
+"id": "infer-4-cache/262ca1d6bd",
+"d": 8.36,
+"s": [
+0.0,
+0.18,
+0.53,
+1.0,
+1.17,
+1.35,
+1.64,
+1.82,
+1.99,
+2.9,
+3.1,
+4.79,
+4.98,
+5.7,
+6.48,
+6.67,
+7.13,
+7.45,
+7.84,
+8.04
+]
+},
+"Guide|At 32,000 tokens it helps hardly at all. The same system stops scaling, with no bug and no change of settings.": {
+"id": "infer-4-cache/0b3cda860a",
+"d": 7.74,
+"s": [
+0.0,
+0.19,
+1.23,
+1.75,
+1.95,
+2.33,
+2.79,
+2.98,
+3.56,
+3.74,
+4.03,
+4.43,
+4.78,
+5.48,
+5.71,
+5.94,
+6.18,
+6.41,
+6.64,
+7.11,
+7.28
+]
+},
+"Asker|The same machine makes fewer tokens a second as conversations get longer. Is that a bug?": {
+"id": "infer-4-cache/c52f563e95",
+"d": 6.44,
+"s": [
+0.0,
+0.21,
+0.56,
+0.97,
+1.39,
+1.74,
+2.29,
+2.5,
+2.99,
+3.2,
+4.1,
+4.38,
+5.18,
+5.44,
+5.77,
+6.02
+]
+},
+"Guide|No. The cache has overtaken the weights in the bytes read for each step.": {
+"id": "infer-4-cache/0727aa666f",
+"d": 4.69,
+"s": [
+0.0,
+0.98,
+1.16,
+1.41,
+1.65,
+2.32,
+2.5,
+2.87,
+3.05,
+3.23,
+3.6,
+3.84,
+4.08,
+4.33
+]
+},
+"Guide|If the cache is what a step reads, what could make it smaller?": {
+"id": "infer-4-cache/61161a8ae5",
+"d": 3.24,
+"s": [
+0.0,
+0.17,
+0.34,
+0.57,
+0.74,
+0.97,
+1.14,
+1.42,
+1.93,
+2.16,
+2.39,
+2.67,
+2.84
+]
+},
+"Guide|To see the limit for each context length, press Show the math.": {
+"id": "infer-4-cache/9c286e4554",
+"d": 3.39,
+"s": [
+0.0,
+0.18,
+0.35,
+0.53,
+0.88,
+1.11,
+1.35,
+1.87,
+2.4,
+2.69,
+2.92,
+3.1
+]
+},
+"Guide|The math of this story is under Show the math.": {
+"id": "infer-4-cache/3a03a95513",
+"d": 2.5,
+"s": [
+0.0,
+0.19,
+0.44,
+0.62,
+0.87,
+1.25,
+1.44,
+1.75,
+2.0,
+2.18
+]
+}
+});
