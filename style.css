@@ -70,6 +70,11 @@ small.mute,.mute{color:var(--mute);font:13px system-ui,sans-serif}
 #story,#bar,#back{display:none}
 .playing #home{display:none}.playing #story{display:block}.playing #bar{display:flex}.playing #back{display:inline-block}
 header{position:sticky;top:0;z-index:4}
+:root{--head:59px}
+#modes{display:flex;align-items:center}#modes span{font:13px system-ui,sans-serif;color:var(--mute);margin-right:9px}
+#modes button{position:relative;border-radius:0;margin-left:-1px;white-space:nowrap}#modes button:first-of-type{border-radius:9px 0 0 9px}#modes button:last-of-type{border-radius:0 9px 9px 0}
+#modes [aria-pressed=true]{background:#e4f0ec;border-color:var(--accent);font-weight:600;z-index:1}
+@media(max-width:700px){:root{--head:101px}header{flex-wrap:wrap;gap:8px 10px;padding:10px 14px}#modes{width:100%}#modes span{display:none}#modes button{flex:1;padding:8px 4px;font-size:14px}}
 #story{max-width:760px;margin:0 auto;padding:12vh 22px 60vh}
 #story section>*{margin:0 0 26px;animation:rise .5s ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
@@ -118,15 +123,15 @@ html{overflow-anchor:none}
 .panel.kitchen{position:static}
 
 /* the outline of the open story: beside the story on a wide screen, behind a button on a narrow one */
-#outline{position:fixed;top:59px;bottom:0;left:0;width:270px;overflow:auto;padding:14px 12px 80px;background:var(--card);border-right:1px solid var(--line);z-index:3}
+#outline,#chapters{position:fixed;top:var(--head);bottom:0;left:0;width:270px;overflow:auto;padding:14px 12px 80px;background:var(--card);border-right:1px solid var(--line);z-index:3}
 #outline h3{font:600 12px system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent2);margin:14px 10px 6px}
-#outline ol{list-style:none;margin:0;padding:0}
-#outline li button{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;border-radius:0 8px 8px 0;background:none;padding:8px 10px;font-size:14.5px;line-height:1.35}
-#outline li button:hover{background:#f3eee0}
-#outline li button.now{background:#e4f0ec;border-left-color:var(--accent);font-weight:600}
-body:not(.playing) #outline,body:not(.playing) #topics{display:none}
-@media(min-width:1101px){#topics{display:none}.playing{padding-left:270px}.playing header{margin-left:-270px}#bar{left:270px}}
-@media(max-width:1100px){#outline{transform:translateX(-105%);transition:transform .2s;box-shadow:8px 0 30px rgba(0,0,0,.12)}.outlined #outline{transform:none}}
+#outline ol,#chapters ol{list-style:none;margin:0;padding:0}
+#outline li button,#chapters li button{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;border-radius:0 8px 8px 0;background:none;padding:8px 10px;font-size:14.5px;line-height:1.35}
+#outline li button:hover,#chapters li button:hover{background:#f3eee0}
+#outline li button.now,#chapters li button.now{background:#e4f0ec;border-left-color:var(--accent);font-weight:600}
+body:not(.playing) #outline,body:not(.playing) #topics,.playing #chapters,.playing #chaptersBtn,.extra #chapters,.extra #chaptersBtn{display:none}
+@media(min-width:1101px){#topics,#chaptersBtn{display:none}body:not(.extra){padding-left:270px}body:not(.extra) header{margin-left:-270px}#bar{left:270px}}
+@media(max-width:1100px){#outline,#chapters{transform:translateX(-105%);transition:transform .2s;box-shadow:8px 0 30px rgba(0,0,0,.12)}.outlined #outline,.outlined #chapters{transform:none}}
 #story section{min-width:0}
 
 /* the dials */
@@ -139,40 +144,38 @@ body:not(.playing) #outline,body:not(.playing) #topics{display:none}
 .kitchen td:last-child{font-weight:600;font-variant-numeric:tabular-nums}
 
 /* after a reload: one click starts the story with its voice */
-#gate{position:fixed;inset:59px 0 0 0;z-index:2;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#gate{position:fixed;inset:var(--head) 0 0 0;z-index:2;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 #gate button{font-size:26px;padding:18px 54px;border-radius:40px}#gate p{margin:0;font-size:20px;color:var(--mute)}
 
-/* the home page: the opening, the strip of four stages, and the places each stage leads to */
-#home{max-width:1100px}
-.home .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
-.home .places{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
-.stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
-.stage+.stage::before{content:"";position:absolute;top:38px;right:50%;width:calc(100% + 16px);height:7px;background:#f2b632}
-.stage .icon{width:84px;height:84px;position:relative;z-index:1}
-.home .stage h2{font-size:21px;margin:0;text-align:center}
-.home .under h2{font-size:21px;margin:22px 0 12px}
-.place{width:100%;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:14px;padding:14px}
-.s1 .place{border-top-color:#d9682b}.s2 .place{border-top-color:#7a4fa3}.s3 .place{border-top-color:#2d5fa8}
-.home .place h3{margin:0 0 4px;font-size:18px}
-.home .place p{font-size:15.5px}
-.home .place a.card{margin-top:12px;padding:12px 14px;background:#fff}
-.home .place a.card h4{margin:0 0 4px;font-size:17px}
-.home .place.empty{background:none;border:2px dashed #cbbf9f}
-.place.empty h3{color:var(--mute)}
-.home .place.wide{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);column-gap:16px;align-items:start}.place.wide h3,.place.wide>p{grid-column:1/-1}
-.soon,.finished{display:inline-block;margin-top:10px;font:600 13px system-ui,sans-serif}
-.soon{color:var(--mute)}.finished{color:var(--accent)}
-@media(max-width:1300px){.home .strip{grid-template-columns:repeat(2,1fr)}.stage:nth-child(3)::before{display:none}}
-@media(max-width:700px){
-  .home .strip,.home .places,.home .place.wide{grid-template-columns:1fr}
-  .home .strip{gap:26px}.stage+.stage::before{display:none}
-  .stage{display:grid;grid-template-columns:56px 1fr;column-gap:14px}.stage .icon{width:56px;height:56px}.home .stage h2{text-align:left}
-  .stage .place{grid-column:1/-1}
-}
+/* the home page: in each chapter its places, every one with a shelf of stories that moves sideways */
+#home{max-width:1100px;gap:34px;grid-template-columns:minmax(0,1fr)}
+.chapter{min-width:0;scroll-margin-top:calc(var(--head) + 14px)}
+.home .chapter>h2{font-size:25px;margin:0 0 12px}.home .chapter>p{margin:0 0 12px}
+.home .places{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.place{position:relative;min-width:0;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c,var(--accent));border-radius:14px;padding:14px 16px}
+.place+.place{margin-top:16px}
+.s0{--c:#1f6f5c}.s1{--c:#d9682b}.s2{--c:#7a4fa3}.s3{--c:#2d5fa8}
+.home .place h3{margin:0 0 4px;font-size:18px;padding-right:90px}
+.home .place>p{font-size:15.5px;padding-right:90px}
+.shelf{display:flex;gap:12px;overflow-x:auto;margin-top:12px;padding-bottom:10px;scrollbar-width:thin}
+.home .shelf a.card{flex:0 0 250px;padding:12px 14px;background:#fff}
+.home .shelf h4{margin:0 0 4px;font-size:17px}.home .shelf p{font-size:15px;line-height:1.4}
+.arrows{position:absolute;top:14px;right:16px;display:flex;gap:6px}.arrows[hidden]{display:none}.arrows button{padding:4px 11px}.arrows button:disabled{opacity:.3}
+.finished{display:inline-block;margin-top:10px;font:600 13px system-ui,sans-serif;color:var(--accent)}
+.map{position:relative;height:340px;max-width:760px;margin:0 auto 18px}
+.map .lines{position:absolute;inset:0;width:100%;height:100%}.map .lines path{fill:none;stroke:#f2b632;stroke-width:6;vector-effect:non-scaling-stroke}
+.map button{position:absolute;width:32%;left:calc(var(--x) - 16%);top:0;display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:none;padding:0;font:600 19px/1.15 Georgia,serif;color:var(--ink)}
+.map button span{height:46px;display:flex;align-items:flex-end;text-align:center}
+.map .icon{width:84px;height:84px;border-radius:50%;background:var(--bg)}
+.map .s0{--x:16.667%}.map .s1{--x:50%}.map .s2{--x:83.333%}
+.map .s3{--x:50%;top:220px;flex-direction:column-reverse;justify-content:flex-end}.map .s3 span{height:auto}
+.map button:hover .icon{box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--line)}
+.map [aria-pressed=true] .icon{box-shadow:0 0 0 4px var(--bg),0 0 0 8px var(--c)}.map [aria-pressed=true] span{color:var(--c)}
+@media(max-width:700px){.home .places{grid-template-columns:1fr}.map button{font-size:16px}.home .shelf a.card{flex-basis:230px}}
 
 /* the places beside the stories */
 #extra{display:none;max-width:1000px;margin:0 auto;padding:24px 22px 60px}
-.extra #home,.extra #sound{display:none}.extra #extra{display:block}.extra #back{display:inline-block}
+.extra #home,.extra:not(:has(#extra.listen)) #modes{display:none}.extra #extra{display:block}.extra #back{display:inline-block}
 #extra h2{font-size:30px;margin:6px 0 8px}
 .home .practice a.card h3{margin:0 0 4px;font-size:18px}
 .decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px 20px;margin-top:22px}

@@ -35,8 +35,8 @@ fails('a term of another section', /"Chunked prefill" is in neither/, 'Guide: Th
 fails('an abbreviation without a source', /"TTFT" is in neither/, 'Guide: The shop has a TTFT.');
 passes('a glossary term', 'Guide: A token and a layer.');
 fails('a term that a later story introduces', /"Token" is used here, but "Two" introduces it later/, 'Guide: A token.', { second: 'One token at a time' });
-const under = after => '<a data-story="zero"></a><a data-story="two"></a><section class="under"><div class="place"' + after + '><a data-story="one"></a></div></section>';
-fails('the machine is told before the stages', /introduces it later/, 'Guide: A token.', { second: 'One token at a time', page: under('') });
+const under = after => '<a data-story="zero"></a><div class="place"' + after + '><a data-story="one"></a></div><a data-story="two"></a>';
+fails('the order of the home page is the order of telling', /introduces it later/, 'Guide: A token.', { second: 'One token at a time', page: under('') });
 passes('a place that is told after a story', 'Guide: A token.', { second: 'One token at a time', page: under(' data-after="two"') });
 assert.match(passes('the same value about something else', 'Guide: Clouds: 0.25.'), /about something else: \[Guide\] 0\.25/);
 assert.match(passes('a word no chapter has', 'Guide: The shop has a ticket.'), /words that no chapter has: ticket/);

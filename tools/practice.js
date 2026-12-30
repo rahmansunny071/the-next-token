@@ -80,11 +80,44 @@ module.exports = {
     }
     press('Back to the board'); if (!document.querySelector('.quiz').hidden) return 'the questions do not close';
   }),
-  // Every place is listed, and every story in it has a tape whose recordings are there.
+  // The home page: the nav goes to every chapter, a click on a stage shows its stories only, and every shelf moves sideways to its last story.
+  home: page => page.evaluate(async () => {
+    const tick = () => new Promise(r => setTimeout(r, 80)), all = s => [...document.querySelectorAll(s)], names = all('#chapters button').map(b => b.textContent).join(' | ');
+    if (names !== 'From a conversation to learning | The machinery | Reading | Carrying out tasks | Feedback | Deployed | Practise what you have seen | The Clinic: what went wrong') return 'the nav has ' + names;
+    if (/Listen/.test(document.querySelector('#home').textContent)) return 'Listen is on the home page';
+    for (const b of all('#chapters button')) {
+      b.click(); await tick(); const c = document.querySelector('[data-chapter="' + b.textContent + '"]'), top = (c.closest('.stages') || c).getBoundingClientRect().top;
+      if (!c.offsetParent || top < 0 || top > innerHeight) return 'the nav does not go to ' + b.textContent;
+      if (!b.classList.contains('now')) return 'the nav does not mark ' + b.textContent;
+    }
+    for (const [i, b] of all('.map button').entries()) {
+      b.click(); const open = all('.stage').filter(s => s.offsetParent); if (open.length !== 1 || open[0].dataset.chapter !== b.textContent) return 'the stage does not open: ' + b.textContent;
+      for (const s of all('.shelf').filter(s => s.offsetParent)) {
+        const cards = [...s.children]; if (new Set(cards.map(c => c.offsetTop)).size !== 1) return 'a shelf that is not one row';
+        for (let n = 0; n < 40 && !s.previousSibling.children[1].disabled && !s.previousSibling.hidden; n++) { s.scrollLeft += s.clientWidth; await tick(); }
+        if (cards.pop().getBoundingClientRect().right > s.getBoundingClientRect().right + 1) return 'a shelf that does not show its last story';
+      }
+    }
+    if (document.documentElement.scrollWidth > document.documentElement.clientWidth) return 'the page itself moves sideways';
+  }),
+  // The modes: a change in the middle of a story carries on at the same topic, and the choice is there after a reload.
+  'heads/2': async page => {
+    const mode = m => page.evaluate(m => { document.querySelector('#modes [data-mode=' + m + ']').click(); return new Promise(r => setTimeout(() => r(location.hash), 150)); }, m), title = await page.evaluate(() => PLAY.topics(['transformer-3-many-heads'])[2].title);
+    await page.evaluate(() => { window.PLAY_FAST = false; PLAY.setPaused(true); });
+    const tape = await mode('audio'); if (!/^#listen\/the-transformer\/2\/2$/.test(tape)) return 'Audio goes to ' + tape;
+    if (await page.evaluate(() => document.querySelector('.tape .title').textContent) !== title) return 'the tape is not at the same topic';
+    const back = await mode('silent'); if (back !== '#heads/2') return 'the pictures go to ' + back;
+    if (await page.evaluate(() => document.querySelector('#extra').textContent || !document.body.classList.contains('playing') || PLAY.clip())) return 'the pictures do not play, or not without a voice';
+    await mode('audio'); await page.evaluate(() => document.querySelector('#back').click());
+    if (await page.evaluate(() => { document.querySelector('[href="#masks"]').click(); return location.hash; }) !== '#listen/the-transformer/1') return 'a story does not play as a tape in Audio';
+    await page.goto(page.url().split('#')[0] + '?again#listen');
+    if (await page.evaluate(() => location.hash || !document.querySelector('#home').offsetParent || document.querySelector('#modes [data-mode=audio]').getAttribute('aria-pressed') !== 'true')) return 'the mode is not kept';
+  },
+  // Every story has a tape whose recordings are there.
   listen: async page => {
     const lost = await page.evaluate(() => EXTRAS.listen.places().flatMap(p => p.cards).flatMap(c => { const t = EXTRAS.listen.story(c); return t.filter(x => x.text).length < 5 || t.some(x => !(x.d > 0) || !x.src) ? [c.dataset.name] : []; }));
     if (lost.length) return 'no whole tape for ' + lost.join(', ');
-    if (await page.evaluate(() => document.querySelectorAll('#extra .deck').length !== document.querySelectorAll('#home .place [data-story]:first-of-type').length + 1)) return 'a place is missing from the list';
+    if (await page.evaluate(() => EXTRAS.listen.places().flatMap(p => p.cards).length !== document.querySelectorAll('[data-story]').length)) return 'a story is on no tape';
   },
   // A tape goes on with every timer of the page stopped, as on a locked phone.
   'listen/inference/3': async page => {

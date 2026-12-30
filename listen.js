@@ -1,4 +1,4 @@
-// Listen: a place of the home page straight through as audio, for walking or driving.
+// The mode Audio: a place of the home page straight through as a tape, for walking or driving. #listen/<place>/<story>/<topic>
 // One audio element plays everything, pauses included, as recordings one after the other. No timer keeps it going, so it
 // carries on while the screen is locked. The tape is also what "Recall" plays.
 (function () {
@@ -68,27 +68,29 @@
   const minutes = s => (s < 90 ? 'About a minute' : Math.round(s / 60) + ' minutes');
   const name = card => card.dataset.name;
   // The places of the home page, with their stories in order.
-  const places = () => [{ name: 'The opening', cards: [document.querySelector('[data-story][href="#opening"]')] }, ...[...document.querySelectorAll('#home .place')].map(p => ({ name: p.querySelector('h3').textContent, cards: [...p.querySelectorAll('[data-story]')] }))].filter(p => p.cards.length);
+  const places = () => [{ name: 'From a conversation to learning', cards: [document.querySelector('[data-story][href="#opening"]')] }, ...[...document.querySelectorAll('#home .place')].map(p => ({ name: p.dataset.place || p.querySelector('h3').textContent, cards: [...p.querySelectorAll('[data-story]')] }))].filter(p => p.cards.length);
 
-  place('listen', (box, [which, from], pace) => {
+  place('listen', (box, [which, from, at], pace) => {
     const all = places(), p = all.find(p => slug(p.name) === which);
-    if (!p) {
-      box.innerHTML = '<h2>Listen</h2><p class="mute">A place straight through, for walking or driving.</p><div class="decks"></div>';
-      return all.forEach(p => button(box.lastChild, '<h3>' + esc(p.name) + '</h3><p>' + (p.cards.length === 1 ? name(p.cards[0]) : p.cards.length + ' stories') + '</p><small>' + minutes(p.cards.flatMap(story).reduce((t, x) => t + x.d, 0)) + '</small>', () => open('listen/' + slug(p.name)), 'deck'));
-    }
+    PLAY.mode('audio');
+    if (!p) { EXTRAS.close(); return history.replaceState(null, '', location.pathname); }        // the places are on the home page
     const list = p.cards.flatMap(story), starts = p.cards.map(c => list.findIndex(x => x.card === c)), first = Math.min(+from || 0, p.cards.length - 1);
+    const topics = p.cards.map(c => PLAY.topics(c.dataset.story.split(' ')).map(t => t.title)), asked = +at ? list.findIndex(x => x.card === p.cards[first] && x.topic === topics[first][+at]) : -1;
     const go = k => { ui.tape.hold(false); ui.tape.play(starts[Math.max(0, Math.min(p.cards.length - 1, k))]); }, current = () => p.cards.indexOf(list[ui.tape.at].card);
     const ui = player(box, pace, list, {
       now: x => ({ over: p.name + ' · ' + name(x.card), title: x.topic }),
-      show: x => { const k = p.cards.indexOf(x.card); history.replaceState(null, '', '#listen/' + which + (k ? '/' + k : '')); box.querySelectorAll('.stories button').forEach((b, i) => b.classList.toggle('now', i === k)); },
-      over: end => { end.innerHTML = '<h2>That was all of ' + esc(p.name) + '.</h2>'; button(end, 'Listen again', () => open('listen/' + which), 'primary'); button(end, 'All places', () => open('listen')); },
+      show: x => { const k = p.cards.indexOf(x.card), n = Math.max(0, topics[k].indexOf(x.topic)); history.replaceState(null, '', '#listen/' + which + (k || n ? '/' + k : '') + (n ? '/' + n : '')); box.querySelectorAll('.stories button').forEach((b, i) => b.classList.toggle('now', i === k)); },
+      over: end => { end.innerHTML = '<h2>That was all of ' + esc(p.name) + '.</h2>'; button(end, 'Play it again', () => open('listen/' + which), 'primary'); button(end, 'All stories', () => document.querySelector('#back').click()); },
     });
-    button(ui.tools, 'Story before', () => go(current() - 1)); button(ui.tools, 'Next story', () => go(current() + 1)); button(ui.tools, 'All places', () => open('listen'));
+    button(ui.tools, 'Story before', () => go(current() - 1)); button(ui.tools, 'Next story', () => go(current() + 1));
     ui.tape.keys({ previoustrack: () => go(current() - 1), nexttrack: () => go(current() + 1) });
     const ol = box.appendChild(el('ol', 'stories')); p.cards.forEach((c, k) => button(ol.appendChild(el('li')), esc(name(c)), () => go(k)));
-    ui.tape.play(starts[first]);
+    ui.tape.play(asked < 0 ? starts[first] : asked);
   });
   const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   addEventListener('keydown', e => { const b = document.querySelector('#extra .tape .tools button'); if (e.key === ' ' && b && !/BUTTON|INPUT/.test(e.target.tagName)) { e.preventDefault(); b.click(); } });
-  EXTRAS.listen = { story, places, player, said, quiet, slug };
+  // From a topic of a story to its address on a tape, and back.
+  const address = (card, n) => { const p = places().find(p => p.cards.includes(card)); return 'listen/' + slug(p.name) + '/' + p.cards.indexOf(card) + (n ? '/' + n : ''); };
+  const watch = ([, which, k, n]) => places().find(p => slug(p.name) === which).cards[+k || 0].getAttribute('href').slice(1) + '/' + (+n || 0);
+  EXTRAS.listen = { address, watch, story, places, player, said, quiet, slug };
 })();

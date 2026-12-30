@@ -1,4 +1,4 @@
-// The spoken lines that make no sense without their picture, and what "Listen" says in their place: another recording, or
+// The spoken lines that make no sense without their picture, and what a tape (the mode Audio) says in their place: another recording, or
 // nothing (''). tools/voice.py records the new lines under the name by-ear.
 window.BY_EAR = {
   'Your second message did not say the word capital. The reply used the first exchange.': 'You ask for the capital of France, and the reply is Paris. Then you ask: and of Italy? That second message does not say the word capital. The reply uses the first exchange.',

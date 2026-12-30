@@ -158,7 +158,7 @@
       for (let i = first; i < ids.length; i++) await tellScene(scenes[ids[i]], start && i === first ? start.step : 0, list);
       $('#pause').hidden = true;
       const end = el('div', 'end', '<button class="primary">Play it again</button> <button>All stories</button>');
-      end.children[0].onclick = () => tell(ids); end.children[1].onclick = leave;
+      end.children[0].onclick = () => begin($('[data-story="' + ids.join(' ') + '"]')); end.children[1].onclick = leave;
       story.appendChild(el('section')).appendChild(end); follow();
       PLAY.ended = true;
     } catch (e) { if (e !== LEFT) throw e; }
@@ -274,14 +274,19 @@
     };
   }
 
+  // Starts a story from its first topic, in the chosen mode. In Audio, PLAY.tape (modes.js) gives the address of its tape.
+  function begin(card) {
+    const tape = PLAY.tape(card, 0); if (tape) { leave(); return EXTRAS.open(tape); }
+    history.replaceState(null, '', card.getAttribute('href')); tell(card.dataset.story.split(' '));
+  }
   // Opens a story from elsewhere on the page, at a topic: "batching/3".
-  function go(at) { const [name, n] = at.split('/'), card = $('[data-story][href="#' + name + '"]'); history.replaceState(null, '', '#' + name); return tell(card.dataset.story.split(' '), +n || 0); }
+  function go(at) { PLAY.watching(); const [name, n] = at.split('/'), card = $('[data-story][href="#' + name + '"]'); history.replaceState(null, '', '#' + name); return tell(card.dataset.story.split(' '), +n || 0); }
 
   function ready() {
     $('#topics').onclick = () => document.body.classList.toggle('outlined');
     $('#pause').onclick = () => setPaused(!paused);
     $('#back').onclick = leave;
-    $('#sound').onclick = e => { voiceOn = !voiceOn; if (!voiceOn) hush(); e.target.textContent = voiceOn ? 'Voice: on' : 'Voice: off'; };
+    $('#chaptersBtn').onclick = () => document.body.classList.toggle('outlined');
     // Scrolling back up means you want to look at something: the story waits for you.
     // Only your own hand counts: the wheel, a finger, the keys or the scrollbar, not a shift in the page.
     const hold = () => { if (document.body.classList.contains('playing') && !PLAY.ended) setPaused(true); };
@@ -293,11 +298,12 @@
     addEventListener('mousedown', e => { if (e.clientX >= document.documentElement.clientWidth) hold(); });
     document.addEventListener('visibilitychange', () => { if (document.hidden && document.body.classList.contains('playing')) setPaused(true); });
     addEventListener('keydown', e => { if (e.key === ' ' && !/INPUT|BUTTON|SELECT/.test(e.target.tagName) && document.body.classList.contains('playing')) { e.preventDefault(); setPaused(!paused); } });
-    document.querySelectorAll('[data-story]').forEach(a => (a.onclick = e => { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); tell(a.dataset.story.split(' ')); }));
+    document.querySelectorAll('[data-story]').forEach(a => (a.onclick = e => { e.preventDefault(); begin(a); }));
     // The address remembers the story and the topic, so a reload comes back to the same place.
     const at = location.hash.match(/^#([a-z-]+)(?:\/(\d+))?$/), card = at && $('[data-story][href="#' + at[1] + '"]');
     if (!card) return;
     const ids = card.dataset.story.split(' '), list = topics(ids), n = Math.min(+at[2] || 0, list.length - 1), start = () => tell(ids, n);
+    const tape = PLAY.tape(card, n); if (tape) return history.replaceState(null, '', '#' + tape);      // EXTRAS.ready opens it
     if (window.PLAY_FAST) return start();
     // Browsers keep a page silent until you click or press a key on it. Ask with a soundless clip: if it is
     // refused, show one big Play button, so that the story starts with its voice and not without it.
@@ -308,5 +314,5 @@
     });
   }
 
-  window.PLAY = { add(id, script, extra) { scenes[id] = Object.assign({ id, script, doors: {} }, extra); }, widget(n, f) { widgets[n] = f; }, ready, tell, go, topics, wait, follow, el, esc, parse, scenes, tween, loop, setPaused, clip: () => clip, ended: false };
+  window.PLAY = { add(id, script, extra) { scenes[id] = Object.assign({ id, script, doors: {} }, extra); }, widget(n, f) { widgets[n] = f; }, ready, tell, go, leave, sound(on) { voiceOn = on; if (!on) hush(); }, topics, wait, follow, el, esc, parse, scenes, tween, loop, setPaused, clip: () => clip, ended: false };
 })();
