@@ -30,6 +30,8 @@ Guide: Before each token, the model gave a probability to every entry in its voc
 ~ light | a 0.90 | 1 | @90%
 ~ light | mutex 0.20 | 2 | @mutex
 Guide: Having read the prompt, the model gave "Use" a 40% chance of coming next. Then "a", 90%. Then "mutex", 20%.
+door: formula | softmax
+math: To see how scores become these probabilities, press Show the math.
 topic: How a token is picked
 > picture | line
 ~ guess
@@ -44,6 +46,8 @@ Guide: Here is how the third token is picked. Lay the probabilities end to end o
 Guide: The random number was 0.15. It fell in the stretch of mutex, so mutex was picked. Draw again, and another number can fall in another stretch.
 ~ more
 Guide: So the same prompt can give a different answer each time.
+door: derivation | draw
+math: To see the stretches as sums, press Show the math.
 topic: The probability of a whole text
 > picture | product
 ~ next | @what
@@ -53,19 +57,33 @@ Guide: The model only ever answers one question: what comes next? The probabilit
 > share | a 0.90
 > share | mutex 0.20
 > whole
+door: formula | chain
+door: derivation | catsat
+math: To see the formula for a whole text, press Show the math.
 topic: Where the probabilities come from
 > picture | where
 ~ bars
 ~ ask
 Asker: Where do these probabilities come from?
 leaves open: The model had a probability ready for every token. Nothing so far says how it got them.
-door: formula | chain
-door: derivation | catsat
 ~ table | @table
 ~ next | @answer
 say aloud: Why does the model never need a table of every possible text? || It only has to answer "what comes next?" once for each token. The probability of the whole text is those next-token predictions multiplied together.
 `, {
   doors: {
+    draw: `<p>Add the probabilities up, one after the other. Each token owns the stretch between the sum before it and the sum after it.</p>
+      <table><tr><th>Token</th><th>Probability</th><th>Its stretch</th></tr>
+      <tr><td>mutex</td><td>0.20</td><td>0 to 0.20</td></tr>
+      <tr><td>lock</td><td>0.50</td><td>0.20 to 0.70</td></tr>
+      <tr><td>thread</td><td>0.30</td><td>0.70 to 1</td></tr></table>
+      <p>The stretch is as long as the probability. So a random number between 0 and 1 falls in it with exactly that probability.</p>
+      <p class="mute">Chapter 7, section 8, "Sampling".</p>`,
+    softmax: `<p>The model gives a score <i>z</i> to every entry in the vocabulary. The softmax turns the scores into probabilities:</p>
+      <div class="math"><i>p<sub>i</sub></i> = <i>e</i><sup><i>z<sub>i</sub></i></sup> / Σ<sub>j</sub> <i>e</i><sup><i>z<sub>j</sub></i></sup></div>
+      <p>Each one is positive, and together they add up to 1:</p>
+      <div class="math"><i>p</i><sub>1</sub> + <i>p</i><sub>2</sub> + … + <i>p<sub>V</sub></i> = 1</div>
+      <p><i>V</i> is the size of the vocabulary, 50,257 in GPT-2 small. An example with three tokens: scores of 2, 1 and 0 become 0.665, 0.245 and 0.090.</p>
+      <p class="mute">Chapter 3, section 1, "From scores to probabilities, and the gradient".</p>`,
     chain: `<p>The probability of a text of <i>n</i> tokens is the product of <i>n</i> next-token predictions. Each one is the probability of a token given all the tokens before it.</p>
       <div class="math"><i>P</i>(<i>x</i><sub>1</sub>, …, <i>x</i><sub>n</sub>) = <i>P</i>(<i>x</i><sub>1</sub>) × <i>P</i>(<i>x</i><sub>2</sub> | <i>x</i><sub>1</sub>) × … × <i>P</i>(<i>x</i><sub>n</sub> | <i>x</i><sub>1</sub>, …, <i>x</i><sub>n−1</sub>)</div>
       <p>For the reply in this scene, after the prompt:</p>

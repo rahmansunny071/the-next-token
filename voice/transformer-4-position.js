@@ -80,6 +80,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 8.13
 ]
 },
+"Guide|To see what goes into a score, press Show the math.": {
+"id": "transformer-4-position/51e97af28c",
+"d": 2.65,
+"s": [
+0.0,
+0.16,
+0.32,
+0.54,
+0.81,
+1.08,
+1.24,
+1.73,
+2.0,
+2.21,
+2.38
+]
+},
 "Guide|GPT-2 small has a second table for this. The first table has a row for every token. This one has a row for every position, 1,024 of them.": {
 "id": "transformer-4-position/36899c1a07",
 "d": 10.92,
@@ -169,6 +186,24 @@ window.VOICE=Object.assign(window.VOICE||{},{
 3.13
 ]
 },
+"Guide|To see the sum of the two rows, press Show the math.": {
+"id": "transformer-4-position/78e01bf95c",
+"d": 2.69,
+"s": [
+0.0,
+0.17,
+0.34,
+0.5,
+0.73,
+0.9,
+1.06,
+1.23,
+1.74,
+2.02,
+2.24,
+2.41
+]
+},
 "Asker|What if a text is longer than 1,024 tokens?": {
 "id": "transformer-4-position/b03a7c4e25",
 "d": 4.05,
@@ -247,6 +282,25 @@ window.VOICE=Object.assign(window.VOICE||{},{
 5.8,
 6.05,
 6.51
+]
+},
+"Guide|To see the mixture it leaves in every score, press Show the math.": {
+"id": "transformer-4-position/d2c9646390",
+"d": 3.35,
+"s": [
+0.0,
+0.17,
+0.34,
+0.51,
+0.97,
+1.14,
+1.42,
+1.59,
+1.87,
+2.38,
+2.67,
+2.9,
+3.07
 ]
 },
 "Guide|Later models, such as Qwen3, use RoPE instead. GPT-2 small does not. RoPE adds nothing to the token's vector.": {
@@ -339,6 +393,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 10.32
 ]
 },
+"Guide|To see the size of each turn, press Show the math.": {
+"id": "transformer-4-position/e9939bfd59",
+"d": 2.71,
+"s": [
+0.0,
+0.18,
+0.35,
+0.53,
+0.82,
+1.0,
+1.24,
+1.71,
+2.0,
+2.24,
+2.41
+]
+},
 "Guide|Say each turn is 90 degrees. The query is at position 1, and the key is at position 3. The arrows point in opposite directions, and their dot product is minus 1.": {
 "id": "transformer-4-position/dc6d59c8c5",
 "d": 10.82,
@@ -427,6 +498,20 @@ window.VOICE=Object.assign(window.VOICE||{},{
 4.49
 ]
 },
+"Guide|To see the proof, press Show the math.": {
+"id": "transformer-4-position/840fe42027",
+"d": 1.94,
+"s": [
+0.0,
+0.17,
+0.33,
+0.5,
+1.0,
+1.28,
+1.5,
+1.66
+]
+},
 "Guide|A real query has more than two numbers. RoPE splits them into pairs, and each pair is its own arrow, turning at its own speed. Think of a row of clocks.": {
 "id": "transformer-4-position/f96c3f3208",
 "d": 9.66,
@@ -484,6 +569,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 5.21,
 5.4,
 5.9
+]
+},
+"Guide|To see the speed of each clock, press Show the math.": {
+"id": "transformer-4-position/caa9baeb1d",
+"d": 2.62,
+"s": [
+0.0,
+0.17,
+0.33,
+0.5,
+0.78,
+0.95,
+1.17,
+1.67,
+1.95,
+2.18,
+2.34
 ]
 },
 "Guide|The turn happens in every attention layer, and not once at the bottom. So the distance is freshly available at every depth.": {
@@ -557,6 +659,24 @@ window.VOICE=Object.assign(window.VOICE||{},{
 4.37
 ]
 },
+"Guide|To see where the turn sits in attention, press Show the math.": {
+"id": "transformer-4-position/82d19971d0",
+"d": 3.22,
+"s": [
+0.0,
+0.18,
+0.36,
+0.6,
+0.78,
+1.01,
+1.31,
+1.49,
+2.21,
+2.51,
+2.74,
+2.92
+]
+},
 "Asker|Why does attention have to be told where each token is?": {
 "id": "transformer-4-position/e06cdd7b2a",
 "d": 3.48,
@@ -621,6 +741,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 5.83,
 6.66,
 7.04
+]
+},
+"Guide|All the math of this story is under Show the math.": {
+"id": "transformer-4-position/85650129e2",
+"d": 2.71,
+"s": [
+0.0,
+0.19,
+0.38,
+0.63,
+0.82,
+1.07,
+1.45,
+1.64,
+1.95,
+2.21,
+2.39
 ]
 }
 });

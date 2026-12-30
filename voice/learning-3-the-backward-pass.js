@@ -76,6 +76,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 0.89
 ]
 },
+"Guide|To see the formula for this loss, press Show the math.": {
+"id": "learning-3-the-backward-pass/007270f3d0",
+"d": 2.92,
+"s": [
+0.0,
+0.17,
+0.34,
+0.52,
+1.03,
+1.26,
+1.49,
+1.95,
+2.23,
+2.46,
+2.64
+]
+},
 "Guide|Gradient descent needs a slope for every weight. The obvious way to get one is to nudge that weight slightly, run the forward pass again, and see how much the loss moved.": {
 "id": "learning-3-the-backward-pass/13269c7934",
 "d": 10.41,
@@ -165,6 +182,22 @@ window.VOICE=Object.assign(window.VOICE||{},{
 3.43,
 3.67,
 4.09
+]
+},
+"Guide|To see one nudge, worked out, press Show the math.": {
+"id": "learning-3-the-backward-pass/d5e91347ce",
+"d": 2.69,
+"s": [
+0.0,
+0.16,
+0.33,
+0.55,
+1.04,
+1.32,
+1.76,
+2.03,
+2.25,
+2.41
 ]
 },
 "Guide|Start at the loss and walk back. The output is 1.1 and should be 2. The slope there is minus 0.9: the output is too low, and raising it lowers the loss.": {
@@ -387,6 +420,25 @@ window.VOICE=Object.assign(window.VOICE||{},{
 2.48
 ]
 },
+"Guide|To see every one of these gradients, by hand, press Show the math.": {
+"id": "learning-3-the-backward-pass/3499cf7ba9",
+"d": 3.78,
+"s": [
+0.0,
+0.17,
+0.34,
+0.62,
+0.85,
+1.01,
+1.24,
+2.09,
+2.31,
+2.82,
+3.1,
+3.33,
+3.49
+]
+},
 "Guide|With a learning rate of 0.1, subtract a tenth of each gradient.": {
 "id": "learning-3-the-backward-pass/5f33edaee7",
 "d": 4.54,
@@ -497,6 +549,21 @@ window.VOICE=Object.assign(window.VOICE||{},{
 7.53
 ]
 },
+"Guide|To see every new weight, press Show the math.": {
+"id": "learning-3-the-backward-pass/e989f25d63",
+"d": 2.3,
+"s": [
+0.0,
+0.17,
+0.35,
+0.63,
+0.81,
+1.32,
+1.61,
+1.84,
+2.02
+]
+},
 "Guide|A unit whose input is negative has slope 0, passes nothing backward, and so receives no instruction to change.": {
 "id": "learning-3-the-backward-pass/639ecddbe5",
 "d": 7.45,
@@ -541,6 +608,24 @@ window.VOICE=Object.assign(window.VOICE||{},{
 3.62,
 3.86,
 4.22
+]
+},
+"Guide|To see the slope that cuts the signal, press Show the math.": {
+"id": "learning-3-the-backward-pass/1400af7069",
+"d": 3.24,
+"s": [
+0.0,
+0.18,
+0.35,
+0.53,
+0.88,
+1.12,
+1.41,
+1.59,
+2.24,
+2.54,
+2.77,
+2.95
 ]
 },
 "Asker|Why did the weights of the second neuron get a gradient of zero?": {
@@ -607,6 +692,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 4.26,
 4.49,
 4.72
+]
+},
+"Guide|All the math of this story is under Show the math.": {
+"id": "learning-3-the-backward-pass/85650129e2",
+"d": 2.71,
+"s": [
+0.0,
+0.19,
+0.38,
+0.63,
+0.82,
+1.07,
+1.45,
+1.64,
+1.95,
+2.21,
+2.39
 ]
 }
 });

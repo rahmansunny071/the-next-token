@@ -21,6 +21,8 @@ Guide: A small router reads the token's vector and gives every expert a score.
 Guide: Only the experts with the highest scores run. Here that is 2 of 8.
 ~ blend | @softmax
 Guide: A softmax turns their scores into weights, and what they return is added together with those weights.
+door: formula | moe
+math: To see the router and the sum, press Show the math.
 topic: A choice for every token
 > picture | routes
 ~ route | @separately
@@ -29,6 +31,8 @@ Guide: The choice is made separately for every token, at every layer.
 Guide: A detector looks only at its own score. The experts compete: one can score high, and still lose.
 ~ idle | @unchosen
 Guide: And the unchosen experts never run. That is the only reason this saves compute.
+door: formula | compete
+math: To see how the losers get a weight of zero, press Show the math.
 topic: Two sizes
 > picture | two-sizes
 ~ store | @stored
@@ -38,9 +42,10 @@ Guide: One token passes through only 2 experts. What it passes through is the ac
 = 2 of 8 experts run. How much of the layer does one token use? | 25% | 29% | all of it
 ~ share | @29%
 Guide: 29%, and not a quarter. Attention is there only once, and every token uses all of it.
-door: derivation | two-counts
 ~ against | @dense
 Guide: Next to a dense layer, this one holds 5.7 times as many parameters, and costs 1.7 times as much per token.
+door: derivation | two-counts
+math: To see both sizes, one part at a time, press Show the math.
 topic: What each size decides
 > picture | decides
 ~ memory | @total
@@ -49,6 +54,8 @@ Guide: The total decides how much memory the weights need, and roughly how much 
 Guide: The active size decides, roughly, what one token costs.
 ~ mixtral | @mixtral
 Guide: The model Mixtral has 46.7 billion parameters in total. 12.9 billion of them are active for each token.
+door: derivation | mixtral
+math: To see the active share of Mixtral, press Show the math.
 topic: A router can collapse
 > picture | collapse
 ~ rich | @often
@@ -61,9 +68,23 @@ say aloud: What does a mixture of experts buy, and what does it cost? || It hold
 leaves open: The model is now complete. But where do the values of its parameters come from?
 topic: You are the router
 > picture | router-yourself
+math: All the math of this story is under Show the math.
 > play
 `, {
   doors: {
+    mixtral: `<p>The active share is the active size divided by the total. For Mixtral:</p>
+      <div class="math">12.9 billion / 46.7 billion ≈ 28%</div>
+      <p>It is more than a quarter, although 2 of 8 experts run, because attention and the embeddings are used in full.</p>
+      <p class="mute">Chapter 2, section 16, "At scale" and "Why active is not simply total divided by 4".</p>`,
+    compete: `<p>The scores that are not among the <i>k</i> largest are set to −∞, so the softmax gives them a weight of zero:</p>
+      <div class="math"><i>G</i> = softmax( topk(<i>x</i> <i>W<sub>g</sub></i>) )</div>
+      <p>An expert's score is compared with the others. A detector's score is compared only with its own bias.</p>
+      <p class="mute">Chapter 2, section 16, "The mechanism" and "The router next to a detector".</p>`,
+    moe: `<p>The router is one matrix <i>W<sub>g</sub></i>. It gives the token's vector <i>x</i> a score for every expert:</p>
+      <div class="math">scores = <i>x</i> <i>W<sub>g</sub></i></div>
+      <p>Only the <i>k</i> highest scores are kept, and a softmax turns them into weights <i>G</i>. Expert <i>i</i> is written <i>E<sub>i</sub></i>:</p>
+      <div class="math">output = Σ<sub>chosen <i>i</i></sub> <i>G<sub>i</sub></i> · <i>E<sub>i</sub></i>(<i>x</i>)</div>
+      <p class="mute">Chapter 2, section 16, "The mechanism".</p>`,
     'two-counts': `<p>A layer with vectors of 2,560 numbers, 8 experts, of which 2 run. The norms are left out, as they are a few thousand numbers.</p>
       <table><tr><th>Part</th><th>Shape</th><th>Parameters</th></tr>
       <tr><td>Attention</td><td>four matrices of 2,560 × 2,560</td><td>26,214,400</td></tr>

@@ -117,6 +117,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 8.76
 ]
 },
+"Guide|To see the blend as a formula, press Show the math.": {
+"id": "transformer-1-self-attention/b554dd1180",
+"d": 2.75,
+"s": [
+0.0,
+0.16,
+0.32,
+0.49,
+0.81,
+0.97,
+1.13,
+1.83,
+2.1,
+2.32,
+2.48
+]
+},
 "Guide|Each position makes three new vectors from its own. It uses three learned matrices, which are tables of weights.": {
 "id": "transformer-1-self-attention/331e19cf48",
 "d": 6.55,
@@ -210,6 +227,21 @@ window.VOICE=Object.assign(window.VOICE||{},{
 7.54,
 7.71,
 7.93
+]
+},
+"Guide|To see the three products, press Show the math.": {
+"id": "transformer-1-self-attention/58c9aeafb4",
+"d": 2.45,
+"s": [
+0.0,
+0.17,
+0.34,
+0.51,
+0.74,
+1.48,
+1.77,
+2.0,
+2.17
 ]
 },
 "Guide|Take four positions, and the query of one of them. The match between a query and a key is their dot product: multiply them number by number, and add up.": {
@@ -317,6 +349,24 @@ window.VOICE=Object.assign(window.VOICE||{},{
 3.31,
 3.55,
 4.08
+]
+},
+"Guide|To see why the square root is there, press Show the math.": {
+"id": "transformer-1-self-attention/e2afe58bf4",
+"d": 2.75,
+"s": [
+0.0,
+0.16,
+0.32,
+0.54,
+0.7,
+1.03,
+1.24,
+1.4,
+1.83,
+2.1,
+2.32,
+2.48
 ]
 },
 "Guide|A softmax turns the scores into weights. They are positive, and they sum to 1.": {
@@ -431,6 +481,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 8.76
 ]
 },
+"Guide|To see every number of this blend, press Show the math.": {
+"id": "transformer-1-self-attention/f83783bb3c",
+"d": 2.97,
+"s": [
+0.0,
+0.17,
+0.35,
+0.64,
+0.99,
+1.16,
+1.4,
+1.98,
+2.27,
+2.5,
+2.67
+]
+},
 "Guide|Every position does this at the same time. The result is a square of weights, with one row for each query. Each row sums to 1.": {
 "id": "transformer-1-self-attention/85c2dba2a2",
 "d": 7.94,
@@ -479,6 +546,24 @@ window.VOICE=Object.assign(window.VOICE||{},{
 3.65,
 4.04,
 4.3
+]
+},
+"Guide|To see all of attention in one line, press Show the math.": {
+"id": "transformer-1-self-attention/656d57a6c2",
+"d": 3.16,
+"s": [
+0.0,
+0.18,
+0.36,
+0.54,
+0.71,
+1.19,
+1.37,
+1.61,
+2.14,
+2.44,
+2.68,
+2.86
 ]
 },
 "Asker|What do the query, the key and the value each say?": {
@@ -555,6 +640,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 5.41,
 5.78,
 5.94
+]
+},
+"Guide|All the math of this story is under Show the math.": {
+"id": "transformer-1-self-attention/85650129e2",
+"d": 2.71,
+"s": [
+0.0,
+0.19,
+0.38,
+0.63,
+0.82,
+1.07,
+1.45,
+1.64,
+1.95,
+2.21,
+2.39
 ]
 }
 });

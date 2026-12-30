@@ -157,6 +157,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 9.87
 ]
 },
+"Guide|To see the slope as a derivative, press Show the math.": {
+"id": "learning-1-the-learning-rate/991cdc89c0",
+"d": 2.94,
+"s": [
+0.0,
+0.17,
+0.34,
+0.51,
+0.85,
+1.02,
+1.19,
+1.98,
+2.26,
+2.49,
+2.66
+]
+},
 "Guide|The gradient says which way to go. It says nothing reliable about how far, because the slope is only measured at one point and the landscape curves.": {
 "id": "learning-1-the-learning-rate/1236c0c237",
 "d": 8.79,
@@ -256,6 +273,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 13.62
 ]
 },
+"Guide|To see the rule for one step, press Show the math.": {
+"id": "learning-1-the-learning-rate/79d6f9d11d",
+"d": 2.69,
+"s": [
+0.0,
+0.17,
+0.34,
+0.51,
+0.74,
+0.97,
+1.2,
+1.72,
+2.0,
+2.23,
+2.4
+]
+},
 "Guide|At a learning rate of 0.1, the weight goes to 0.80, then 0.64, then 0.51, 0.41 and 0.33. A slow, steady approach.": {
 "id": "learning-1-the-learning-rate/cdb5a91615",
 "d": 13.35,
@@ -313,6 +347,22 @@ window.VOICE=Object.assign(window.VOICE||{},{
 11.58,
 11.75,
 12.04
+]
+},
+"Guide|To follow these steps by hand, press Show the math.": {
+"id": "learning-1-the-learning-rate/7acadb3df6",
+"d": 2.9,
+"s": [
+0.0,
+0.18,
+0.53,
+0.77,
+1.13,
+1.36,
+1.89,
+2.19,
+2.43,
+2.61
 ]
 },
 "Asker|Now the learning rate is doubled, to 0.9. The first step lands...": {
@@ -426,6 +476,25 @@ window.VOICE=Object.assign(window.VOICE||{},{
 6.35
 ]
 },
+"Guide|To see why one converges and the other diverges, press Show the math.": {
+"id": "learning-1-the-learning-rate/78027c5289",
+"d": 4.12,
+"s": [
+0.0,
+0.19,
+0.37,
+0.62,
+0.87,
+1.5,
+1.75,
+1.93,
+2.18,
+3.06,
+3.37,
+3.62,
+3.81
+]
+},
 "Guide|The boundary depends on how sharply the bowl curves. A steeper bowl diverges at a smaller learning rate.": {
 "id": "learning-1-the-learning-rate/5afc70c453",
 "d": 6.38,
@@ -473,6 +542,24 @@ window.VOICE=Object.assign(window.VOICE||{},{
 5.69,
 5.87,
 6.05
+]
+},
+"Guide|To see the factor for a steeper bowl, press Show the math.": {
+"id": "learning-1-the-learning-rate/06cef2870e",
+"d": 3.09,
+"s": [
+0.0,
+0.17,
+0.34,
+0.52,
+0.86,
+1.09,
+1.26,
+1.6,
+2.12,
+2.41,
+2.64,
+2.81
 ]
 },
 "Guide|The learning rate is not learned. It is a hyperparameter, chosen by the person training the model, and it is the one that matters most.": {
@@ -573,6 +660,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 2.57,
 2.85,
 3.13
+]
+},
+"Guide|All the math of this story is under Show the math.": {
+"id": "learning-1-the-learning-rate/85650129e2",
+"d": 2.71,
+"s": [
+0.0,
+0.19,
+0.38,
+0.63,
+0.82,
+1.07,
+1.45,
+1.64,
+1.95,
+2.21,
+2.39
 ]
 }
 });

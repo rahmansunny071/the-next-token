@@ -158,6 +158,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 5.83
 ]
 },
+"Guide|To see the rule behind this square, press Show the math.": {
+"id": "transformer-2-masks/15d786916b",
+"d": 2.97,
+"s": [
+0.0,
+0.17,
+0.34,
+0.51,
+0.74,
+1.2,
+1.43,
+2.0,
+2.28,
+2.51,
+2.68
+]
+},
 "Guide|The mask is applied to the scores, before the softmax. The score of every forbidden position is set to minus infinity.": {
 "id": "transformer-2-masks/53ad40930e",
 "d": 7.45,
@@ -209,6 +226,25 @@ window.VOICE=Object.assign(window.VOICE||{},{
 5.84
 ]
 },
+"Guide|To see what the softmax does with minus infinity, press Show the math.": {
+"id": "transformer-2-masks/ed1fe4f943",
+"d": 4.03,
+"s": [
+0.0,
+0.18,
+0.36,
+0.6,
+0.78,
+1.32,
+1.56,
+1.81,
+2.23,
+3.01,
+3.31,
+3.55,
+3.73
+]
+},
 "Asker|What if we let the softmax run first, and then set the forbidden weights to zero?": {
 "id": "transformer-2-masks/c3a5a99841",
 "d": 5.14,
@@ -252,6 +288,21 @@ window.VOICE=Object.assign(window.VOICE||{},{
 4.43,
 4.79,
 4.97
+]
+},
+"Guide|To see the missing share, press Show the math.": {
+"id": "transformer-2-masks/c0f02ef61a",
+"d": 2.28,
+"s": [
+0.0,
+0.17,
+0.34,
+0.51,
+0.86,
+1.31,
+1.6,
+1.83,
+2.0
 ]
 },
 "Guide|There is a second mask. A GPU processes many sentences at once, by stacking them into one block of numbers, with one row per sentence.": {
@@ -355,6 +406,21 @@ window.VOICE=Object.assign(window.VOICE||{},{
 6.41
 ]
 },
+"Guide|To see both rules together, press Show the math.": {
+"id": "transformer-2-masks/5c46af2c25",
+"d": 2.67,
+"s": [
+0.0,
+0.18,
+0.36,
+0.67,
+0.97,
+1.64,
+1.94,
+2.18,
+2.36
+]
+},
 "Asker|Why is the mask applied before the softmax?": {
 "id": "transformer-2-masks/39c38f16af",
 "d": 2.84,
@@ -419,6 +485,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 5.56,
 5.85,
 6.03
+]
+},
+"Guide|All the math of this story is under Show the math.": {
+"id": "transformer-2-masks/85650129e2",
+"d": 2.71,
+"s": [
+0.0,
+0.19,
+0.38,
+0.63,
+0.82,
+1.07,
+1.45,
+1.64,
+1.95,
+2.21,
+2.39
 ]
 }
 });

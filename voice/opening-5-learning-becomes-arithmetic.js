@@ -139,6 +139,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 3.98
 ]
 },
+"Guide|To see the formula for the loss, press Show the math.": {
+"id": "opening-5-learning-becomes-arithmetic/def810f3fe",
+"d": 2.84,
+"s": [
+0.0,
+0.17,
+0.34,
+0.51,
+1.02,
+1.25,
+1.42,
+1.87,
+2.16,
+2.38,
+2.55
+]
+},
 "Guide|The model computes with weights. A weight is a number that says how much an input counts, and in which direction.": {
 "id": "opening-5-learning-becomes-arithmetic/96ce3325ec",
 "d": 6.36,
@@ -185,6 +202,25 @@ window.VOICE=Object.assign(window.VOICE||{},{
 6.19,
 6.63,
 6.85
+]
+},
+"Guide|To see what a weight does to its input, press Show the math.": {
+"id": "opening-5-learning-becomes-arithmetic/90d152e595",
+"d": 3.11,
+"s": [
+0.0,
+0.17,
+0.33,
+0.56,
+0.72,
+1.0,
+1.22,
+1.39,
+1.61,
+2.17,
+2.45,
+2.67,
+2.84
 ]
 },
 "Guide|Imagine the loss as a landscape. The weights say where you stand, and the height is the loss.": {
@@ -296,6 +332,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 3.97
 ]
 },
+"Guide|To see the rule for one step, press Show the math.": {
+"id": "opening-5-learning-becomes-arithmetic/79d6f9d11d",
+"d": 2.69,
+"s": [
+0.0,
+0.17,
+0.34,
+0.51,
+0.74,
+0.97,
+1.2,
+1.72,
+2.0,
+2.23,
+2.4
+]
+},
 "Guide|Take \"The cat sat on the mat because it was tired.\" The vector for \"it\" does not know what \"it\" refers to.": {
 "id": "opening-5-learning-becomes-arithmetic/de8119be38",
 "d": 6.1,
@@ -394,6 +447,22 @@ window.VOICE=Object.assign(window.VOICE||{},{
 7.16
 ]
 },
+"Guide|To see both parts as formulas, press Show the math.": {
+"id": "opening-5-learning-becomes-arithmetic/89f7593714",
+"d": 2.97,
+"s": [
+0.0,
+0.17,
+0.35,
+0.64,
+0.99,
+1.16,
+1.98,
+2.27,
+2.5,
+2.67
+]
+},
 "Guide|Predict the next token, measure how wrong you were, adjust.": {
 "id": "opening-5-learning-becomes-arithmetic/28c2275864",
 "d": 3.39,
@@ -451,6 +520,24 @@ window.VOICE=Object.assign(window.VOICE||{},{
 3.96,
 4.2,
 4.57
+]
+},
+"Guide|To see how far each score is pushed, press Show the math.": {
+"id": "opening-5-learning-becomes-arithmetic/55021ec2f6",
+"d": 3.09,
+"s": [
+0.0,
+0.18,
+0.36,
+0.59,
+0.83,
+1.07,
+1.37,
+1.55,
+2.08,
+2.38,
+2.62,
+2.8
 ]
 },
 "Asker|What does learning from examples need?": {

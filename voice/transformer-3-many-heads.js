@@ -135,6 +135,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 9.89
 ]
 },
+"Guide|To see the blur as a sum, press Show the math.": {
+"id": "transformer-3-many-heads/4880bf9f69",
+"d": 2.5,
+"s": [
+0.0,
+0.17,
+0.34,
+0.51,
+0.74,
+0.91,
+1.08,
+1.53,
+1.82,
+2.04,
+2.21
+]
+},
 "Guide|So the layer runs several attentions side by side, called heads. Each head has its own queries and keys, so it can look somewhere different. It has its own values, so it can take something different.": {
 "id": "transformer-3-many-heads/e04457f6f5",
 "d": 11.41,
@@ -208,6 +225,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 8.11,
 8.41,
 8.66
+]
+},
+"Guide|To see one head as a formula, press Show the math.": {
+"id": "transformer-3-many-heads/6dfd3d2a09",
+"d": 2.75,
+"s": [
+0.0,
+0.17,
+0.33,
+0.55,
+0.77,
+0.94,
+1.1,
+1.82,
+2.09,
+2.31,
+2.48
 ]
 },
 "Guide|The heads split the width of the model between them. In GPT-2 small a vector has 768 numbers, and there are 12 heads. Every head reads the whole vector, and makes its queries, keys and values 64 numbers long.": {
@@ -349,6 +383,24 @@ window.VOICE=Object.assign(window.VOICE||{},{
 6.03,
 6.27,
 6.46
+]
+},
+"Guide|To see why the count stays the same, press Show the math.": {
+"id": "transformer-3-many-heads/302b501b75",
+"d": 2.94,
+"s": [
+0.0,
+0.16,
+0.33,
+0.55,
+0.71,
+1.04,
+1.36,
+1.53,
+2.02,
+2.29,
+2.51,
+2.67
 ]
 },
 "Guide|When trained models are examined, their heads ask very different questions. One always looks at the previous token. In another, a verb finds its object. In another, \"it\" finds \"animal\".": {
@@ -604,6 +656,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 4.0,
 4.29,
 4.82
+]
+},
+"Guide|All the math of this story is under Show the math.": {
+"id": "transformer-3-many-heads/85650129e2",
+"d": 2.71,
+"s": [
+0.0,
+0.19,
+0.38,
+0.63,
+0.82,
+1.07,
+1.45,
+1.64,
+1.95,
+2.21,
+2.39
 ]
 }
 });

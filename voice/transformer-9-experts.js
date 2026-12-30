@@ -154,6 +154,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 5.22
 ]
 },
+"Guide|To see the router and the sum, press Show the math.": {
+"id": "transformer-9-experts/c1f6aa064d",
+"d": 2.73,
+"s": [
+0.0,
+0.17,
+0.35,
+0.52,
+0.87,
+1.1,
+1.28,
+1.74,
+2.03,
+2.27,
+2.44
+]
+},
 "Guide|The choice is made separately for every token, at every layer.": {
 "id": "transformer-9-experts/0a5ee97472",
 "d": 3.5,
@@ -213,6 +230,26 @@ window.VOICE=Object.assign(window.VOICE||{},{
 3.76,
 4.0,
 4.36
+]
+},
+"Guide|To see how the losers get a weight of zero, press Show the math.": {
+"id": "transformer-9-experts/9e2011490c",
+"d": 3.37,
+"s": [
+0.0,
+0.16,
+0.33,
+0.54,
+0.71,
+1.03,
+1.25,
+1.41,
+1.69,
+1.85,
+2.45,
+2.72,
+2.94,
+3.1
 ]
 },
 "Guide|Any token may be sent to any expert, so all of them have to be stored. Everything stored is the total size.": {
@@ -334,6 +371,25 @@ window.VOICE=Object.assign(window.VOICE||{},{
 7.93
 ]
 },
+"Guide|To see both sizes, one part at a time, press Show the math.": {
+"id": "transformer-9-experts/87a0a7c779",
+"d": 3.56,
+"s": [
+0.0,
+0.17,
+0.34,
+0.62,
+1.24,
+1.47,
+1.75,
+1.92,
+2.09,
+2.6,
+2.88,
+3.11,
+3.28
+]
+},
 "Guide|The total decides how much memory the weights need, and roughly how much the model can know.": {
 "id": "transformer-9-experts/c319004723",
 "d": 5.27,
@@ -394,6 +450,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 7.12,
 7.36,
 7.6
+]
+},
+"Guide|To see the active share of Mixtral, press Show the math.": {
+"id": "transformer-9-experts/51b92bfd55",
+"d": 2.97,
+"s": [
+0.0,
+0.17,
+0.34,
+0.51,
+0.86,
+1.08,
+1.25,
+2.0,
+2.28,
+2.51,
+2.68
 ]
 },
 "Guide|An expert that is chosen a little more often early in training gets more gradient, improves, and is chosen more often still.": {
@@ -522,6 +595,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 3.43,
 3.97,
 4.18
+]
+},
+"Guide|All the math of this story is under Show the math.": {
+"id": "transformer-9-experts/85650129e2",
+"d": 2.71,
+"s": [
+0.0,
+0.19,
+0.38,
+0.63,
+0.82,
+1.07,
+1.45,
+1.64,
+1.95,
+2.21,
+2.39
 ]
 }
 });

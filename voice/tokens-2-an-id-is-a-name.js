@@ -150,6 +150,26 @@ window.VOICE=Object.assign(window.VOICE||{},{
 7.51
 ]
 },
+"Guide|To see the lookup, and the size of the table, press Show the math.": {
+"id": "tokens-2-an-id-is-a-name/97f88f19d8",
+"d": 3.35,
+"s": [
+0.0,
+0.15,
+0.31,
+0.46,
+0.98,
+1.19,
+1.34,
+1.6,
+1.75,
+1.91,
+2.47,
+2.73,
+2.94,
+3.09
+]
+},
 "Guide|The rows are weights like any others. They are trained by the same loss as the rest of the model, at the same time.": {
 "id": "tokens-2-an-id-is-a-name/93be5e4d2c",
 "d": 6.4,
@@ -298,6 +318,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 12.02,
 12.48,
 13.0
+]
+},
+"Guide|To see the gradient of one row, press Show the math.": {
+"id": "tokens-2-an-id-is-a-name/0c25853afd",
+"d": 2.92,
+"s": [
+0.0,
+0.17,
+0.34,
+0.52,
+1.09,
+1.26,
+1.49,
+1.95,
+2.23,
+2.46,
+2.64
 ]
 },
 "Guide|Nothing tells the model that \"cat\" and \"dog\" are related. It falls out of the task. Both are followed by words like \"sat\" and \"ran\".": {
@@ -513,6 +550,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 4.25,
 4.56,
 4.71
+]
+},
+"Guide|All the math of this story is under Show the math.": {
+"id": "tokens-2-an-id-is-a-name/85650129e2",
+"d": 2.71,
+"s": [
+0.0,
+0.19,
+0.38,
+0.63,
+0.82,
+1.07,
+1.45,
+1.64,
+1.95,
+2.21,
+2.39
 ]
 }
 });

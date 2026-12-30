@@ -24,6 +24,10 @@ Guide: In GPT-2 small the table has 50,257 rows of 768 numbers.
 ~ random | @random
 ~ pair | @cat
 Guide: Before training, every row is filled with small random numbers. At that point "cat" and "dog" are no more alike than any other pair.
+door: formula | lookup
+door: derivation | onehot
+door: calculator | tablesize
+math: To see the lookup, and the size of the table, press Show the math.
 topic: Which rows learn
 > picture | row-nudge
 ~ up | @loss
@@ -37,6 +41,8 @@ Guide: It does not move. Its gradient is exactly zero.
 ~ many | @million
 ~ few | @five
 Guide: So a token's vector is learned only from the places that token occurs. A token seen a million times has a well-trained vector. A token seen five times still has something close to its random starting values.
+door: derivation | rowgradient
+math: To see the gradient of one row, press Show the math.
 topic: Why "cat" and "dog" end up alike
 > picture | alike
 ~ follow | @both
@@ -52,18 +58,19 @@ Guide: The row for "bank" is the same in every sentence, by a river and in a rob
 ~ mix | @mix
 ~ top | @different
 Guide: The layers of the model then mix in the surrounding tokens. So at the top of the model, the vector for "bank" is different in every sentence.
-door: derivation | onehot
-door: derivation | rowgradient
-door: calculator | tablesize
 ~ rare | @answer
 say aloud: Why does a rare token end up with a poor vector? || Its row gets a gradient only when that token appears. So it stays close to its random starting values.
 ~ pieces
 leaves open: The pieces decide what the model gets to see. What does that do to a model in use?
 topic: Choose the text, watch the rows
 > picture | rows-yourself
+math: All the math of this story is under Show the math.
 > play
 `, {
   doors: {
+    lookup: `<p>The vector of the token at position <i>t</i> is the row of the embedding table <i>E</i> that its id selects:</p>
+      <div class="math"><i>x<sub>t</sub></i> = <i>E</i>[id<sub>t</sub>]</div>
+      <p class="mute">Chapter 1, section 7, "The embedding table".</p>`,
     onehot: `<p>The honest way to hand a label to a network is a one-hot vector: a list of <i>V</i> numbers, one per vocabulary entry, all 0 except a single 1 at the token's id. With a toy vocabulary of 5, token 3 is</p>
       <div class="math">(0, 0, 0, 1, 0)</div>
       <p>It has two problems. It is enormous: 50,257 numbers per token for GPT-2. And it says every pair of tokens is equally unrelated: the dot product of any two different one-hot vectors is 0, so " cat" is exactly as far from " dog" as it is from " carburettor".</p>

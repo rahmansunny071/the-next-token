@@ -49,6 +49,9 @@ Guide: That row is a list of numbers, the token's vector. In GPT-2 small the tab
 ~ refuse | 1 | @spelling
 ~ random | @random
 Guide: They are learned. Nobody designs them, and they are not computed from the spelling of the token. At the start they are random.
+door: formula | lookup
+door: derivation | onehot
+math: To see how an id selects a row, press Show the math.
 topic: The whole journey
 > picture | journey
 ~ stage | 0 | @text
@@ -56,8 +59,6 @@ topic: The whole journey
 ~ stage | 2 | @token
 ~ stage | 3 | @vectors
 Guide: Text, bytes, token ids, vectors. That is the whole journey of "the cat".
-door: formula | lookup
-door: derivation | onehot
 ~ lockers | @answer
 say aloud: Why can a model not use a token id as it is? || An id is a name, not a quantity. It is a label, like a locker number.
 ~ enter
