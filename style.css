@@ -159,11 +159,12 @@ body:not(.playing) #outline,body:not(.playing) #topics{display:none}
 .home .place a.card h4{margin:0 0 4px;font-size:17px}
 .home .place.empty{background:none;border:2px dashed #cbbf9f}
 .place.empty h3{color:var(--mute)}
+.home .place.wide{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);column-gap:16px;align-items:start}.place.wide h3,.place.wide>p{grid-column:1/-1}
 .soon,.finished{display:inline-block;margin-top:10px;font:600 13px system-ui,sans-serif}
 .soon{color:var(--mute)}.finished{color:var(--accent)}
 @media(max-width:1300px){.home .strip{grid-template-columns:repeat(2,1fr)}.stage:nth-child(3)::before{display:none}}
 @media(max-width:700px){
-  .home .strip,.home .places{grid-template-columns:1fr}
+  .home .strip,.home .places,.home .place.wide{grid-template-columns:1fr}
   .home .strip{gap:26px}.stage+.stage::before{display:none}
   .stage{display:grid;grid-template-columns:56px 1fr;column-gap:14px}.stage .icon{width:56px;height:56px}.home .stage h2{text-align:left}
   .stage .place{grid-column:1/-1}

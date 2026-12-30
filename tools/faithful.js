@@ -172,8 +172,9 @@ function check(sc, lab, earlier) {
 const LAB = process.env.LAB && path.resolve(process.env.LAB.replace(/^~(?=\/)/, process.env.HOME || '~'));
 if (!LAB) stop('Set LAB to the folder of llm-fundamentals-lab, which is not part of this repository.');
 if (!fs.existsSync(path.join(LAB, 'chapters'))) stop('There is no chapters folder in ' + LAB + '. The chapters of llm-fundamentals-lab are not part of this repository.');
-// The order of telling: the opening, then the machine under every stage, then the four stages.
-const [top, under = ''] = fs.readFileSync(path.join(root, 'index.html'), 'utf8').split('<section class="under">'), cards = h => [...h.matchAll(/data-story="([^"]+)"/g)].map(m => m[1].split(' ')), [opening = [], ...stages] = cards(top), order = [opening, ...cards(under), ...stages].flat();
+// The order of telling: the opening, then the machine under every stage, then the four stages. A place with data-after="story" is told after that story.
+const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8'), [top, under = ''] = home.split('<section class="under">'), cards = h => [...h.matchAll(/data-story="([^"]+)"/g)].map(m => m[1].split(' ')), [opening = [], ...stages] = cards(top), order = [opening, ...cards(under), ...stages].flat();
+for (const [, after, inside] of home.matchAll(/<div class="place[^>]*data-after="([^"]+)"[^>]*>([\s\S]*?)<\/div>/g)) { const moved = cards(inside).flat(); if (!order.includes(after)) stop('data-after names no story on the home page: ' + after); moved.forEach(id => order.splice(order.indexOf(id), 1)); order.splice(order.indexOf(after) + 1, 0, ...moved); }
 const wanted = process.argv.slice(2).map(f => path.resolve(f)), load = scenes(), lab = { ...terms(), words: new Set(fs.readdirSync(path.join(LAB, 'chapters')).filter(f => /^ch.*\.md$/.test(f)).flatMap(f => words(plain(fs.readFileSync(path.join(LAB, 'chapters', f), 'utf8'))))) };
 for (const f of wanted) if (!fs.existsSync(f)) stop('No such script: ' + f);
 const dir = path.join(root, 'scripts'), files = [...new Set([...fs.readdirSync(dir).filter(f => f.endsWith('.js')).map(f => path.join(dir, f)), ...wanted])];
