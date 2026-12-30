@@ -184,6 +184,24 @@
       </div>
     </div>
   </section>
+  <section class="chapter" data-chapter="Evaluation"><h2>Evaluation</h2>
+      <div class="place" data-place="Evaluation"><p>A score has moved. What are you entitled to conclude from it?</p>
+        <div class="shelf">
+          <a class="card" href="#what-evaluation" data-name="What are you entitled to conclude?" data-story="evals-1-parts"><h4>What are you entitled to conclude?</h4><p>A score went from 71 to 74. Three parts made that number, and each can go wrong. At the end you grade answers yourself.</p></a>
+          <a class="card" href="#benchmarks" data-name="What is a benchmark number worth?" data-story="evals-2-benchmarks"><h4>What is a benchmark number worth?</h4><p>Two ways to average, a test that may not measure what it claims, and scores near the ceiling. At the end you mix the questions.</p></a>
+          <a class="card" href="#contamination" data-name="Has the model seen the test?" data-story="evals-3-contamination"><h4>Has the model seen the test?</h4><p>Runs of three words give a copy away, and an agent can fetch the answers. At the end you check a sentence.</p></a>
+          <a class="card" href="#model-judge" data-name="When the grader is a model" data-story="evals-4-judge"><h4>When the grader is a model</h4><p>It likes the first answer, the longer one, and its own style. At the end you set its errors.</p></a>
+          <a class="card" href="#agreement" data-name="Do two graders agree?" data-story="evals-5-agreement"><h4>Do two graders agree?</h4><p>Agreement of 85% can be hardly above chance. At the end you set the two graders.</p></a>
+          <a class="card" href="#attempts" data-name="At least once, or every time?" data-story="evals-6-attempts"><h4>At least once, or every time?</h4><p>Six of ten attempts succeed. Two ways of counting tell two different stories. At the end you draw the attempts.</p></a>
+          <a class="card" href="#online" data-name="What happens with real users?" data-story="evals-7-online"><h4>What happens with real users?</h4><p>Current and new at the same time, and why looking early finds a difference that is not there. At the end you run the tests.</p></a>
+          <a class="card" href="#score-estimate" data-name="A score is an estimate" data-story="evals-8-variance"><h4>A score is an estimate</h4><p>Other questions would have given another score. How far off can it be? At the end you draw the questions.</p></a>
+          <a class="card" href="#bootstrap" data-name="A range for any number" data-story="evals-9-bootstrap"><h4>A range for any number</h4><p>The sample stands in for the world, and you draw from it again and again. At the end you draw the resamples.</p></a>
+          <a class="card" href="#paired" data-name="Is the new one really better?" data-story="evals-10-paired"><h4>Is the new one really better?</h4><p>Two ranges overlap, and there can still be a difference. At the end you toss the coins.</p></a>
+          <a class="card" href="#calibration" data-name="Does it know when it is right?" data-story="evals-11-calibration"><h4>Does it know when it is right?</h4><p>When a model says it is 70% sure, it should be right 7 times in 10. At the end you bend its confidence.</p></a>
+          <a class="card" href="#hand-over" data-name="Answer, or hand over?" data-story="evals-12-decision"><h4>Answer, or hand over?</h4><p>Repair the confidence with one number, then put a cost on a mistake. At the end you set the costs.</p></a>
+        </div>
+      </div>
+  </section>
   <section class="chapter practice" data-chapter="Practise what you have seen"><h2>Practise what you have seen</h2>
     <div class="places">
       <a class="card" href="#cards" data-extra><h3>Flash cards</h3><p>103 concepts in ten decks, by what they are for: what each one enables or fixes, what it costs, and where it is used.</p></a>
@@ -204,6 +222,7 @@
           <a class="card" href="#clinic-cache" data-name="The clinic: cache and batching" data-story="clinic-1-cache"><h4>Cache and batching</h4><p>The first token is right and the rest are nonsense. Memory climbs. Long prompts never start.</p></a>
           <a class="card" href="#clinic-tokens" data-name="The clinic: rounding, drawing and guessing" data-story="clinic-2-tokens"><h4>Rounding, drawing and guessing</h4><p>A quantised model that is no faster, a phrase that never ends, and guesses that change the text.</p></a>
           <a class="card" href="#clinic-device" data-name="The clinic: on a device" data-story="clinic-3-device"><h4>On a device</h4><p>Ten times slower, or fast for a minute, or a model that will not load.</p></a>
+          <a class="card" href="#clinic-evaluation" data-name="The clinic: evaluation" data-story="clinic-evaluation"><h4>Evaluation</h4><p>A judge that likes the first answer, scores that moved overnight, and alarms with nothing wrong.</p></a>
         </div>
       </div>
   </section>
@@ -211,7 +230,7 @@
 </main>
 <main id="story"></main>
 <main id="extra"></main>
-<div id="bar"><span class="src" id="src"></span><button id="doorBtn" hidden>Show the math</button><button id="deeperBtn" hidden>Dive deeper</button><button id="pause" class="primary">Pause</button></div>
+<div id="bar"><button id="doorBtn" hidden>Show the math</button><button id="deeperBtn" hidden>Dive deeper</button><button id="pause" class="primary">Pause</button></div>
 <aside id="door"></aside>
 <aside id="deeper" tabindex="-1" aria-label="Dive deeper"></aside>
 <script src="voice/inference-why-the-bottlenecks-differ.js"></script><script src="voice/opening-1-a-conversation.js"></script><script src="voice/opening-2-the-next-token.js"></script><script src="voice/opening-3-where-the-inclinations-come-from.js"></script>
@@ -306,6 +325,19 @@
 <script src="voice/clinic-lora.js"></script>
 <script src="voice/clinic-student.js"></script>
 <script src="voice/clinic-reward.js"></script>
+<script src="voice/evals-1-parts.js"></script>
+<script src="voice/evals-2-benchmarks.js"></script>
+<script src="voice/evals-3-contamination.js"></script>
+<script src="voice/evals-4-judge.js"></script>
+<script src="voice/evals-5-agreement.js"></script>
+<script src="voice/evals-6-attempts.js"></script>
+<script src="voice/evals-7-online.js"></script>
+<script src="voice/evals-8-variance.js"></script>
+<script src="voice/evals-9-bootstrap.js"></script>
+<script src="voice/evals-10-paired.js"></script>
+<script src="voice/evals-11-calibration.js"></script>
+<script src="voice/evals-12-decision.js"></script>
+<script src="voice/clinic-evaluation.js"></script>
 <script src="voice/judging-1-loop.js"></script>
 <script src="voice/judging-2-preference.js"></script>
 <script src="voice/judging-3-reward.js"></script>
@@ -456,6 +488,19 @@
 <script src="pictures/clinic.js"></script>
 <script src="pictures/clinic-training.js"></script>
 <script src="pictures/clinic-tuning.js"></script>
+<script src="pictures/evals-parts.js"></script>
+<script src="pictures/evals-benchmarks.js"></script>
+<script src="pictures/evals-contamination.js"></script>
+<script src="pictures/evals-judge.js"></script>
+<script src="pictures/evals-agreement.js"></script>
+<script src="pictures/evals-attempts.js"></script>
+<script src="pictures/evals-online.js"></script>
+<script src="pictures/evals-variance.js"></script>
+<script src="pictures/evals-bootstrap.js"></script>
+<script src="pictures/evals-paired.js"></script>
+<script src="pictures/evals-calibration.js"></script>
+<script src="pictures/evals-decision.js"></script>
+<script src="pictures/clinic-evaluation.js"></script>
 <script src="scripts/opening-1-a-conversation.js"></script><script src="scripts/opening-2-the-next-token.js"></script><script src="scripts/opening-3-where-the-inclinations-come-from.js"></script><script src="scripts/inference-why-the-bottlenecks-differ.js"></script>
 <script src="scripts/opening-4-text-becomes-numbers.js"></script>
 <script src="scripts/opening-5-learning-becomes-arithmetic.js"></script>
@@ -548,6 +593,19 @@
 <script src="scripts/clinic-lora.js"></script>
 <script src="scripts/clinic-student.js"></script>
 <script src="scripts/clinic-reward.js"></script>
+<script src="scripts/evals-1-parts.js"></script>
+<script src="scripts/evals-2-benchmarks.js"></script>
+<script src="scripts/evals-3-contamination.js"></script>
+<script src="scripts/evals-4-judge.js"></script>
+<script src="scripts/evals-5-agreement.js"></script>
+<script src="scripts/evals-6-attempts.js"></script>
+<script src="scripts/evals-7-online.js"></script>
+<script src="scripts/evals-8-variance.js"></script>
+<script src="scripts/evals-9-bootstrap.js"></script>
+<script src="scripts/evals-10-paired.js"></script>
+<script src="scripts/evals-11-calibration.js"></script>
+<script src="scripts/evals-12-decision.js"></script>
+<script src="scripts/clinic-evaluation.js"></script>
 <script src="scripts/judging-1-loop.js"></script>
 <script src="scripts/judging-2-preference.js"></script>
 <script src="scripts/judging-3-reward.js"></script>

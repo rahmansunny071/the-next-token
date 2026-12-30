@@ -98,8 +98,7 @@ section+section h2.scene{margin-top:16vh}
 .probs .p{font-size:16px}
 .product{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.product .p{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px}.product .total{background:var(--accent);color:#fff}
 .panel.kitchen{position:sticky;top:70px;z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.08)}
-#bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 22px;gap:10px;align-items:center;z-index:3}
-#bar .src{flex:1;color:var(--mute);font:13px system-ui,sans-serif}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 22px;gap:10px;align-items:center;justify-content:flex-end;z-index:3}
 #doorClose{float:right}.end{padding-top:20px}
 [hidden]{display:none!important}
 html{overflow-anchor:none}
@@ -249,4 +248,4 @@ svg.line{display:block;width:min(570px,100%);margin:0 0 8px -8px;font-family:sys
 #deeper .near{display:flex;gap:12px;margin:30px 0 18px}#deeper .near button{flex:1;text-align:left;font:16px/1.35 Georgia,serif}#deeper .near .next{text-align:right}#deeper .near small{display:block;color:var(--mute);font:12px system-ui,sans-serif}
 #deeper .all h3{margin:14px 0 4px;font:600 14px system-ui,sans-serif;color:var(--mute)}#deeper .all button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 8px;font:15px/1.4 system-ui,sans-serif}
 #deeper .all button:hover{background:#fff}#deeper .all [aria-current]{background:#e4f0ec;font-weight:600}#deeper .all i{color:var(--mute);font-size:13px}
-@media(max-width:700px){#deeper{width:100vw;padding:0 18px 60px}#deeper .top{margin:0 -18px;padding:10px 18px}#deeper h2{font-size:24px}#deeper td{min-width:84px}#deeper td:last-child{min-width:190px}#bar{flex-wrap:wrap}#bar .src{flex-basis:100%}}
+@media(max-width:700px){#deeper{width:100vw;padding:0 18px 60px}#deeper .top{margin:0 -18px;padding:10px 18px}#deeper h2{font-size:24px}#deeper td{min-width:84px}#deeper td:last-child{min-width:190px}#bar{flex-wrap:wrap}}

@@ -1,0 +1,423 @@
+window.VOICE=Object.assign(window.VOICE||{},{
+"Guide|The ranking of the logits is right, and their scale is too large. So divide them all by the same number, the temperature.": {
+"id": "evals-12-decision/857c5a0396",
+"d": 7.02,
+"s": [
+0.0,
+0.17,
+0.58,
+0.75,
+0.92,
+1.38,
+1.55,
+2.07,
+2.3,
+2.53,
+2.88,
+3.05,
+3.22,
+3.95,
+4.17,
+4.57,
+4.8,
+4.97,
+5.2,
+5.37,
+5.65,
+6.22,
+6.39
+]
+},
+"Guide|At a temperature of 2, the top probability falls from 0.82 to 0.60. The predicted class is the same.": {
+"id": "evals-12-decision/c41cb17f9d",
+"d": 8.09,
+"s": [
+0.0,
+0.18,
+0.37,
+0.97,
+1.16,
+1.58,
+1.77,
+2.01,
+2.74,
+3.05,
+3.35,
+4.57,
+4.75,
+6.23,
+6.41,
+7.03,
+7.34,
+7.53,
+7.71
+]
+},
+"Guide|To see temperature scaling as a formula, press Show the math.": {
+"id": "evals-12-decision/5eb291aa25",
+"d": 3.39,
+"s": [
+0.0,
+0.17,
+0.34,
+0.9,
+1.36,
+1.53,
+1.7,
+2.43,
+2.71,
+2.94,
+3.11
+]
+},
+"Guide|It never changes a prediction. So accuracy is exactly what it was.": {
+"id": "evals-12-decision/c0e606ad29",
+"d": 4.42,
+"s": [
+0.0,
+0.17,
+0.45,
+1.02,
+1.19,
+2.13,
+2.38,
+2.94,
+3.12,
+3.68,
+3.92,
+4.11
+]
+},
+"Guide|But suppose a model claims 95% on arithmetic questions, and is right 70% of the time.": {
+"id": "evals-12-decision/8050702ff0",
+"d": 6.46,
+"s": [
+0.0,
+0.23,
+0.63,
+0.81,
+1.15,
+1.56,
+2.65,
+2.83,
+3.41,
+4.21,
+4.44,
+4.62,
+4.91,
+5.77,
+5.94,
+6.12
+]
+},
+"Guide|On geography questions it claims 60%, and is right 85% of the time. A single temperature cannot repair both.": {
+"id": "evals-12-decision/683d897bd0",
+"d": 8.13,
+"s": [
+0.0,
+0.18,
+0.77,
+1.36,
+1.54,
+1.95,
+3.02,
+3.25,
+3.43,
+3.73,
+4.73,
+4.91,
+5.09,
+5.76,
+5.95,
+6.38,
+7.01,
+7.38,
+7.75
+]
+},
+"Guide|The temperature is fitted on a held-out set, with the model's weights frozen. A few hundred examples and a few seconds are enough.": {
+"id": "evals-12-decision/10b457195e",
+"d": 7.4,
+"s": [
+0.0,
+0.17,
+0.76,
+0.93,
+1.28,
+1.45,
+1.63,
+2.09,
+2.56,
+2.79,
+2.97,
+3.37,
+3.72,
+4.57,
+4.73,
+4.94,
+5.37,
+5.9,
+6.12,
+6.28,
+6.49,
+6.92,
+7.08
+]
+},
+"Guide|On the training set the model looks more accurate than it is, and the temperature would be too small.": {
+"id": "evals-12-decision/4e4a867733",
+"d": 5.16,
+"s": [
+0.0,
+0.17,
+0.34,
+0.79,
+1.02,
+1.19,
+1.53,
+1.82,
+2.04,
+2.5,
+2.72,
+2.89,
+3.29,
+3.52,
+3.69,
+4.25,
+4.48,
+4.65,
+4.82
+]
+},
+"Guide|Now act on the confidence. A wrong answer costs 50. Handing over to a person costs 5.": {
+"id": "evals-12-decision/8256b8f69b",
+"d": 6.19,
+"s": [
+0.0,
+0.27,
+0.53,
+0.73,
+0.93,
+1.98,
+2.19,
+2.47,
+2.81,
+3.23,
+4.03,
+4.45,
+4.75,
+4.93,
+5.11,
+5.47,
+5.83
+]
+},
+"Asker|The confidence is 0.8. What should the system do?": {
+"id": "evals-12-decision/46310bff37",
+"d": 4.1,
+"s": [
+0.0,
+0.19,
+0.84,
+1.03,
+2.52,
+2.8,
+3.09,
+3.31,
+3.81
+]
+},
+"Guide|Hand over. The expected cost of answering is 10, and a person costs 5.": {
+"id": "evals-12-decision/0d91549c86",
+"d": 5.27,
+"s": [
+0.0,
+0.44,
+1.28,
+1.46,
+2.08,
+2.38,
+2.57,
+3.06,
+3.24,
+3.73,
+3.98,
+4.16,
+4.53,
+4.9
+]
+},
+"Guide|At a confidence of 0.95 it is 2.5. So answer. The line between the two is at 0.9.": {
+"id": "evals-12-decision/cf0121ea51",
+"d": 8.23,
+"s": [
+0.0,
+0.18,
+0.37,
+0.99,
+1.17,
+2.59,
+2.77,
+2.96,
+4.2,
+4.6,
+5.5,
+5.68,
+5.98,
+6.39,
+6.57,
+6.75,
+6.93,
+7.11
+]
+},
+"Guide|To see where the line comes from, press Show the math.": {
+"id": "evals-12-decision/49eb5d2baa",
+"d": 2.71,
+"s": [
+0.0,
+0.17,
+0.33,
+0.55,
+0.72,
+1.0,
+1.27,
+1.77,
+2.05,
+2.27,
+2.43
+]
+},
+"Guide|With an overconfident model, a stated 0.9 might mean 0.7 in reality. Then the real expected cost is 15, and not 5.": {
+"id": "evals-12-decision/eb8d14676b",
+"d": 9.71,
+"s": [
+0.0,
+0.24,
+0.42,
+1.26,
+1.86,
+2.05,
+2.53,
+3.61,
+3.91,
+4.15,
+5.29,
+5.47,
+6.34,
+6.58,
+6.76,
+7.07,
+7.68,
+7.99,
+8.17,
+8.85,
+9.09,
+9.34
+]
+},
+"Guide|Calibrate first. Or try every threshold on held-out data with known answers, and take the cheapest.": {
+"id": "evals-12-decision/e489eae709",
+"d": 6.4,
+"s": [
+0.0,
+0.77,
+1.56,
+1.74,
+2.05,
+2.35,
+2.91,
+3.09,
+3.58,
+3.95,
+4.19,
+4.5,
+5.11,
+5.36,
+5.66,
+5.85
+]
+},
+"Guide|A model that hands over everything is never wrong.": {
+"id": "evals-12-decision/2fa7e72c35",
+"d": 2.88,
+"s": [
+0.0,
+0.19,
+0.58,
+0.83,
+1.22,
+1.54,
+2.05,
+2.24,
+2.56
+]
+},
+"Guide|So report how often the system declined, next to how often it was right.": {
+"id": "evals-12-decision/8bb9354907",
+"d": 4.44,
+"s": [
+0.0,
+0.24,
+0.66,
+0.9,
+1.2,
+1.38,
+1.8,
+2.58,
+2.94,
+3.12,
+3.36,
+3.66,
+3.84,
+4.08
+]
+},
+"Asker|When should the system answer?": {
+"id": "evals-12-decision/b77b325247",
+"d": 1.98,
+"s": [
+0.0,
+0.33,
+0.66,
+0.91,
+1.49
+]
+},
+"Guide|When the expected cost of answering is lower than the cost of handing over.": {
+"id": "evals-12-decision/7a3fbe6a65",
+"d": 4.14,
+"s": [
+0.0,
+0.24,
+0.42,
+1.02,
+1.32,
+1.5,
+1.98,
+2.16,
+2.46,
+2.7,
+2.88,
+3.18,
+3.36,
+3.78
+]
+},
+"Guide|The math of this story is under Show the math.": {
+"id": "evals-12-decision/3a03a95513",
+"d": 2.5,
+"s": [
+0.0,
+0.19,
+0.44,
+0.62,
+0.87,
+1.25,
+1.44,
+1.75,
+2.0,
+2.18
+]
+}
+});
