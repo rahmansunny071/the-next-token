@@ -1,5 +1,5 @@
 """Records every spoken line with Kokoro (an open voice model, Apache-2.0), one mp3 per line, only what is new or changed.
-  python tools/voice.py MODELS [scene ...]     no scene: every scene. README.md, "Recording the voice", says how to get MODELS.
+  python tools/voice.py MODELS [scene ...]     no scene: every scene. docs/README.md, "Recording the voice", says how to get MODELS.
   python tools/voice.py MODELS --terms DIR     says each term of the table below in a sentence, into DIR, to listen to
 A second model listens to each take. A take that does not match its line is recorded again; after three it is left out and the command fails.
 Writes voice/<scene>/<id>.mp3 and voice/<scene>.js, which holds the start time of each word."""

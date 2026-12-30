@@ -2,7 +2,7 @@
 
 An interactive, narrated way to learn LLMs: pretraining, post-training, inference, and the optimisations in all phases.
 Stories play and scroll by themselves, told by animated pictures with a recorded voice. The content comes from the chapters of `llm-fundamentals-lab`, a separate repository.
-It is a static site in plain JavaScript with no build step. `README.md` describes the files; the top of `engine.js` lists the script line formats.
+It is a static site in plain JavaScript with no build step. `README.md` is the short introduction for visitors and stays simple; `docs/README.md` describes the app and its files; the top of `engine.js` lists the script line formats.
 The plan behind it: https://claude.ai/artifact/2z2Jsf9sJbFKUuV255i71V (section "The map"). The order of the work is in the lane issues, not in that plan. It opens only for the maintainer; the lane issues carry what a builder needs.
 
 The work is planned and tracked with [amplifactory](https://github.com/rahmansunny071/amplifactory): the `factory` skill in `.claude/skills/`, at the release in `.claude/skills/factory/VERSION`. Don't edit the skill folders here; the `sync-root-factory` skill updates them.
@@ -24,7 +24,7 @@ A story issue (its title starts with "Story:") stops for the maintainer once, be
 
 1. **Script.** The builder's plan is the script itself: `.factory/designs/issue-N.md` holds every spoken line, the picture each topic opens with and what moves in it, and beside each line its source section. Under it, a table of every number with the chapter line it comes from. `LAB=<folder of llm-fundamentals-lab> node tools/faithful.js scripts/<name>.js` must report no failure once the script is in a file, and its "For you to judge" list goes on the PR. It goes up as a draft PR.
 2. **The maintainer marks it up**, line by line, on the PR. Always set `factory:needs-maintainer` here, whatever the risk tier. Nothing is drawn or recorded before their go.
-3. **Pictures and voice.** Then draw it, record it with `tools/voice.py` (README, "Recording the voice"), and look at screenshots at normal speed (`REAL=1 SHOTS=folder`) for empty or overlapping moments.
+3. **Pictures and voice.** Then draw it, record it with `tools/voice.py` (docs/README.md, "Recording the voice"), and look at screenshots at normal speed (`REAL=1 SHOTS=folder`) for empty or overlapping moments.
 4. **The maintainer watches it** before it merges. A story is merged by the maintainer, not by the orchestrator.
 
 ## Models
@@ -45,7 +45,7 @@ In a Claude Code cloud session `gh issue`, `gh pr` and GraphQL are refused. Run 
 1. node tools/check.js      # scripts parse, every spoken line is recorded, every file the page loads exists, every card points to a topic, every topic opens a part of a chapter ("Dive deeper"), the tests of tools/cards.js, tools/deeper.js, tools/faithful.js and tools/voice.py pass
 2. node tools/play.js       # every story on the home page plays to its end (CHROME=path when Chrome is not in the usual macOS place)
 
-A new or changed script also needs `tools/faithful.js` (README, "Checking a script against the chapters"). It needs the lab's folder, so it is not in ci.yml. After it, run `tools/deeper.js` (README, "Making the pages of Dive deeper"), so that "Dive deeper" knows the new topics.
+A new or changed script also needs `tools/faithful.js` (docs/README.md, "Checking a script against the chapters"). It needs the lab's folder, so it is not in ci.yml. After it, run `tools/deeper.js` (docs/README.md, "Making the pages of Dive deeper"), so that "Dive deeper" knows the new topics.
 
 The checks run locally, not on GitHub: the maintainer asked for no GitHub Actions (2026-12-30, the free minutes were nearly used up). Run all of them on the branch's last commit before a merge, and say so in the PR. `ci.yml` holds the same list and starts only by hand.
 
@@ -71,7 +71,7 @@ Repository:
 - Never call paid services. Never upload anything outside this repository.
 - Workflow files change only when the issue says so.
 - Every issue an agent files or refines has `### Background / problem`, `### What to fix` and `### Acceptance criteria` with real content (`.claude/skills/factory/references/issue-format.md`), checked with `lanes.py spec-check`.
-- Every change ships its docs in the same PR: `README.md`, the format list at the top of `engine.js`, and this file.
+- Every change ships its docs in the same PR: `docs/README.md`, `README.md` when a chapter, a mode or a way to practise changes, the format list at the top of `engine.js`, and this file.
 
 ## Style
 Match the existing code: small files, plain JavaScript, few comments. Small, reviewable diffs.
