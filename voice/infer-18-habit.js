@@ -1,0 +1,561 @@
+window.VOICE=Object.assign(window.VOICE||{},{
+"Guide|Here is GPT-2 small, with 32 requests of 1,024 tokens, on a chip with 80 gigabytes.": {
+"id": "infer-18-habit/0fc50f0ad8",
+"d": 7.72,
+"s": [
+0.0,
+0.26,
+0.46,
+1.19,
+1.78,
+2.05,
+2.57,
+3.17,
+3.37,
+4.88,
+5.68,
+5.87,
+6.07,
+6.4,
+6.67,
+7.0
+]
+},
+"Guide|The weights take a quarter of a gigabyte, the caches 1.21, and 10 are allowed for overhead.": {
+"id": "infer-18-habit/42c22cce7d",
+"d": 5.99,
+"s": [
+0.0,
+0.17,
+0.52,
+0.81,
+0.99,
+1.4,
+1.57,
+1.75,
+2.5,
+2.68,
+3.03,
+4.25,
+4.48,
+4.71,
+4.89,
+5.24,
+5.47
+]
+},
+"Guide|That is 11.5 of 80. It fits, with a lot of room.": {
+"id": "infer-18-habit/c9d40cd492",
+"d": 4.07,
+"s": [
+0.0,
+0.25,
+0.43,
+1.54,
+1.72,
+2.41,
+2.57,
+3.05,
+3.27,
+3.43,
+3.65,
+3.81
+]
+},
+"Guide|To see this as one line, press Show the math.": {
+"id": "infer-18-habit/519bf4ef8b",
+"d": 2.47,
+"s": [
+0.0,
+0.17,
+0.35,
+0.58,
+0.75,
+0.98,
+1.5,
+1.78,
+2.01,
+2.19
+]
+},
+"Guide|Next, the wait for the first token. The arithmetic of the prompt, over the compute that is really achieved: about half of the peak.": {
+"id": "infer-18-habit/035920f14a",
+"d": 8.0,
+"s": [
+0.0,
+0.57,
+0.74,
+1.03,
+1.26,
+1.43,
+1.72,
+2.5,
+2.68,
+3.28,
+3.46,
+3.65,
+4.31,
+4.61,
+4.79,
+5.28,
+5.52,
+5.7,
+6.06,
+6.73,
+7.09,
+7.33,
+7.52,
+7.7
+]
+},
+"Guide|For a full prompt that is 1.3 milliseconds, plus any time in the queue.": {
+"id": "infer-18-habit/2c1a161dbf",
+"d": 4.57,
+"s": [
+0.0,
+0.23,
+0.4,
+0.63,
+1.03,
+1.26,
+1.43,
+2.23,
+3.14,
+3.42,
+3.65,
+3.94,
+4.11,
+4.28
+]
+},
+"Guide|To see this one worked out, press Show the math.": {
+"id": "infer-18-habit/f75530c9a0",
+"d": 2.5,
+"s": [
+0.0,
+0.17,
+0.34,
+0.57,
+0.79,
+1.08,
+1.53,
+1.82,
+2.04,
+2.21
+]
+},
+"Guide|Then the gap between tokens. All the bytes that one step reads, over the bandwidth: 0.49 milliseconds.": {
+"id": "infer-18-habit/6706e05a58",
+"d": 7.4,
+"s": [
+0.0,
+0.25,
+0.44,
+0.69,
+1.12,
+2.01,
+2.19,
+2.37,
+2.72,
+2.96,
+3.2,
+3.5,
+4.04,
+4.34,
+4.52,
+5.3,
+6.62
+]
+},
+"Asker|What takes up more of those bytes?": {
+"id": "infer-18-habit/94cf56bc74",
+"d": 2.11,
+"s": [
+0.0,
+0.26,
+0.66,
+0.86,
+1.12,
+1.32,
+1.65
+]
+},
+"Guide|The caches, by far. In Qwen3-4B, with the same requests, it is the weights.": {
+"id": "infer-18-habit/4827dabda4",
+"d": 5.91,
+"s": [
+0.0,
+0.19,
+0.82,
+1.07,
+1.71,
+1.89,
+3.45,
+3.69,
+3.87,
+4.17,
+4.95,
+5.13,
+5.31,
+5.49
+]
+},
+"Guide|To see the bytes and the bandwidth, press Show the math.": {
+"id": "infer-18-habit/aacb944def",
+"d": 2.84,
+"s": [
+0.0,
+0.16,
+0.33,
+0.49,
+0.82,
+1.04,
+1.2,
+1.91,
+2.18,
+2.4,
+2.56
+]
+},
+"Guide|Last, the throughput. Each step makes 32 tokens, so the machine makes 65,900 a second.": {
+"id": "infer-18-habit/a06f75e6c6",
+"d": 7.34,
+"s": [
+0.0,
+0.59,
+0.78,
+1.62,
+1.86,
+2.15,
+2.51,
+2.98,
+3.68,
+3.92,
+4.1,
+4.45,
+4.8,
+6.69,
+6.87
+]
+},
+"Guide|That counts only while the gap between tokens meets its target.": {
+"id": "infer-18-habit/6a413739cd",
+"d": 3.9,
+"s": [
+0.0,
+0.26,
+0.7,
+1.09,
+1.41,
+1.6,
+1.86,
+2.3,
+2.82,
+3.14,
+3.39
+]
+},
+"Guide|To see the division, press Show the math.": {
+"id": "infer-18-habit/2aa11533f3",
+"d": 2.15,
+"s": [
+0.0,
+0.17,
+0.34,
+0.51,
+1.19,
+1.47,
+1.7,
+1.87
+]
+},
+"Guide|Now put more requests in the batch, and the throughput rises. So do the memory and the gap between tokens.": {
+"id": "infer-18-habit/7a4aafc59d",
+"d": 6.36,
+"s": [
+0.0,
+0.23,
+0.45,
+0.68,
+1.19,
+1.36,
+1.53,
+2.04,
+2.27,
+2.44,
+2.83,
+3.61,
+3.86,
+4.04,
+4.23,
+4.67,
+4.92,
+5.11,
+5.36,
+5.79
+]
+},
+"Guide|For Qwen3-4B, memory is full at 410 requests. The gap is then 23 milliseconds.": {
+"id": "infer-18-habit/d256832aad",
+"d": 7.34,
+"s": [
+0.0,
+0.27,
+2.0,
+2.47,
+2.67,
+2.93,
+3.13,
+4.13,
+5.12,
+5.3,
+5.53,
+5.7,
+5.94,
+6.58
+]
+},
+"Guide|GPT-2 small could hold 1,847. That is 58 times as many, for only 20% more throughput, and everyone's tokens come 48 times slower.": {
+"id": "infer-18-habit/6bb441e050",
+"d": 11.97,
+"s": [
+0.0,
+0.77,
+1.12,
+1.4,
+1.83,
+4.67,
+4.91,
+5.09,
+5.69,
+6.05,
+6.23,
+6.77,
+7.0,
+7.36,
+8.2,
+8.44,
+9.1,
+9.34,
+9.87,
+10.35,
+10.59,
+11.19,
+11.55
+]
+},
+"Guide|So free room is no reason to fill the memory.": {
+"id": "infer-18-habit/a3aa29b1ce",
+"d": 2.82,
+"s": [
+0.0,
+0.26,
+0.52,
+0.79,
+0.98,
+1.24,
+1.64,
+1.83,
+2.1,
+2.29
+]
+},
+"Guide|To see both models, before and after, press Show the math.": {
+"id": "infer-18-habit/8572e53142",
+"d": 3.24,
+"s": [
+0.0,
+0.17,
+0.34,
+0.61,
+1.23,
+1.57,
+1.79,
+2.29,
+2.57,
+2.8,
+2.96
+]
+},
+"Guide|The cost of a token is the price of the machine, divided by what it makes. Assume 2 dollars an hour for one accelerator.": {
+"id": "infer-18-habit/52b788a949",
+"d": 7.62,
+"s": [
+0.0,
+0.18,
+0.48,
+0.65,
+0.83,
+1.25,
+1.43,
+1.61,
+1.96,
+2.14,
+2.32,
+2.92,
+3.45,
+3.69,
+3.93,
+4.11,
+4.84,
+5.17,
+5.37,
+5.77,
+5.97,
+6.23,
+6.49,
+6.76
+]
+},
+"Guide|A model with 70 billion parameters, on eight of them, costs 91 cents for a million tokens, with a batch of 64.": {
+"id": "infer-18-habit/18ac0d43ef",
+"d": 7.72,
+"s": [
+0.0,
+0.17,
+0.51,
+0.74,
+1.19,
+1.59,
+2.38,
+2.56,
+2.78,
+2.95,
+3.41,
+3.75,
+4.37,
+4.71,
+4.94,
+5.11,
+5.51,
+6.19,
+6.42,
+6.59,
+6.87,
+7.04
+]
+},
+"Guide|On the same machine, with one request at a time, the cost in dollars is 26. Only the batch is different.": {
+"id": "infer-18-habit/d92e60c945",
+"d": 6.78,
+"s": [
+0.0,
+0.17,
+0.34,
+0.63,
+1.2,
+1.43,
+1.66,
+2.12,
+2.29,
+2.46,
+2.98,
+3.15,
+3.43,
+3.61,
+3.95,
+4.12,
+5.18,
+5.55,
+5.74,
+6.05,
+6.23
+]
+},
+"Asker|Which four questions do you ask about a deployment, and in which order?": {
+"id": "infer-18-habit/8a6c06d4ad",
+"d": 4.5,
+"s": [
+0.0,
+0.32,
+0.57,
+1.2,
+1.39,
+1.58,
+1.84,
+2.22,
+2.41,
+3.36,
+3.61,
+3.8,
+4.12
+]
+},
+"Guide|Does it fit? How long before it starts? How fast does it flow? How much can it serve?": {
+"id": "infer-18-habit/b55ec61ce0",
+"d": 6.23,
+"s": [
+0.0,
+0.32,
+0.56,
+1.28,
+1.52,
+1.76,
+2.13,
+2.31,
+3.11,
+3.38,
+3.72,
+3.98,
+4.19,
+4.91,
+5.16,
+5.47,
+5.73,
+5.91
+]
+},
+"Guide|All of this was a server, with many users. What if the machine is your own laptop?": {
+"id": "infer-18-habit/d78cb5e04e",
+"d": 4.84,
+"s": [
+0.0,
+0.18,
+0.35,
+0.58,
+0.82,
+0.99,
+1.52,
+1.75,
+2.04,
+2.77,
+3.01,
+3.19,
+3.36,
+3.72,
+3.9,
+4.13,
+4.37
+]
+},
+"Guide|To see the prices, press Show the math.": {
+"id": "infer-18-habit/a371e5626f",
+"d": 2.22,
+"s": [
+0.0,
+0.18,
+0.35,
+0.53,
+1.23,
+1.52,
+1.75,
+1.93
+]
+},
+"Guide|The math of this story is under Show the math.": {
+"id": "infer-18-habit/3a03a95513",
+"d": 2.5,
+"s": [
+0.0,
+0.19,
+0.44,
+0.62,
+0.87,
+1.25,
+1.44,
+1.75,
+2.0,
+2.18
+]
+}
+});
