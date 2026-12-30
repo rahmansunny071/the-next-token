@@ -32,6 +32,11 @@ Once you have the overview and the details, explore the same ideas in other ways
 
 Open `index.html` in a browser. There is nothing to install. To change or add something, see [docs/README.md](docs/README.md).
 
+## Credits
+
+- Built with [amplifactory](https://github.com/rahmansunny071/amplifactory)
+- [Claude Code](https://claude.com/claude-code) as the coding harness
+
 ## Licence
 
 [MIT](LICENSE)
