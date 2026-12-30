@@ -1,6 +1,5 @@
 // Quick checks, no browser: every script parses, every spoken line is recorded, every file the page loads exists,
-// every concept of
-// cards/ points to a topic that is there, and the tests of tools/cards.js, tools/faithful.js and tools/voice.py pass.
+// every concept of cards/, and every case of the clinic, points to a topic that is there, and the tests of tools/cards.js, tools/faithful.js and tools/voice.py pass.
 // node tools/check.js
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const root = path.resolve(__dirname, '..'), read = f => fs.readFileSync(path.join(root, f), 'utf8'), bad = [];
@@ -25,6 +24,13 @@ for (const f of fs.readdirSync(path.join(root, 'scripts'))) {
 }
 const recorded = { VOICE: {} }; for (const f of fs.readdirSync(path.join(root, 'voice')).filter(f => f.endsWith('.js'))) { new Function('window', read('voice/' + f))(recorded); if (!loads.includes('voice/' + f)) bad.push('voice/' + f + ' is not loaded by index.html'); }
 for (const m of read('listen.js').match(/QUIET = \{([^}]*)\}/)[1].matchAll(/(\w+):/g)) if (!fs.existsSync(path.join(root, 'voice/silence/' + m[1] + '.mp3'))) bad.push('no recording of silence: ' + m[1]);
+// Every case of the clinic has one right choice, and points to a topic that is there.
+for (const f of fs.readdirSync(path.join(root, 'scripts'))) for (const l of read('scripts/' + f).split('\n')) {
+  if (/^(\?|check:)/.test(l) && (l.match(/\|\s*\*/g) || []).length !== 1) bad.push('scripts/' + f + ': a question needs one right answer: ' + l);
+  const [, h, k] = l.match(/^see:\s*([\w-]+)(?:\/(\d+))?\s*$/) || []; if (!h) continue;
+  const card = page.match(new RegExp('href="#' + h + '"[^>]*data-story="([^"]+)"'));
+  if (!card || card[1].split(' ').reduce((n, x) => n + (read('scripts/' + x + '.js').match(/^topic:/gm) || []).length, 0) <= +(k || 0)) bad.push('scripts/' + f + ': no topic at ' + h + '/' + (k || 0));
+}
 // Every line that "Listen" changes is a line of a script.
 const ear = {}; new Function('window', read('by-ear.js'))(ear);
 const voice = recorded.VOICE;

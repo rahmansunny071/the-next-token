@@ -17,7 +17,7 @@
       if (s.t === 'topic') { topic = s.text; if (list.length) list.push(quiet('long', { card, topic })); }
       else if (s.t === 'say' && !s.math) add(byEar(s.who, s.text));
       else if (s.t === 'note') add(byEar('Guide', s.text));
-      else if (s.t === 'ask' || s.t === 'guess') add(byEar('Asker', s.q));
+      else if (s.t === 'ask' || s.t === 'guess') { add(byEar('Asker', s.q)); if (s.long) list.push(quiet('answer', { card, topic, think: true })); }
       else if (s.t === 'aloud') { add(said('Asker', s.q)); list.push(quiet('answer', { card, topic, think: true })); add(said('Guide', s.a)); }
     }
     while (list.length && !list[list.length - 1].text) list.pop();

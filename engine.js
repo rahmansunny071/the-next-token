@@ -7,6 +7,8 @@
 //   topic: name in the outline     (the outline can jump here, so a topic starts with its own picture)
 //   Guide: a spoken line            Asker: a spoken question
 //   ? recall question | *right answer | wrong     (the answer is shown after a few seconds, picked or not)
+//   check: question | *right | wrong   (a case of the clinic: eight seconds to choose what to check first)
+//   see: story/topic               (a button to the topic that explains a case; the address as in the address bar)
 //   = guess | option | option       (picking is optional; the story goes on and shows what happens)
 //   > picture | name                (a new animated picture; the lines after it become its captions)
 //   > action | argument | argument  (plays an action of the picture, or a widget, before going on)
@@ -39,7 +41,8 @@
       else if ((m = line.match(/^door:\s*(.*)$/))) { const [kind, id] = cells(m[1]); scene.steps.push({ t: 'door', kind, id }); }
       else if ((m = line.match(/^math:\s*(.*)$/))) scene.steps.push({ t: 'say', who: 'Guide', text: m[1], math: true });
       else if ((m = line.match(/^say aloud:\s*(.*)$/))) { const [q, a] = m[1].split('||').map(s => s.trim()); scene.steps.push({ t: 'aloud', q, a }); }
-      else if (line[0] === '?') { const p = cells(line.slice(1)); scene.steps.push({ t: 'ask', q: p[0], opts: p.slice(1).map(o => ({ text: o.replace(/^\*/, ''), right: o[0] === '*' })) }); }
+      else if ((m = line.match(/^(\?|check:)\s*(.*)$/))) { const p = cells(m[2]); scene.steps.push({ t: 'ask', long: m[1] !== '?', q: p[0], opts: p.slice(1).map(o => ({ text: o.replace(/^\*/, ''), right: o[0] === '*' })) }); }
+      else if ((m = line.match(/^see:\s*(.*)$/))) scene.steps.push({ t: 'see', at: m[1] });
       else if (line[0] === '=') { const p = cells(line.slice(1)); scene.steps.push({ t: 'guess', q: p[0], opts: p.slice(1).map(text => ({ text })) }); }
       else if (line[0] === '~') { const p = line.slice(1).split('|').map(s => s.trim()); scene.steps.push({ t: 'act', name: p[0], args: p.slice(1).filter(a => a[0] !== '@'), at: (p.slice(1).find(a => a[0] === '@') || '').slice(1) }); }
       else if (line[0] === '>') { const p = line.slice(1).split('|').map(s => s.trim()); scene.steps.push({ t: 'widget', name: p[0], args: p.slice(1) }); }
@@ -216,7 +219,9 @@
         const box = words('line asker ask', '<p>' + spans(s.q) + '</p><div class="opts"></div>'); let picked = false;
         const buttons = s.opts.map(o => { const b = el('button', '', esc(o.text)); b.onclick = () => { if (picked) return; picked = true; b.classList.add('picked'); }; box.querySelector('.opts').appendChild(b); return b; });
         follow(); await say('Asker', s.q, box, now);
-        for (let k = 0; k < 30 && !picked; k++) await wait(100);
+        const count = s.long && box.appendChild(el('div', 'count', '<i></i>'));
+        for (let k = 0, all = s.long ? 80 : 30; k < all && !picked; k++) { if (count) count.firstChild.style.width = 100 - k / all * 100 + '%'; await wait(100); }
+        if (count) count.remove();
         if (s.t === 'ask') buttons.forEach((b, i) => b.classList.add(s.opts[i].right ? 'right' : 'dim'));
         await Promise.all([wait(900), along('', '', later)]);
       } else if (s.t === 'widget') {
@@ -224,6 +229,10 @@
         else if (state.pic && state.pic.acts[s.name]) await state.pic.acts[s.name](...s.args);
         else if (widgets[s.name]) { state.pic = null; await widgets[s.name](state, ...s.args); }
         else throw new Error('No widget named ' + s.name);
+      } else if (s.t === 'see') {
+        const [h, k] = s.at.split('/'), card = document.querySelector('[data-story][href="#' + h + '"]'), to = topics(card.dataset.story.split(' '))[+k || 0];
+        const b = el('button', 'see', 'Watch: ' + esc(card.dataset.name + ', ' + to.title)); b.onclick = () => go(s.at);
+        (state.pic ? state.pic.caption : flow).appendChild(b); follow(); await wait(2600);
       } else if (s.t === 'door') door(s);
       else if (s.t === 'aloud') {
         await say('Asker', s.q, words('line asker', '<p>' + spans(s.q) + '</p>'), now);
