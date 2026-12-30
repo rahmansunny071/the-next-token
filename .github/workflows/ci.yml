@@ -1,11 +1,8 @@
 name: CI
 
 # The same checks as "Definition of checks pass" in CLAUDE.md. No model, no voice model and no network data.
+# It starts only by hand: the checks run locally before a merge, to save GitHub Actions minutes.
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
