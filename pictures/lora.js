@@ -54,7 +54,7 @@
     return {
       async sum() { T(g, 60, 55, 'the push of the adapter', 32, C.mute, LEFT); B = []; for (const [i, r] of R.entries()) { const y = 90 + i * 120; T(g, 60, y + 52, 'rank ' + r, 36, C.ink, LEFT); const h = G(g, 230, y); h.p = range(r).map(k => box(h, k * 8.6, 0, 7, 74, C.orange, { rx: 2 })); show(h); h.t = T(g, 250 + r * 8.6, y + 52, (r / 10).toFixed(1), 42, C.orange, LEFT); show(h.t); B.push(h); h.y = y; await wait(i ? 900 : 2600); } },
       async hard() { text(g, 480, 490, 'as if the learning rate were 8 times higher', 38, RED); },
-      async divide() { g.lastChild.remove(); for (const h of B) { h.t.remove(); const n = h.p.length; tween(900, k => h.p.forEach((b, i) => { const w = 7 + (68.8 / n - 1 - 7) * k; b.setAttribute('width', Math.max(w, .6)); b.setAttribute('x', i * (8.6 + (68.8 / n - 8.6) * k)); })).then(() => { h.p.forEach(b => b.setAttribute('rx', 0)); text(g, 325, h.y + 52, '0.1', 42, C.green, LEFT); }); } await wait(1700); text(g, 440, 262, 'more patterns, the same push', 36, C.green, LEFT); await wait(2700); text(g, 480, 490, 'one fixed number sets the strength', 38, C.ink); },
+      async divide() { g.lastChild.remove(); for (const h of B) { h.t.remove(); const n = h.p.length; tween(900, k => h.p.forEach((b, i) => { const w = 7 + (68.8 / n - 1 - 7) * k; b.setAttribute('width', Math.max(w, .6)); b.setAttribute('x', i * (8.6 + (68.8 / n - 8.6) * k)); })).then(() => { h.p.forEach(b => b.setAttribute('rx', 0)); text(g, 325, h.y + 52, '0.1', 42, C.green, LEFT); }); } await wait(1700); text(g, 420, 262, 'more patterns, the same push', 32, C.green, LEFT); await wait(2700); text(g, 480, 490, 'one fixed number sets the strength', 38, C.ink); },
     };
   });
 
