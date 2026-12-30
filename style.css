@@ -203,3 +203,8 @@ body:not(.playing) #outline,body:not(.playing) #topics{display:none}
 dialog.entry{--c:var(--accent);width:min(720px,92vw);max-height:86vh;border:0;border-top:8px solid var(--c);border-radius:18px;padding:24px 30px;background:var(--card);color:var(--ink);font-size:18px}
 dialog.entry::backdrop{background:rgba(29,35,48,.45)}
 .entry .shut{float:right}.entry .q{margin:0;font:15px system-ui,sans-serif;color:var(--c)}.entry h2{margin:4px 0 12px;font-size:28px}.entry p{margin:0 0 11px}.entry .more{color:#4b5261;font-size:16px}
+.ways [aria-pressed=true]{background:#e4f0ec;border-color:var(--accent);font-weight:600}.ways .askme{margin-left:auto}
+svg.line{display:block;width:min(570px,100%);margin:0 0 8px -8px;font-family:system-ui,sans-serif}
+.quiz{position:sticky;top:66px;z-index:2;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:14px;padding:14px 20px;margin:12px 0;box-shadow:0 8px 24px rgba(60,45,10,.12);max-height:62vh;overflow:auto}
+.hint{margin:0 0 14px}.quiz p{margin:0 0 8px}.quiz .asks{font-size:22px;line-height:1.35}.quiz .costs p{font-size:16px}
+.chip.right{border:1.5px solid var(--accent);background:var(--accent);color:#fff;box-shadow:none}.chip.wrong{border:1.5px solid #a23b3b;color:#a23b3b;text-decoration:line-through}

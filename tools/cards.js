@@ -1,6 +1,6 @@
 // Makes the cards from chapter 12 of the lab, "Concepts inverted". Run it again when the chapter changes.
 // LAB=<folder of llm-fundamentals-lab> node tools/cards.js            writes cards/concepts.js
-// LAB=<folder of llm-fundamentals-lab> node tools/cards.js --check    says whether cards/concepts.js is up to date
+// LAB=<folder of llm-fundamentals-lab> node tools/cards.js --check    says whether cards/concepts.js and cards/questions.js match the lab
 // A concept: { name, theme, what, asks: [{ q, a }], also, more }. Every text is the chapter's, as HTML.
 const ASKS = {
   'Where it is used': 'Where is it used?', 'What it enables': 'What does it enable?', 'What it fixes': 'What does it fix?', 'What it costs': 'What does it cost?',
@@ -55,7 +55,13 @@ if (require.main === module) {
   const fs = require('fs'), path = require('path'), out = path.resolve(__dirname, '../cards/concepts.js');
   if (!process.env.LAB) { console.error('cards: set LAB to the folder of llm-fundamentals-lab'); process.exit(2); }
   const d = read(fs.readFileSync(path.join(process.env.LAB, 'chapters/ch12_concepts_inverted.md'), 'utf8'));
-  if (process.argv[2] === '--check') { const same = fs.existsSync(out) && fs.readFileSync(out, 'utf8') === file(d); console.log(same ? 'cards/concepts.js is up to date' : 'cards/concepts.js differs from the chapter: run tools/cards.js'); process.exit(same ? 0 : 1); }
+  if (process.argv[2] === '--check') {
+    // The board's questions, word for word in the chapters.
+    global.window = {}; require('../cards/questions.js'); const flat = t => t.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ');
+    const lost = window.QUESTIONS.flatMap(q => [q.ask, q.says].filter(t => t && !flat(fs.readFileSync(path.join(process.env.LAB, 'chapters', q.from), 'utf8')).includes(t)));
+    if (lost.length) { console.log('not in the chapter, in cards/questions.js:\n  ' + lost.join('\n  ')); process.exit(1); }
+    const same = fs.existsSync(out) && fs.readFileSync(out, 'utf8') === file(d); console.log(same ? 'cards/concepts.js is up to date' : 'cards/concepts.js differs from the chapter: run tools/cards.js'); process.exit(same ? 0 : 1);
+  }
   fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, file(d));
   for (const t of d.themes) { const c = d.cards.filter(c => c.theme === t.name); console.log(t.name + ': ' + c.length + ' concepts, ' + c.reduce((n, c) => n + c.asks.length, 0) + ' cards'); }
   console.log('In all: ' + d.cards.length + ' concepts, ' + d.cards.reduce((n, c) => n + c.asks.length, 0) + ' cards');

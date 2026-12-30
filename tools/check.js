@@ -28,9 +28,10 @@ const voice = recorded.VOICE;
 const lines = JSON.parse(execFileSync('node', [path.join(__dirname, 'lines.js')], { encoding: 'utf8' }));
 for (const l of lines) { const v = voice[l.who + '|' + l.text]; if (!v || !fs.existsSync(path.join(root, 'voice', v.id + '.mp3'))) bad.push('not recorded: ' + l.who + ': ' + l.text); }
 // Every concept has a place, and every place is a topic of a story that is there.
-const cards = {}; for (const f of ['concepts', 'places']) new Function('window', read('cards/' + f + '.js'))(cards);
+const cards = {}; for (const f of ['concepts', 'places', 'questions']) new Function('window', read('cards/' + f + '.js'))(cards);
 const names = cards.CONCEPTS.cards.map(c => c.name), topics = {};
 for (const [, story, ids] of page.matchAll(/href="#([^"]+)"[^>]*? data-story="([^"]+)"/g)) topics[story] = ids.split(' ').reduce((n, id) => n + (read('scripts/' + id + '.js').match(/^topic:/gm) || []).length, 0);
+for (const q of cards.QUESTIONS) for (const n of q.right) if (!names.includes(n) || q.right.length < q.need) bad.push('cards/questions.js: no such card, or too few: "' + n + '"');
 for (const n of names) if (!cards.PLACES[n]) bad.push('cards/places.js has no place for "' + n + '"');
 for (const [n, [at, phases, work]] of Object.entries(cards.PLACES)) {
   const [story, topic] = at.split('/');

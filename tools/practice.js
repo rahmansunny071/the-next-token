@@ -55,4 +55,21 @@ module.exports = {
     await page.evaluate(() => { document.querySelector('.chip.earned').click(); document.querySelector('dialog .told').click(); });
     if (!(await page.evaluate(() => location.hash.startsWith('#batching') && !document.body.classList.contains('extra') && document.body.classList.contains('playing')))) return 'a card does not lead back to its story';
   },
+  // Every grouping shows its cards, and every question can be answered by picking cards.
+  'board/phase': page => page.evaluate(async () => {
+    const chips = () => [...document.querySelectorAll('.chip')], press = t => [...document.querySelectorAll('#extra button')].find(b => b.textContent === t).click(), all = CONCEPTS.cards.length;
+    if (chips().length !== all) return chips().length + ' cards by phase of ' + all;
+    if (document.querySelectorAll('svg.line').length < 6) return 'the phases have no lines';
+    press('By what it does to the work'); const work = Object.values(PLACES).filter(p => p[2]).length; if (chips().length !== work) return chips().length + ' cards by kind of work of ' + work;
+    press('Ask me');
+    for (const q of QUESTIONS) {
+      const chip = n => chips().find(c => c.textContent === n), panel = () => document.querySelector('.quiz').textContent;
+      if (!panel().includes(q.ask)) return 'the question is not shown: ' + q.ask;
+      const wrong = CONCEPTS.cards.find(c => !q.right.includes(c.name)).name; chip(wrong).click(); if (!chip(wrong).classList.contains('wrong')) return 'a wrong card is not marked: ' + q.ask;
+      q.right.slice(0, q.need).forEach(n => chip(n).click());
+      if (!chip(q.right[0]).classList.contains('right') || !panel().includes(q.says || 'What does it cost?')) return 'the answer does not come: ' + q.ask;
+      if (q !== QUESTIONS[QUESTIONS.length - 1]) press('Next question');
+    }
+    press('Back to the board'); if (!document.querySelector('.quiz').hidden) return 'the questions do not close';
+  }),
 };
