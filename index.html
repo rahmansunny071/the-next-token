@@ -61,6 +61,7 @@
         <a class="card" href="#advantage" data-name="How a reward reaches the weights" data-story="judging-5-push"><h4>How a reward reaches the weights</h4><p>The reward never enters the network. It becomes one number in front of the loss, and the number says which way to push and how hard. At the end you set the rewards.</p></a>
         <a class="card" href="#ppo-adds" data-name="What the plain loop costs, and what PPO adds" data-story="judging-6-costs"><h4>What the plain loop costs, and what PPO adds</h4><p>The step works, but it wastes its answers, judges crudely and can be gamed. PPO adds one part for each of these. At the end you match them.</p></a>
         <a class="card" href="#clip" data-name="Using a batch again: the ratio and the clip" data-story="judging-7-clip"><h4>Using a batch again: the ratio and the clip</h4><p>Writing answers is expensive, so PPO learns from one batch several times. A ratio counts the old answers again, and a clip stops it in time. At the end you take the steps.</p></a>
+        <a class="card" href="#value-model" data-name="The value model: what is usual for this prompt" data-story="judging-8-value"><h4>The value model: what is usual for this prompt</h4><p>A second model learns what the policy usually scores on each prompt, so that every token gets its own credit. At the end you blend the credit.</p></a>
       </div>
     </section>
     <section class="stage s3"><svg class="icon" data-stage="3" viewBox="-50 -50 100 100" aria-hidden="true"></svg><h2>Deployed</h2>
@@ -176,6 +177,7 @@
 <script src="voice/judging-5-push.js"></script>
 <script src="voice/judging-6-costs.js"></script>
 <script src="voice/judging-7-clip.js"></script>
+<script src="voice/judging-8-value.js"></script>
 <script src="engine.js"></script>
 <script src="widgets/kitchen.js"></script><script src="pictures/film.js"></script><script src="pictures/opening.js"></script><script src="pictures/opening-3.js"></script><script src="pictures/bottlenecks.js"></script>
 <script src="pictures/opening-4.js"></script>
@@ -243,6 +245,7 @@
 <script src="pictures/push.js"></script>
 <script src="pictures/costs.js"></script>
 <script src="pictures/clip.js"></script>
+<script src="pictures/value.js"></script>
 <script src="scripts/opening-1-a-conversation.js"></script><script src="scripts/opening-2-the-next-token.js"></script><script src="scripts/opening-3-where-the-inclinations-come-from.js"></script><script src="scripts/inference-why-the-bottlenecks-differ.js"></script>
 <script src="scripts/opening-4-text-becomes-numbers.js"></script>
 <script src="scripts/opening-5-learning-becomes-arithmetic.js"></script>
@@ -309,6 +312,7 @@
 <script src="scripts/judging-5-push.js"></script>
 <script src="scripts/judging-6-costs.js"></script>
 <script src="scripts/judging-7-clip.js"></script>
+<script src="scripts/judging-8-value.js"></script>
 <script src="home.js"></script>
 <script>PLAY.ready();</script>
 </body>
