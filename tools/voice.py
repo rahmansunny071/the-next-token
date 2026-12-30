@@ -109,7 +109,7 @@ def main(models, wanted):
         open(f'{V}/{scene}.js', 'w', encoding='utf8').write('window.VOICE=Object.assign(window.VOICE||{},' + json.dumps(new, ensure_ascii=False, indent=0) + ');\n')
         print(f'{scene}: {len(new)} lines recorded')
     keep = {v['id'] for s in scenes for v in read(s).values()}
-    unused = [f for f in (os.path.relpath(f, V)[:-4] for f in glob.glob(V + '/**/*.mp3', recursive=True)) if f not in keep and (not wanted or f.split('/')[0] in wanted)]
+    unused = [f for f in (os.path.relpath(f, V)[:-4] for f in glob.glob(V + '/**/*.mp3', recursive=True)) if f not in keep and not f.startswith('silence/') and (not wanted or f.split('/')[0] in wanted)]
     print('Recordings no script uses:', ', '.join(sorted(unused)) or 'none')
     if failed: sys.exit('No take matched, so these lines are silent. Reword the line, or add the word the voice gets wrong to SAY in tools/voice.py:\n  ' + '\n  '.join(failed))
 def terms(models, out):

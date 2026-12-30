@@ -24,8 +24,12 @@ for (const f of fs.readdirSync(path.join(root, 'scripts'))) {
   close();
 }
 const recorded = { VOICE: {} }; for (const f of fs.readdirSync(path.join(root, 'voice')).filter(f => f.endsWith('.js'))) { new Function('window', read('voice/' + f))(recorded); if (!loads.includes('voice/' + f)) bad.push('voice/' + f + ' is not loaded by index.html'); }
+for (const m of read('listen.js').match(/QUIET = \{([^}]*)\}/)[1].matchAll(/(\w+):/g)) if (!fs.existsSync(path.join(root, 'voice/silence/' + m[1] + '.mp3'))) bad.push('no recording of silence: ' + m[1]);
+// Every line that "Listen" changes is a line of a script.
+const ear = {}; new Function('window', read('by-ear.js'))(ear);
 const voice = recorded.VOICE;
 const lines = JSON.parse(execFileSync('node', [path.join(__dirname, 'lines.js')], { encoding: 'utf8' }));
+for (const t in ear.BY_EAR) if (!lines.some(l => l.text === t)) bad.push('by-ear.js changes a line that no script has: ' + t);
 for (const l of lines) { const v = voice[l.who + '|' + l.text]; if (!v || !fs.existsSync(path.join(root, 'voice', v.id + '.mp3'))) bad.push('not recorded: ' + l.who + ': ' + l.text); }
 // Every concept has a place, and every place is a topic of a story that is there.
 const cards = {}; for (const f of ['concepts', 'places', 'questions']) new Function('window', read('cards/' + f + '.js'))(cards);

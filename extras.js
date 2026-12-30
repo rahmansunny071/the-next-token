@@ -1,19 +1,20 @@
 // The places beside the stories, such as the flash cards. Each one is a page of its own in #extra, with its own address.
 //   EXTRAS.place(name, (box, args, pace) => { ... })     args: the rest of the address, so #cards/serving-quality gives ['serving-quality']
-// pace is the time of the open place: pace.wait(ms, share => ...) and pace.pause(true). It ends when the place is left.
+// pace is the time of the open place: pace.wait(ms, share => ...), pace.pause(true), pace.onstop(f). It ends when the place is left.
 (function () {
   const box = document.querySelector('#extra'), places = {}, { el } = PLAY;
   let pace = null;
   function clock() {
-    let alive = true, held = false;
+    let alive = true, held = false, last = null;
     return {
       get held() { return held; },
       pause(p) { held = p; },
-      stop() { alive = false; },
+      stop() { alive = false; if (last) last(); },
+      onstop(f) { last = f; },
       // Never ends once the place is left, or when skip() says so before the time is over.
       wait: (ms, tick, skip) => new Promise(done => {
-        let left = ms * (window.PLAY_FAST ? 0.03 : 1), last = performance.now(); const all = left || 1;
-        (function go() { if (!alive) return; const now = performance.now(); if (!held) left -= now - last; last = now; if (tick) tick(Math.max(0, left / all)); if (left <= 0 || (skip && skip())) return done(); setTimeout(go, 40); })();
+        let left = ms * (window.PLAY_FAST ? 0.03 : 1), then = performance.now(); const all = left || 1;
+        (function go() { if (!alive) return; const now = performance.now(); if (!held) left -= now - then; then = now; if (tick) tick(Math.max(0, left / all)); if (left <= 0 || (skip && skip())) return done(); setTimeout(go, 40); })();
       }),
     };
   }

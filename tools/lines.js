@@ -11,4 +11,5 @@ for (const s of Object.values(PLAY.scenes)) for (const t of ((scene = s.id), PLA
   else if (t.t === 'ask' || t.t === 'guess') say('Asker', t.q);
   else if (t.t === 'aloud') { say('Asker', t.q); say('Guide', t.a); }
 }
+scene = 'by-ear'; eval(fs.readFileSync(root + '/by-ear.js', 'utf8')); for (const t of Object.values(window.BY_EAR)) if (t) say('Guide', t);   // what "Listen" says in place of a line that needs its picture
 console.log(JSON.stringify(out));

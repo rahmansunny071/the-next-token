@@ -72,4 +72,16 @@ module.exports = {
     }
     press('Back to the board'); if (!document.querySelector('.quiz').hidden) return 'the questions do not close';
   }),
+  // Every place has a tape whose recordings are there, and a tape goes on with every timer of the page stopped, as on a locked phone.
+  'listen/inference/3': async page => {
+    const lost = await page.evaluate(() => EXTRAS.listen.places().flatMap(p => p.cards).flatMap(c => { const t = EXTRAS.listen.story(c); return t.filter(x => x.text).length < 5 || t.some(x => !(x.d > 0) || !x.src) ? [c.dataset.name] : []; }));
+    if (lost.length) return 'no whole tape for ' + lost.join(', ');
+    const topic = () => page.evaluate(() => document.querySelector('.tape .title').textContent + ' | ' + document.querySelector('.tape .said').textContent), seen = new Set();
+    await page.evaluate(() => { window.setTimeout = window.setInterval = window.requestAnimationFrame = () => 0; });
+    for (let i = 0; i < 200 && seen.size < 8; i++) { seen.add(await topic()); await new Promise(r => setTimeout(r, 100)); }
+    if (seen.size < 8) return 'the tape stands still at ' + [...seen].pop();
+    await page.evaluate(() => { [...document.querySelectorAll('.tape button')].find(b => b.textContent === 'Pause').click(); }); await new Promise(r => setTimeout(r, 300));
+    const held = await topic(); await new Promise(r => setTimeout(r, 1500)); if (held !== await topic()) return 'Pause does not hold the tape';
+    await page.evaluate(() => { [...document.querySelectorAll('.tape button')].find(b => b.textContent === 'Next story').click(); }); if (!/Four ways to a smaller cache/.test(await page.evaluate(() => document.querySelector('.tape').textContent))) return 'Next story does not go to the next story';
+  },
 };

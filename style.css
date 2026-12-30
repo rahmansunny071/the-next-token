@@ -208,3 +208,11 @@ svg.line{display:block;width:min(570px,100%);margin:0 0 8px -8px;font-family:sys
 .quiz{position:sticky;top:66px;z-index:2;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:14px;padding:14px 20px;margin:12px 0;box-shadow:0 8px 24px rgba(60,45,10,.12);max-height:62vh;overflow:auto}
 .hint{margin:0 0 14px}.quiz p{margin:0 0 8px}.quiz .asks{font-size:22px;line-height:1.35}.quiz .costs p{font-size:16px}
 .chip.right{border:1.5px solid var(--accent);background:var(--accent);color:#fff;box-shadow:none}.chip.wrong{border:1.5px solid #a23b3b;color:#a23b3b;text-decoration:line-through}
+/* listen and recall */
+.tape{background:var(--card);border:1px solid var(--line);border-top:8px solid var(--accent);border-radius:22px;padding:28px 36px;margin:10px 0 24px;box-shadow:0 10px 34px rgba(60,45,10,.14)}
+.tape .q{margin:0;font:15px system-ui,sans-serif;color:var(--accent)}#extra .tape h2{margin:4px 0 18px}
+.tape .said{min-height:190px;font-size:27px;line-height:1.42}.said p{margin:0}.said .asker{color:var(--blue);font-style:italic}.said .count{max-width:320px;margin-top:22px}
+.tape .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:18px}.tape .bar i{display:block;height:100%;width:0;background:var(--accent)}
+.stories{padding:0 0 0 24px;color:var(--mute);columns:2;column-gap:30px}.stories button{border:0;background:none;text-align:left;padding:7px 8px;font-size:15.5px}.stories .now{background:#e4f0ec;font-weight:600}
+.over-all button{margin-right:10px}
+@media(max-width:700px){.tape{padding:20px}.tape .said{font-size:22px;min-height:220px}.stories{columns:1}}
