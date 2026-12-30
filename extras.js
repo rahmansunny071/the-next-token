@@ -1,0 +1,43 @@
+// The places beside the stories, such as the flash cards. Each one is a page of its own in #extra, with its own address.
+//   EXTRAS.place(name, (box, args, pace) => { ... })     args: the rest of the address, so #cards/serving-quality gives ['serving-quality']
+// pace is the time of the open place: pace.wait(ms, share => ...) and pace.pause(true). It ends when the place is left.
+(function () {
+  const box = document.querySelector('#extra'), places = {}, { el } = PLAY;
+  let pace = null;
+  function clock() {
+    let alive = true, held = false;
+    return {
+      get held() { return held; },
+      pause(p) { held = p; },
+      stop() { alive = false; },
+      // Never ends once the place is left, or when skip() says so before the time is over.
+      wait: (ms, tick, skip) => new Promise(done => {
+        let left = ms * (window.PLAY_FAST ? 0.03 : 1), last = performance.now(); const all = left || 1;
+        (function go() { if (!alive) return; const now = performance.now(); if (!held) left -= now - last; last = now; if (tick) tick(Math.max(0, left / all)); if (left <= 0 || (skip && skip())) return done(); setTimeout(go, 40); })();
+      }),
+    };
+  }
+  function open(at) {
+    const [name, ...args] = at.split('/'); if (!places[name]) return false;
+    if (pace) pace.stop(); pace = clock();
+    document.body.classList.add('extra'); history.replaceState(null, '', '#' + at); box.innerHTML = ''; box.className = name; scrollTo(0, 0);
+    places[name](box, args, pace); return true;
+  }
+  function close() { if (pace) pace.stop(); pace = null; box.innerHTML = ''; document.body.classList.remove('extra'); }
+  const button = (par, text, f, cls) => { const b = par.appendChild(el('button', cls || '', text)); b.onclick = f; return b; };
+  // A link to the topic that tells a concept, or null when no story does.
+  function told(par, at) {
+    if (!at) return null;
+    const [story, n] = at.split('/'), card = document.querySelector('[data-story][href="#' + story + '"]'), topic = PLAY.topics(card.dataset.story.split(' '))[+n].title;
+    return button(par, 'Watch it: ' + PLAY.esc(topic), () => { close(); PLAY.go(at); }, 'told');
+  }
+  // Kept in this browser only. A browser that keeps nothing still works.
+  const keep = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* nothing is kept */ } };
+  const kept = (key, none) => { try { const v = JSON.parse(localStorage.getItem(key)); return v && typeof v === 'object' ? v : none; } catch (e) { return none; } };
+  function ready() {
+    document.querySelectorAll('[data-extra]').forEach(a => (a.onclick = e => { e.preventDefault(); open(a.getAttribute('href').slice(1)); }));
+    document.querySelector('#back').addEventListener('click', close);
+    open(location.hash.slice(1));
+  }
+  window.EXTRAS = { place(name, f) { places[name] = f; }, open, close, button, told, keep, kept, ready };
+})();

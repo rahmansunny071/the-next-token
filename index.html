@@ -155,9 +155,15 @@
       </div>
     </div>
   </section>
+  <section class="under practice"><h2>Practise what you have seen</h2>
+    <div class="places">
+      <a class="card" href="#cards" data-extra><h3>Flash cards</h3><p>103 concepts in ten decks, by what they are for: what each one enables or fixes, what it costs, and where it is used.</p></a>
+    </div>
+  </section>
   <p class="mute">The narration is recorded with Kokoro, an open voice model.</p>
 </main>
 <main id="story"></main>
+<main id="extra"></main>
 <div id="bar"><span class="src" id="src"></span><button id="doorBtn" hidden>Show the math</button><button id="pause" class="primary">Pause</button></div>
 <aside id="door"></aside>
 <script src="voice/inference-why-the-bottlenecks-differ.js"></script><script src="voice/opening-1-a-conversation.js"></script><script src="voice/opening-2-the-next-token.js"></script><script src="voice/opening-3-where-the-inclinations-come-from.js"></script>
@@ -500,6 +506,8 @@
 <script src="scripts/envs-13-bought.js"></script>
 <script src="scripts/envs-14-others.js"></script>
 <script src="home.js"></script>
-<script>PLAY.ready();</script>
+<script src="extras.js"></script>
+<script src="cards.js"></script>
+<script>PLAY.ready(); EXTRAS.ready();</script>
 </body>
 </html>

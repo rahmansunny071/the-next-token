@@ -1,0 +1,31 @@
+// What the robot viewer (tools/play.js) checks in the places beside the stories. Each check gets a page that is open
+// at its address, and returns what went wrong, or nothing.
+module.exports = {
+  // Every deck opens, and every card of it turns to an answer that is there and that fits on the card.
+  cards: async page => {
+    const decks = await page.evaluate(() => document.querySelectorAll('.deck').length); let seen = 0;
+    if (decks !== 10) return decks + ' decks in place of 10';
+    for (let d = 0; d < decks; d++) {
+      const n = await page.evaluate(async d => {
+        EXTRAS.open('cards'); document.querySelectorAll('.deck')[d].click();
+        const tick = () => new Promise(r => setTimeout(r, 60)), name = document.querySelector('#extra h2').textContent; let n = 0;
+        while (!document.querySelector('.over')) {
+          const card = document.querySelector('.flash'), front = card.querySelector('.front'), back = card.querySelector('.reverse'), a = back.querySelector('.a').textContent.trim(), at = name + ', ' + front.textContent;
+          if (!a || !front.querySelector('.q').textContent) return 'an empty card in ' + at;
+          if (front.textContent.includes(a)) return 'the front shows the answer in ' + at;
+          if ([front, back].some(f => f.scrollWidth > f.clientWidth + 1 || f.scrollHeight > f.clientHeight + 1)) return 'text past the edge in ' + at;
+          if (!card.classList.contains('turned')) card.click(); await tick(); n++;
+          if (card.isConnected && !card.classList.contains('turned')) return 'a card that does not turn in ' + at;
+          if (card.isConnected) card.click(); for (let i = 0; i < 40 && card.isConnected; i++) await tick();
+          if (card.isConnected) return 'a card that stays on the table in ' + at;
+        }
+        return n;
+      }, d);
+      if (typeof n === 'string') return n; seen += n;
+    }
+    const all = await page.evaluate(() => CONCEPTS.cards.reduce((n, c) => n + c.asks.length, 0));
+    if (seen !== all) return seen + ' cards seen of ' + all;
+  },
+  // A deck goes through all its cards by itself, with nobody there.
+  'cards/generalisation': async page => { for (let i = 0; i < 300; i++) { if (await page.evaluate(() => !!document.querySelector('.over'))) return; await new Promise(r => setTimeout(r, 200)); } return 'the deck does not end by itself'; },
+};
