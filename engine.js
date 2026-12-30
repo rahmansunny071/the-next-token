@@ -144,7 +144,7 @@
     const list = topics(ids), start = from ? list[from] : null, first = start ? ids.indexOf(start.id) : 0;
     if (!start || told !== ids.join(' ')) story.innerHTML = '';
     else { story.querySelectorAll('section>*').forEach(n => { if (n.classList.contains('end') || +n.dataset.topic >= from) n.remove(); }); story.querySelectorAll('section').forEach(n => n.children.length || n.remove()); }
-    document.body.classList.add('playing'); told = ids.join(' '); PLAY.ended = false; mark(from || 0); snap = true;
+    document.body.classList.add('playing'); if (told !== ids.join(' ')) { told = ids.join(' '); outline(ids, list); } PLAY.ended = false; mark(from || 0); snap = true;
     $('#doorBtn').hidden = true; $('#door').classList.remove('show');
     $('#pause').hidden = false;
     if (!start) scrollTo(0, 0);
@@ -158,29 +158,25 @@
       PLAY.ended = true;
     } catch (e) { if (e !== LEFT) throw e; }
   }
-  function leave() { run++; hush(); document.body.classList.remove('playing', 'paused'); $('#door').classList.remove('show'); history.replaceState(null, '', location.pathname); scrollTo(0, 0); mark(-1); }
+  function leave() { run++; hush(); document.body.classList.remove('playing', 'paused', 'outlined'); $('#door').classList.remove('show'); history.replaceState(null, '', location.pathname); scrollTo(0, 0); mark(-1); }
 
-  // ---- the outline: every topic of every story; a click tells the story from there ----
+  // ---- the outline: the topics of the open story; a click tells it from there ----
   let here = 0, told = '';
   function topics(ids) { return ids.flatMap(id => parse(scenes[id].script).steps.map((s, step) => ({ id, step, t: s.t, title: s.text })).filter(s => s.t === 'topic')); }
   function mark(n) {
     here = n;
     const card = document.querySelector('[data-story="' + told + '"]');
     if (n >= 0 && card) history.replaceState(null, '', card.getAttribute('href') + (n ? '/' + n : ''));
-    document.querySelectorAll('#outline [data-n]').forEach(b => { const on = b.dataset.ids === told && +b.dataset.n === n && document.body.classList.contains('playing'); b.classList.toggle('now', on); on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
+    document.querySelectorAll('#outline [data-n]').forEach(b => { const on = +b.dataset.n === n; b.classList.toggle('now', on); on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
   }
-  function outline() {
-    const box = $('#outline');
-    document.querySelectorAll('[data-story]').forEach(card => {
-      const ids = card.dataset.story.split(' '); 
-      box.appendChild(el('h3', '', esc(card.dataset.name)));
-      const ul = box.appendChild(el('ol'));
-      topics(ids).forEach((t, k) => {
-        const b = ul.appendChild(el('li')).appendChild(el('button', '', esc(t.title))); b.dataset.ids = ids.join(' '); b.dataset.n = k;
-        b.onclick = () => { b.blur(); document.body.classList.remove('outlined'); history.replaceState(null, '', card.getAttribute('href')); tell(ids, k); };
-      });
+  function outline(ids, list) {
+    const box = $('#outline'), card = document.querySelector('[data-story="' + told + '"]'); box.innerHTML = '';
+    box.appendChild(el('h3', '', esc(card.dataset.name)));
+    const ul = box.appendChild(el('ol'));
+    list.forEach((t, k) => {
+      const b = ul.appendChild(el('li')).appendChild(el('button', '', esc(t.title))); b.dataset.n = k;
+      b.onclick = () => { b.blur(); document.body.classList.remove('outlined'); tell(ids, k); };
     });
-    $('#topics').onclick = () => document.body.classList.toggle('outlined');
   }
 
   async function tellScene(def, begin, list) {
@@ -252,7 +248,7 @@
   }
 
   function ready() {
-    outline();
+    $('#topics').onclick = () => document.body.classList.toggle('outlined');
     $('#pause').onclick = () => setPaused(!paused);
     $('#back').onclick = leave;
     $('#sound').onclick = e => { voiceOn = !voiceOn; if (!voiceOn) hush(); e.target.textContent = voiceOn ? 'Voice: on' : 'Voice: off'; };
