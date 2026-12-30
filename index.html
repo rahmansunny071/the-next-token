@@ -55,6 +55,7 @@
     <section class="stage s2"><svg class="icon" data-stage="2" viewBox="-50 -50 100 100" aria-hidden="true"></svg><h2>Feedback</h2>
       <div class="place"><h3>Post-training by judging</h3><p>It learns from preferences and scores.</p>
         <a class="card" href="#judge-loop" data-name="The loop: write, score, compare, update" data-story="judging-1-loop"><h4>The loop: write, score, compare, update</h4><p>Nobody can write the one right answer, but an answer can be scored. How a score trains the model that wrote it. At the end you are the reward model.</p></a>
+        <a class="card" href="#preference" data-name="Preference data: from a pick to a probability" data-story="judging-2-preference"><h4>Preference data: from a pick to a probability</h4><p>People can say which answer is better, but not by how much. How a pick becomes a number to train on. At the end you move the two scores.</p></a>
       </div>
     </section>
     <section class="stage s3"><svg class="icon" data-stage="3" viewBox="-50 -50 100 100" aria-hidden="true"></svg><h2>Deployed</h2>
@@ -164,6 +165,7 @@
 <script src="voice/copying-14-soft.js"></script>
 <script src="voice/copying-15-student.js"></script>
 <script src="voice/judging-1-loop.js"></script>
+<script src="voice/judging-2-preference.js"></script>
 <script src="engine.js"></script>
 <script src="widgets/kitchen.js"></script><script src="pictures/film.js"></script><script src="pictures/opening.js"></script><script src="pictures/opening-3.js"></script><script src="pictures/bottlenecks.js"></script>
 <script src="pictures/opening-4.js"></script>
@@ -225,6 +227,7 @@
 <script src="pictures/soft.js"></script>
 <script src="pictures/student.js"></script>
 <script src="pictures/loop.js"></script>
+<script src="pictures/preference.js"></script>
 <script src="scripts/opening-1-a-conversation.js"></script><script src="scripts/opening-2-the-next-token.js"></script><script src="scripts/opening-3-where-the-inclinations-come-from.js"></script><script src="scripts/inference-why-the-bottlenecks-differ.js"></script>
 <script src="scripts/opening-4-text-becomes-numbers.js"></script>
 <script src="scripts/opening-5-learning-becomes-arithmetic.js"></script>
@@ -285,6 +288,7 @@
 <script src="scripts/copying-14-soft.js"></script>
 <script src="scripts/copying-15-student.js"></script>
 <script src="scripts/judging-1-loop.js"></script>
+<script src="scripts/judging-2-preference.js"></script>
 <script src="home.js"></script>
 <script>PLAY.ready();</script>
 </body>
