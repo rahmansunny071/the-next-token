@@ -41,4 +41,18 @@ module.exports = {
     const decks = await page.evaluate(() => document.querySelector('#extra').textContent);
     if (/Cards you missed/.test(decks) || !/21 cards, 5 known/.test(decks)) return 'the marks are not right after a reload: ' + decks;
   },
+  // A story told to its end earns its cards; they are on the board, stay after a reload, and lead back to the story.
+  board: async page => {
+    const n = await page.evaluate(() => document.querySelectorAll('.chip').length), all = await page.evaluate(() => CONCEPTS.cards.length);
+    if (n !== all) return n + ' cards on the board of ' + all;
+    const empty = await page.evaluate(() => { for (const c of document.querySelectorAll('.chip')) { c.click(); const d = document.querySelector('dialog.entry'); if (!d || d.querySelectorAll('p').length < 5) return c.textContent; d.close(); d.remove(); } });
+    if (empty) return 'no entry for ' + empty;
+    await page.evaluate(() => { EXTRAS.close(); PLAY.go('batching/5'); });
+    await page.waitForFunction(() => PLAY.ended && document.querySelector('.end .chips'), { timeout: 60000 });
+    await page.goto(page.url().split('#')[0] + '?again#board');
+    const earned = await page.evaluate(() => [...document.querySelectorAll('.chip.earned')].map(c => c.textContent).join(', '));
+    if (earned !== 'Batching, Continuous batching') return 'the cards earned are not those of the story: ' + earned;
+    await page.evaluate(() => { document.querySelector('.chip.earned').click(); document.querySelector('dialog .told').click(); });
+    if (!(await page.evaluate(() => location.hash.startsWith('#batching') && !document.body.classList.contains('extra') && document.body.classList.contains('playing')))) return 'a card does not lead back to its story';
+  },
 };

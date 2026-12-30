@@ -1,7 +1,7 @@
 // Flash cards: one deck for each theme of chapter 12. A card turns itself after a pause, and a tap turns it sooner.
 (function () {
   const ALL = CONCEPTS.cards.flatMap(c => c.asks.map((k, n) => ({ id: c.name + '|' + k.q, c, q: k.q, a: k.a, n })));
-  const slug = t => t.toLowerCase().replace(/[^a-z]+/g, '-'), COLOURS = ['#1f6f5c', '#2d5fa8', '#7a4fa3', '#b4541a', '#0f7c8c', '#8a5a12', '#a23b6b', '#a23b3b', '#4a5a9a', '#4c7a1f'];
+  const slug = t => t.toLowerCase().replace(/[^a-z]+/g, '-');
   // The order of a deck: missed cards first, then the ones without a mark, then the known ones. Within each, the first
   // question of every concept comes before the second, so that a card does not give the next one away.
   const rank = m => (m === 'missed' ? 0 : m === 'known' ? 2 : 1);
@@ -10,7 +10,7 @@
   const again = (queue, k) => { queue.splice(4, 0, k); return queue; };
   if (typeof document === 'undefined') { module.exports = { order, again, ALL }; return; }
 
-  const { el, esc } = PLAY, { place, open, button, told, keep, kept } = EXTRAS, KEY = 'the-next-token-cards';
+  const { el, esc } = PLAY, { place, open, button, told, keep, kept } = EXTRAS, COLOURS = PLAY.themeColours, KEY = 'the-next-token-cards';
   let marks = kept(KEY, {});                // { card: 'missed' or 'known' }
   let turn = null;                         // what a tap or a key does to the card on the table
   place('cards', (box, [name], pace) => {
