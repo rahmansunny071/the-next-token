@@ -47,7 +47,7 @@
   const write = async (texts, ms) => { const full = texts.map(t => t.textContent); texts.forEach(t => (t.textContent = '')); for (const [i, t] of texts.entries()) await tween(full[i].length * (ms || 34), k => (t.textContent = full[i].slice(0, Math.round(full[i].length * k))), k => k); };
 
   // ---- the strip of four stages. Full size it is 960 wide; the pictures carry it small along the top ----
-  const STAGES = [['reading'], ['carrying out', 'tasks'], ['feedback'], ['deployed']], AT = i => 142 + i * 225;
+  const STAGES = [['reading'], ['task', 'execution'], ['feedback'], ['deployment']], AT = i => 142 + i * 225;
   const ICONS = [
     g => { const b = openBook(g, 0, 0, 0.3); return b; },
     g => { S('rect', { x: -21, y: -27, width: 42, height: 54, rx: 5, fill: C.paper }, g); for (let i = 0; i < 3; i++) { S('path', { d: 'M-14 ' + (-14 + i * 14) + ' l4 4 l6 -8', fill: 'none', stroke: C.green, 'stroke-width': 3 }, g); S('path', { d: 'M2 ' + (-14 + i * 14) + ' h12', stroke: '#b9ad8d', 'stroke-width': 3 }, g); } },

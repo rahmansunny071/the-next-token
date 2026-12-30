@@ -60,12 +60,12 @@
     <p>A model can be deployed after any of the other three. Click a stage to see its stories.</p>
     <div class="map">
       <svg class="lines" viewBox="0 0 600 340" preserveAspectRatio="none" aria-hidden="true"><path d="M100 96H500M100 96L300 262M300 96V262M500 96L300 262"/></svg>
-      <button class="s0"><span>Reading</span><svg class="icon" data-stage="0" viewBox="-50 -50 100 100" aria-hidden="true"></svg></button>
-      <button class="s1"><span>Carrying out tasks</span><svg class="icon" data-stage="1" viewBox="-50 -50 100 100" aria-hidden="true"></svg></button>
-      <button class="s2"><span>Feedback</span><svg class="icon" data-stage="2" viewBox="-50 -50 100 100" aria-hidden="true"></svg></button>
-      <button class="s3"><span>Deployed</span><svg class="icon" data-stage="3" viewBox="-50 -50 100 100" aria-hidden="true"></svg></button>
+      <button class="s0"><span>Reading <small>(Pre-training)</small></span><svg class="icon" data-stage="0" viewBox="-50 -50 100 100" aria-hidden="true"></svg></button>
+      <button class="s1"><span>Task Execution <small>(SFT)</small></span><svg class="icon" data-stage="1" viewBox="-50 -50 100 100" aria-hidden="true"></svg></button>
+      <button class="s2"><span>Feedback <small>(Reinforcement Learning)</small></span><svg class="icon" data-stage="2" viewBox="-50 -50 100 100" aria-hidden="true"></svg></button>
+      <button class="s3"><span>Deployment</span><svg class="icon" data-stage="3" viewBox="-50 -50 100 100" aria-hidden="true"></svg></button>
     </div>
-    <div class="stage s0" data-chapter="Reading">
+    <div class="stage s0" data-chapter="Reading (Pre-training)">
       <div class="place"><h3>Pretraining</h3><p>Predict the next token, measure how wrong you were, adjust.</p>
         <div class="shelf">
           <a class="card" href="#objective" data-name="What makes the scores good" data-story="pretraining-1-objective"><h4>What makes the scores good</h4><p>The text is its own supervision: the loss of a text, what a model that knows nothing should score, and the push that every score gets. At the end the scores are yours.</p></a>
@@ -88,7 +88,7 @@
         </div>
       </div>
     </div>
-    <div class="stage s1" data-chapter="Carrying out tasks">
+    <div class="stage s1" data-chapter="Task Execution (SFT)">
       <div class="place"><h3>Post-training by copying</h3><p>A text predictor learns to answer from examples.</p>
         <div class="shelf">
           <a class="card" href="#gaps" data-name="Why a model that predicts text is not yet useful" data-story="copying-1-gaps"><h4>Why a model that predicts text is not yet useful</h4><p>A pretrained model continues text. It does not know the format, it has no preference for quality, and it states a guess like a fact. At the end you find the gap.</p></a>
@@ -116,7 +116,7 @@
         </div>
       </div>
     </div>
-    <div class="stage s2" data-chapter="Feedback">
+    <div class="stage s2" data-chapter="Feedback (Reinforcement Learning)">
       <div class="place"><h3>Post-training by judging</h3><p>It learns from preferences and scores.</p>
         <div class="shelf">
           <a class="card" href="#judge-loop" data-name="The loop: write, score, compare, update" data-story="judging-1-loop"><h4>The loop: write, score, compare, update</h4><p>Nobody can write the one right answer, but an answer can be scored. How a score trains the model that wrote it. At the end you are the reward model.</p></a>
@@ -156,7 +156,7 @@
         </div>
       </div>
     </div>
-    <div class="stage s3" data-chapter="Deployed">
+    <div class="stage s3" data-chapter="Deployment">
       <div class="place"><h3>Inference</h3><p>Inference runs the model, and its cost is arithmetic.</p>
         <div class="shelf">
           <a class="card" href="#two-phases" data-name="One request, two phases" data-story="infer-1-phases"><h4>One request, two phases</h4><p>Five words go in together, and the answer comes out one token at a time. At the end you step through the passes.</p></a>

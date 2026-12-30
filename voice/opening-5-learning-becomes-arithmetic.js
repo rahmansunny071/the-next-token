@@ -579,16 +579,15 @@ window.VOICE=Object.assign(window.VOICE||{},{
 6.34
 ]
 },
-"Guide|Reading, carrying out tasks, feedback, deployed. Each stage has stories of its own. Which one would you enter first?": {
-"id": "opening-5-learning-becomes-arithmetic/a2f9dd0590",
+"Guide|Reading, task execution, feedback, deployment. Each stage has stories of its own. Which one would you enter first?": {
+"id": "opening-5-learning-becomes-arithmetic/399bcbcc58",
 "d": 7.1,
 "s": [
 0.0,
-0.57,
-0.97,
-1.19,
-1.76,
-2.39,
+0.55,
+0.82,
+1.64,
+2.24,
 3.22,
 3.46,
 3.88,
