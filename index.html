@@ -59,6 +59,7 @@
         <a class="card" href="#reward-model" data-name="The reward model, and what it gets wrong" data-story="judging-3-reward"><h4>The reward model, and what it gets wrong</h4><p>A language model with one part swapped learns to score answers from picks. At the end you are the raters, and you see what it learned from you.</p></a>
         <a class="card" href="#way-round" data-name="Why a score cannot be pushed back, and the way round" data-story="judging-4-wall"><h4>Why a score cannot be pushed back, and the way round</h4><p>Picking a token is a jump, and no gradient gets through a jump. The way round it is to read the finished text again. At the end you move the edge.</p></a>
         <a class="card" href="#advantage" data-name="How a reward reaches the weights" data-story="judging-5-push"><h4>How a reward reaches the weights</h4><p>The reward never enters the network. It becomes one number in front of the loss, and the number says which way to push and how hard. At the end you set the rewards.</p></a>
+        <a class="card" href="#ppo-adds" data-name="What the plain loop costs, and what PPO adds" data-story="judging-6-costs"><h4>What the plain loop costs, and what PPO adds</h4><p>The step works, but it wastes its answers, judges crudely and can be gamed. PPO adds one part for each of these. At the end you match them.</p></a>
       </div>
     </section>
     <section class="stage s3"><svg class="icon" data-stage="3" viewBox="-50 -50 100 100" aria-hidden="true"></svg><h2>Deployed</h2>
@@ -172,6 +173,7 @@
 <script src="voice/judging-3-reward.js"></script>
 <script src="voice/judging-4-wall.js"></script>
 <script src="voice/judging-5-push.js"></script>
+<script src="voice/judging-6-costs.js"></script>
 <script src="engine.js"></script>
 <script src="widgets/kitchen.js"></script><script src="pictures/film.js"></script><script src="pictures/opening.js"></script><script src="pictures/opening-3.js"></script><script src="pictures/bottlenecks.js"></script>
 <script src="pictures/opening-4.js"></script>
@@ -237,6 +239,7 @@
 <script src="pictures/reward.js"></script>
 <script src="pictures/wall.js"></script>
 <script src="pictures/push.js"></script>
+<script src="pictures/costs.js"></script>
 <script src="scripts/opening-1-a-conversation.js"></script><script src="scripts/opening-2-the-next-token.js"></script><script src="scripts/opening-3-where-the-inclinations-come-from.js"></script><script src="scripts/inference-why-the-bottlenecks-differ.js"></script>
 <script src="scripts/opening-4-text-becomes-numbers.js"></script>
 <script src="scripts/opening-5-learning-becomes-arithmetic.js"></script>
@@ -301,6 +304,7 @@
 <script src="scripts/judging-3-reward.js"></script>
 <script src="scripts/judging-4-wall.js"></script>
 <script src="scripts/judging-5-push.js"></script>
+<script src="scripts/judging-6-costs.js"></script>
 <script src="home.js"></script>
 <script>PLAY.ready();</script>
 </body>
