@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#7c4dff"/></marker><marker id="b" markerWidth="8" markerHeight="6" refX="0" refY="3" orient="auto"><path d="M8,0 L0,3 L8,6" fill="#7c4dff"/></marker></defs>
+<rect width="900" height="420" rx="12" fill="#fafafa"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="17" font-weight="700" fill="#2d2d44">The compute multiplier: same loss, how much less compute?</text>
+<line x1="118.8" y1="80" x2="118.8" y2="340" stroke="#e0e0e8" stroke-width="1"/>
+<text x="118.8" y="358.0" text-anchor="middle" font-size="11" font-weight="400" fill="#4a4a6a" >1</text>
+<line x1="248.7" y1="80" x2="248.7" y2="340" stroke="#e0e0e8" stroke-width="1"/>
+<text x="248.7" y="358.0" text-anchor="middle" font-size="11" font-weight="400" fill="#4a4a6a" >10</text>
+<line x1="378.6" y1="80" x2="378.6" y2="340" stroke="#e0e0e8" stroke-width="1"/>
+<text x="378.6" y="358.0" text-anchor="middle" font-size="11" font-weight="400" fill="#4a4a6a" >100</text>
+<line x1="508.5" y1="80" x2="508.5" y2="340" stroke="#e0e0e8" stroke-width="1"/>
+<text x="508.5" y="358.0" text-anchor="middle" font-size="11" font-weight="400" fill="#4a4a6a" >1,000</text>
+<line x1="638.4" y1="80" x2="638.4" y2="340" stroke="#e0e0e8" stroke-width="1"/>
+<text x="638.4" y="358.0" text-anchor="middle" font-size="11" font-weight="400" fill="#4a4a6a" >10,000</text>
+<line x1="768.3" y1="80" x2="768.3" y2="340" stroke="#e0e0e8" stroke-width="1"/>
+<text x="768.3" y="358.0" text-anchor="middle" font-size="11" font-weight="400" fill="#4a4a6a" >100,000</text>
+<line x1="90" y1="332.2" x2="820" y2="332.2" stroke="#e0e0e8" stroke-width="1"/>
+<text x="82.0" y="336.2" text-anchor="end" font-size="11" font-weight="400" fill="#4a4a6a" >0.30</text>
+<line x1="90" y1="293.4" x2="820" y2="293.4" stroke="#e0e0e8" stroke-width="1"/>
+<text x="82.0" y="297.4" text-anchor="end" font-size="11" font-weight="400" fill="#4a4a6a" >0.40</text>
+<line x1="90" y1="254.6" x2="820" y2="254.6" stroke="#e0e0e8" stroke-width="1"/>
+<text x="82.0" y="258.6" text-anchor="end" font-size="11" font-weight="400" fill="#4a4a6a" >0.50</text>
+<line x1="90" y1="215.8" x2="820" y2="215.8" stroke="#e0e0e8" stroke-width="1"/>
+<text x="82.0" y="219.8" text-anchor="end" font-size="11" font-weight="400" fill="#4a4a6a" >0.60</text>
+<line x1="90" y1="177.0" x2="820" y2="177.0" stroke="#e0e0e8" stroke-width="1"/>
+<text x="82.0" y="181.0" text-anchor="end" font-size="11" font-weight="400" fill="#4a4a6a" >0.70</text>
+<line x1="90" y1="138.2" x2="820" y2="138.2" stroke="#e0e0e8" stroke-width="1"/>
+<text x="82.0" y="142.2" text-anchor="end" font-size="11" font-weight="400" fill="#4a4a6a" >0.80</text>
+<line x1="90" y1="99.4" x2="820" y2="99.4" stroke="#e0e0e8" stroke-width="1"/>
+<text x="82.0" y="103.4" text-anchor="end" font-size="11" font-weight="400" fill="#4a4a6a" >0.90</text>
+<line x1="90" y1="340" x2="820" y2="340" stroke="#4a4a6a" stroke-width="1.3"/>
+<line x1="90" y1="80" x2="90" y2="340" stroke="#4a4a6a" stroke-width="1.3"/>
+<text x="455.0" y="380.0" text-anchor="middle" font-size="12" font-weight="600" fill="#2d2d44" >Training compute (log scale)</text>
+<text x="28.0" y="210.0" text-anchor="middle" font-size="12" font-weight="600" fill="#2d2d44" transform="rotate(-90 28 210.0)">Loss in bits per byte  (lower is better)</text>
+<polyline points="118.8,99.4 126.9,107.6 135.1,115.6 143.2,123.2 151.3,130.6 159.4,137.7 167.5,144.6 175.6,151.2 183.8,157.6 191.9,163.8 200.0,169.8 208.1,175.5 216.2,181.0 224.4,186.4 232.5,191.5 240.6,196.5 248.7,201.3 256.8,205.9 265.0,210.4 273.1,214.7 281.2,218.9 289.3,222.9 297.4,226.7 305.5,230.5 313.7,234.1 321.8,237.5 329.9,240.9 338.0,244.1 346.1,247.2 354.3,250.2 362.4,253.1 370.5,255.9 378.6,258.6 386.7,261.2 394.9,263.7 403.0,266.1 411.1,268.5 419.2,270.7 427.3,272.9 435.4,275.0 443.6,277.0 451.7,279.0 459.8,280.9 467.9,282.7 476.0,284.4 484.2,286.1 492.3,287.7 500.4,289.3 508.5,290.8 516.6,292.3 524.7,293.7 532.9,295.1 541.0,296.4 549.1,297.7 557.2,298.9 565.3,300.1 573.5,301.2 581.6,302.3 589.7,303.3 597.8,304.4 605.9,305.4 614.1,306.3 622.2,307.2 630.3,308.1 638.4,309.0 646.5,309.8 654.6,310.6 662.8,311.3 670.9,312.1 679.0,312.8 687.1,313.5 695.2,314.1 703.4,314.8 711.5,315.4 719.6,316.0 727.7,316.6 735.8,317.1 744.0,317.7 752.1,318.2 760.2,318.7 768.3,319.1" fill="none" stroke="#c2185b" stroke-width="2.2"/>
+<polyline points="118.8,167.6 126.9,173.4 135.1,179.0 143.2,184.4 151.3,189.7 159.4,194.7 167.5,199.6 175.6,204.3 183.8,208.8 191.9,213.1 200.0,217.3 208.1,221.4 216.2,225.3 224.4,229.1 232.5,232.7 240.6,236.3 248.7,239.7 256.8,242.9 265.0,246.1 273.1,249.1 281.2,252.1 289.3,254.9 297.4,257.6 305.5,260.3 313.7,262.8 321.8,265.3 329.9,267.6 338.0,269.9 346.1,272.1 354.3,274.2 362.4,276.3 370.5,278.3 378.6,280.2 386.7,282.0 394.9,283.8 403.0,285.5 411.1,287.2 419.2,288.7 427.3,290.3 435.4,291.8 443.6,293.2 451.7,294.6 459.8,295.9 467.9,297.2 476.0,298.4 484.2,299.6 492.3,300.8 500.4,301.9 508.5,303.0 516.6,304.0 524.7,305.0 532.9,306.0 541.0,306.9 549.1,307.8 557.2,308.6 565.3,309.5 573.5,310.3 581.6,311.1 589.7,311.8 597.8,312.5 605.9,313.2 614.1,313.9 622.2,314.5 630.3,315.2 638.4,315.8 646.5,316.4 654.6,316.9 662.8,317.5 670.9,318.0 679.0,318.5 687.1,319.0 695.2,319.4 703.4,319.9 711.5,320.3 719.6,320.7 727.7,321.2 735.8,321.5 744.0,321.9 752.1,322.3 760.2,322.6 768.3,323.0" fill="none" stroke="#303f9f" stroke-width="2.2"/>
+<text x="130.8" y="91.4" text-anchor="start" font-size="12" font-weight="700" fill="#c2185b" >recipe A</text>
+<text x="242.7" y="263.7" text-anchor="end" font-size="12" font-weight="700" fill="#303f9f" >recipe B</text>
+<line x1="90" y1="290.8" x2="508.5" y2="290.8" stroke="#90a4ae" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="96.0" y="284.8" text-anchor="start" font-size="11" font-weight="600" fill="#2d2d44" >target loss 0.407</text>
+<line x1="508.5" y1="290.8" x2="508.5" y2="340" stroke="#c2185b" stroke-width="1.3" stroke-dasharray="4 4"/>
+<circle cx="508.5" cy="290.8" r="6" fill="#c2185b" stroke="#fff" stroke-width="1.5"/>
+<line x1="430.3" y1="290.8" x2="430.3" y2="340" stroke="#303f9f" stroke-width="1.3" stroke-dasharray="4 4"/>
+<circle cx="430.3" cy="290.8" r="6" fill="#303f9f" stroke="#fff" stroke-width="1.5"/>
+<text x="516.5" y="280.8" text-anchor="start" font-size="11.5" font-weight="600" fill="#c2185b" >A needs 1,000</text>
+<text x="420.3" y="310.8" text-anchor="end" font-size="11.5" font-weight="600" fill="#303f9f" >B needs 250</text>
+<line x1="439.3" y1="326" x2="499.5" y2="326" stroke="#7c4dff" stroke-width="1.8" marker-end="url(#a)" marker-start="url(#b)"/>
+<text x="520.5" y="331.0" text-anchor="start" font-size="13" font-weight="700" fill="#7c4dff" >4× less compute</text>
+<line x1="309.4" y1="258.6" x2="369.6" y2="258.6" stroke="#7c4dff" stroke-width="1.8" marker-end="url(#a)" marker-start="url(#b)"/>
+<circle cx="378.6" cy="258.6" r="5" fill="#c2185b" stroke="#fff" stroke-width="1.5"/>
+<circle cx="300.4" cy="258.6" r="5" fill="#303f9f" stroke="#fff" stroke-width="1.5"/>
+<text x="288.4" y="263.6" text-anchor="end" font-size="13" font-weight="700" fill="#7c4dff" >4×</text>
+<rect x="570.5" y="88" width="241.5" height="74" rx="8" fill="#fff" stroke="#e0e0e8"/>
+<text x="691.2" y="108.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2d2d44" >Read it sideways.</text>
+<text x="691.2" y="126.0" text-anchor="middle" font-size="11" font-weight="400" fill="#4a4a6a" >Pick a loss, then measure the gap</text>
+<text x="691.2" y="141.0" text-anchor="middle" font-size="11" font-weight="400" fill="#4a4a6a" >between the curves along the</text>
+<text x="691.2" y="156.0" text-anchor="middle" font-size="11" font-weight="400" fill="#4a4a6a" >compute axis.</text>
+<text x="450.0" y="405.0" text-anchor="middle" font-size="11" font-weight="400" fill="#4a4a6a" >On a log axis an equal gap is an equal ratio, so the same 4× appears at every loss. Numbers are illustrative.</text>
+</svg>

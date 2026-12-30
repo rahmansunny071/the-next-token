@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="780" height="600" viewBox="0 0 780 600" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#607d8b"/></marker></defs>
+<rect width="780" height="600" fill="#fafafa" rx="10"/>
+<text x="390.0" y="30" font-size="16" font-weight="700" fill="#263238" text-anchor="middle">GPT-2 small: the pre-norm decoder with its numbers</text>
+<text x="190" y="574" font-size="10.5" font-weight="400" fill="#607d8b" text-anchor="middle">token ids: n of them, at most 1,024</text>
+<line x1="190" y1="560" x2="190" y2="546" stroke="#607d8b" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="50" y="500" width="280" height="44" rx="7" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.5"/>
+<text x="190" y="518" font-size="11" font-weight="700" fill="#0d47a1" text-anchor="middle">token embedding E: 50,257 × 768</text>
+<text x="190" y="534" font-size="10.5" font-weight="400" fill="#0d47a1" text-anchor="middle">+ position vectors P: 1,024 × 768</text>
+<line x1="190" y1="498" x2="190" y2="478" stroke="#607d8b" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="202" y="491" font-size="10" font-weight="400" fill="#607d8b" text-anchor="start">n × 768</text>
+<rect x="50" y="440" width="280" height="34" rx="7" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.5"/>
+<text x="190" y="462" font-size="11.5" font-weight="700" fill="#4a148c" text-anchor="middle">block 1  ·  attention + feed-forward</text>
+<rect x="50" y="394" width="280" height="34" rx="7" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.5"/>
+<text x="190" y="416" font-size="11.5" font-weight="700" fill="#4a148c" text-anchor="middle">block 2  ·  attention + feed-forward</text>
+<line x1="190" y1="438" x2="190" y2="430" stroke="#607d8b" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="190" y="372" font-size="18" font-weight="700" fill="#4a148c" text-anchor="middle">⋮</text>
+<text x="202" y="368" font-size="10" font-weight="400" fill="#607d8b" text-anchor="start">n × 768 all the way up</text>
+<rect x="50" y="308" width="280" height="34" rx="7" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.5"/>
+<text x="190" y="330" font-size="11.5" font-weight="700" fill="#4a148c" text-anchor="middle">block 11  ·  attention + feed-forward</text>
+<rect x="50" y="262" width="280" height="34" rx="7" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.5"/>
+<text x="190" y="284" font-size="11.5" font-weight="700" fill="#4a148c" text-anchor="middle">block 12  ·  attention + feed-forward</text>
+<line x1="190" y1="306" x2="190" y2="298" stroke="#607d8b" stroke-width="1.2" marker-end="url(#ar)"/>
+<line x1="190" y1="260" x2="190" y2="240" stroke="#607d8b" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="202" y="253" font-size="10" font-weight="400" fill="#607d8b" text-anchor="start">n × 768</text>
+<rect x="50" y="204" width="280" height="34" rx="7" fill="#fff8e1" stroke="#ff8f00" stroke-width="1.5"/>
+<text x="190" y="226" font-size="11.5" font-weight="700" fill="#e65100" text-anchor="middle">final LayerNorm: 2 × 768</text>
+<line x1="190" y1="202" x2="190" y2="182" stroke="#607d8b" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="50" y="146" width="280" height="34" rx="7" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.5"/>
+<text x="190" y="168" font-size="11" font-weight="700" fill="#0d47a1" text-anchor="middle">× E, turned on its side (the same table)</text>
+<line x1="190" y1="144" x2="190" y2="124" stroke="#607d8b" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="50" y="84" width="280" height="38" rx="7" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+<text x="190" y="100" font-size="11.5" font-weight="700" fill="#1b5e20" text-anchor="middle">logits: n × 50,257</text>
+<text x="190" y="115" font-size="9.5" font-weight="400" fill="#1b5e20" text-anchor="middle">one score per vocabulary entry, per position</text>
+<rect x="390" y="60" width="350" height="292" rx="9" fill="#ffffff" stroke="#8e24aa" stroke-width="1.5"/>
+<text x="565.0" y="82" font-size="12.5" font-weight="700" fill="#4a148c" text-anchor="middle">Inside one block: 7,087,872 parameters</text>
+<text x="406" y="112" font-size="11" font-weight="700" fill="#263238" text-anchor="start">LayerNorm 1</text>
+<text x="510" y="112" font-size="10.5" font-weight="400" fill="#455a64" text-anchor="start">scale and shift, 768 each</text>
+<text x="724" y="112" font-size="10.5" font-weight="400" fill="#263238" text-anchor="end" font-family="ui-monospace,Menlo,monospace">1,536</text>
+<text x="406" y="138" font-size="11" font-weight="700" fill="#263238" text-anchor="start">Attention</text>
+<text x="510" y="138" font-size="10.5" font-weight="400" fill="#455a64" text-anchor="start">12 heads of size 64</text>
+<text x="510" y="164" font-size="10.5" font-weight="400" fill="#455a64" text-anchor="start">4 matrices, 768 × 768 each</text>
+<text x="724" y="164" font-size="10.5" font-weight="400" fill="#263238" text-anchor="end" font-family="ui-monospace,Menlo,monospace">2,359,296</text>
+<text x="510" y="190" font-size="10.5" font-weight="400" fill="#455a64" text-anchor="start">4 biases, 768 each</text>
+<text x="724" y="190" font-size="10.5" font-weight="400" fill="#263238" text-anchor="end" font-family="ui-monospace,Menlo,monospace">3,072</text>
+<text x="406" y="216" font-size="11" font-weight="700" fill="#263238" text-anchor="start">LayerNorm 2</text>
+<text x="510" y="216" font-size="10.5" font-weight="400" fill="#455a64" text-anchor="start">scale and shift, 768 each</text>
+<text x="724" y="216" font-size="10.5" font-weight="400" fill="#263238" text-anchor="end" font-family="ui-monospace,Menlo,monospace">1,536</text>
+<text x="406" y="242" font-size="11" font-weight="700" fill="#263238" text-anchor="start">Feed-forward</text>
+<text x="510" y="242" font-size="10.5" font-weight="400" fill="#455a64" text-anchor="start">768 → 3,072 → 768, GELU</text>
+<text x="510" y="268" font-size="10.5" font-weight="400" fill="#455a64" text-anchor="start">2 matrices, 768 × 3,072 each</text>
+<text x="724" y="268" font-size="10.5" font-weight="400" fill="#263238" text-anchor="end" font-family="ui-monospace,Menlo,monospace">4,718,592</text>
+<text x="510" y="294" font-size="10.5" font-weight="400" fill="#455a64" text-anchor="start">biases, 3,072 + 768</text>
+<text x="724" y="294" font-size="10.5" font-weight="400" fill="#263238" text-anchor="end" font-family="ui-monospace,Menlo,monospace">3,840</text>
+<line x1="406" y1="308" x2="724" y2="308" stroke="#b0bec5" stroke-width="1"/>
+<text x="406" y="328" font-size="11" font-weight="700" fill="#263238" text-anchor="start">One block</text>
+<text x="724" y="328" font-size="11" font-weight="700" fill="#263238" text-anchor="end" font-family="ui-monospace,Menlo,monospace">7,087,872</text>
+<path d="M330,279 C 360,279 360,200 390,200" fill="none" stroke="#8e24aa" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="390" y="372" width="350" height="196" rx="9" fill="#ffffff" stroke="#607d8b" stroke-width="1.5"/>
+<text x="565.0" y="394" font-size="12.5" font-weight="700" fill="#263238" text-anchor="middle">The whole model</text>
+<text x="406" y="422" font-size="11" font-weight="400" fill="#263238" text-anchor="start">12 blocks</text>
+<text x="550" y="422" font-size="10.5" font-weight="400" fill="#455a64" text-anchor="start">12 × 7,087,872</text>
+<text x="724" y="422" font-size="10.5" font-weight="400" fill="#263238" text-anchor="end" font-family="ui-monospace,Menlo,monospace">85,054,464</text>
+<text x="406" y="446" font-size="11" font-weight="400" fill="#263238" text-anchor="start">Token embedding E</text>
+<text x="550" y="446" font-size="10.5" font-weight="400" fill="#455a64" text-anchor="start">50,257 × 768</text>
+<text x="724" y="446" font-size="10.5" font-weight="400" fill="#263238" text-anchor="end" font-family="ui-monospace,Menlo,monospace">38,597,376</text>
+<text x="406" y="470" font-size="11" font-weight="400" fill="#263238" text-anchor="start">Position vectors P</text>
+<text x="550" y="470" font-size="10.5" font-weight="400" fill="#455a64" text-anchor="start">1,024 × 768</text>
+<text x="724" y="470" font-size="10.5" font-weight="400" fill="#263238" text-anchor="end" font-family="ui-monospace,Menlo,monospace">786,432</text>
+<text x="406" y="494" font-size="11" font-weight="400" fill="#263238" text-anchor="start">Final LayerNorm</text>
+<text x="550" y="494" font-size="10.5" font-weight="400" fill="#455a64" text-anchor="start">2 × 768</text>
+<text x="724" y="494" font-size="10.5" font-weight="400" fill="#263238" text-anchor="end" font-family="ui-monospace,Menlo,monospace">1,536</text>
+<text x="406" y="518" font-size="11" font-weight="400" fill="#263238" text-anchor="start">Output layer</text>
+<text x="550" y="518" font-size="10.5" font-weight="400" fill="#455a64" text-anchor="start">shares E</text>
+<text x="724" y="518" font-size="10.5" font-weight="400" fill="#263238" text-anchor="end" font-family="ui-monospace,Menlo,monospace">0</text>
+<line x1="406" y1="530" x2="724" y2="530" stroke="#b0bec5" stroke-width="1"/>
+<text x="406" y="550" font-size="11.5" font-weight="700" fill="#263238" text-anchor="start">Total</text>
+<text x="724" y="550" font-size="11.5" font-weight="700" fill="#263238" text-anchor="end" font-family="ui-monospace,Menlo,monospace">124,439,808</text>
+</svg>

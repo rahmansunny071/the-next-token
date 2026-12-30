@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#4a4a6a"/></marker></defs>
+<rect width="900" height="470" rx="12" fill="#fafafa"/>
+<text x="450" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2d44">RNN encoder-decoder: every token is its own step, and each step waits for the last</text>
+<rect x="70" y="95" width="70" height="40" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.2"/><text x="105.0" y="119.5" text-anchor="middle" font-size="13" font-weight="600" fill="#1565c0">h1</text>
+<rect x="80" y="165" width="50" height="28" rx="6" fill="#eeeeee" stroke="#bdbdbd" stroke-width="1.2"/><text x="105.0" y="183.5" text-anchor="middle" font-size="12" font-weight="600" fill="#424242">x1</text>
+<line x1="105" y1="165" x2="105" y2="137" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="140" y1="115" x2="178" y2="115" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="105" y="215" text-anchor="middle" font-size="12" font-weight="600" fill="#7b1fa2">step 1</text>
+<rect x="180" y="95" width="70" height="40" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.2"/><text x="215.0" y="119.5" text-anchor="middle" font-size="13" font-weight="600" fill="#1565c0">h2</text>
+<rect x="190" y="165" width="50" height="28" rx="6" fill="#eeeeee" stroke="#bdbdbd" stroke-width="1.2"/><text x="215.0" y="183.5" text-anchor="middle" font-size="12" font-weight="600" fill="#424242">x2</text>
+<line x1="215" y1="165" x2="215" y2="137" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="250" y1="115" x2="288" y2="115" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="215" y="215" text-anchor="middle" font-size="12" font-weight="600" fill="#7b1fa2">step 2</text>
+<rect x="290" y="95" width="70" height="40" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.2"/><text x="325.0" y="119.5" text-anchor="middle" font-size="13" font-weight="600" fill="#1565c0">h3</text>
+<rect x="300" y="165" width="50" height="28" rx="6" fill="#eeeeee" stroke="#bdbdbd" stroke-width="1.2"/><text x="325.0" y="183.5" text-anchor="middle" font-size="12" font-weight="600" fill="#424242">x3</text>
+<line x1="325" y1="165" x2="325" y2="137" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="360" y1="115" x2="398" y2="115" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="325" y="215" text-anchor="middle" font-size="12" font-weight="600" fill="#7b1fa2">step 3</text>
+<rect x="400" y="95" width="70" height="40" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.2"/><text x="435.0" y="119.5" text-anchor="middle" font-size="13" font-weight="600" fill="#1565c0">h4</text>
+<rect x="410" y="165" width="50" height="28" rx="6" fill="#eeeeee" stroke="#bdbdbd" stroke-width="1.2"/><text x="435.0" y="183.5" text-anchor="middle" font-size="12" font-weight="600" fill="#424242">x4</text>
+<line x1="435" y1="165" x2="435" y2="137" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="470" y1="115" x2="508" y2="115" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="435" y="215" text-anchor="middle" font-size="12" font-weight="600" fill="#7b1fa2">step 4</text>
+<rect x="510" y="95" width="70" height="40" rx="6" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.2"/><text x="545.0" y="119.5" text-anchor="middle" font-size="13" font-weight="600" fill="#e65100">s1</text>
+<rect x="520" y="50" width="50" height="28" rx="6" fill="#eeeeee" stroke="#bdbdbd" stroke-width="1.2"/><text x="545.0" y="68.5" text-anchor="middle" font-size="12" font-weight="600" fill="#424242">y1</text>
+<line x1="545" y1="95" x2="545" y2="80" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="580" y1="115" x2="618" y2="115" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="545" y="158" text-anchor="middle" font-size="12" font-weight="600" fill="#7b1fa2">step 5</text>
+<rect x="620" y="95" width="70" height="40" rx="6" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.2"/><text x="655.0" y="119.5" text-anchor="middle" font-size="13" font-weight="600" fill="#e65100">s2</text>
+<rect x="630" y="50" width="50" height="28" rx="6" fill="#eeeeee" stroke="#bdbdbd" stroke-width="1.2"/><text x="655.0" y="68.5" text-anchor="middle" font-size="12" font-weight="600" fill="#424242">y2</text>
+<line x1="655" y1="95" x2="655" y2="80" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="690" y1="115" x2="728" y2="115" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="655" y="158" text-anchor="middle" font-size="12" font-weight="600" fill="#7b1fa2">step 6</text>
+<rect x="730" y="95" width="70" height="40" rx="6" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.2"/><text x="765.0" y="119.5" text-anchor="middle" font-size="13" font-weight="600" fill="#e65100">s3</text>
+<rect x="740" y="50" width="50" height="28" rx="6" fill="#eeeeee" stroke="#bdbdbd" stroke-width="1.2"/><text x="765.0" y="68.5" text-anchor="middle" font-size="12" font-weight="600" fill="#424242">y3</text>
+<line x1="765" y1="95" x2="765" y2="80" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="765" y="158" text-anchor="middle" font-size="12" font-weight="600" fill="#7b1fa2">step 7</text>
+<text x="270" y="232" text-anchor="middle" font-size="12" font-weight="600" fill="#1565c0">encoder: 4 steps, one after another</text>
+<text x="655" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#e65100">decoder: 3 steps</text>
+<text x="490" y="88" text-anchor="middle" font-size="10.5" font-weight="400" fill="#666">one vector</text>
+<text x="852" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#7b1fa2">7 steps</text>
+<text x="852" y="128" text-anchor="middle" font-size="11.5" font-weight="400" fill="#7b1fa2">in sequence</text>
+<line x1="40" y1="250" x2="860" y2="250" stroke="#ddd" stroke-width="1"/>
+<text x="450" y="278" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2d44">Transformer: the whole prompt is one parallel pass (prefill), then one step per new token (decode)</text>
+<rect x="70" y="335" width="400" height="50" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.2"/>
+<text x="270" y="357" text-anchor="middle" font-size="13" font-weight="600" fill="#1565c0">prefill: all 4 prompt tokens at once</text>
+<text x="270" y="374" text-anchor="middle" font-size="11" font-weight="400" fill="#1565c0">every position computed in the same pass</text>
+<rect x="80" y="410" width="50" height="28" rx="6" fill="#eeeeee" stroke="#bdbdbd" stroke-width="1.2"/><text x="105.0" y="428.5" text-anchor="middle" font-size="12" font-weight="600" fill="#424242">x1</text>
+<line x1="105" y1="410" x2="105" y2="387" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="190" y="410" width="50" height="28" rx="6" fill="#eeeeee" stroke="#bdbdbd" stroke-width="1.2"/><text x="215.0" y="428.5" text-anchor="middle" font-size="12" font-weight="600" fill="#424242">x2</text>
+<line x1="215" y1="410" x2="215" y2="387" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="300" y="410" width="50" height="28" rx="6" fill="#eeeeee" stroke="#bdbdbd" stroke-width="1.2"/><text x="325.0" y="428.5" text-anchor="middle" font-size="12" font-weight="600" fill="#424242">x3</text>
+<line x1="325" y1="410" x2="325" y2="387" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="410" y="410" width="50" height="28" rx="6" fill="#eeeeee" stroke="#bdbdbd" stroke-width="1.2"/><text x="435.0" y="428.5" text-anchor="middle" font-size="12" font-weight="600" fill="#424242">x4</text>
+<line x1="435" y1="410" x2="435" y2="387" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="400" y="295" width="50" height="28" rx="6" fill="#eeeeee" stroke="#bdbdbd" stroke-width="1.2"/><text x="425.0" y="313.5" text-anchor="middle" font-size="12" font-weight="600" fill="#424242">y1</text>
+<line x1="425" y1="335" x2="425" y2="325" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="270" y="455" text-anchor="middle" font-size="12" font-weight="600" fill="#7b1fa2">step 1</text>
+<rect x="510" y="340" width="70" height="40" rx="6" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.2"/><text x="545.0" y="364.5" text-anchor="middle" font-size="12" font-weight="600" fill="#e65100">decode</text>
+<rect x="520" y="295" width="50" height="28" rx="6" fill="#eeeeee" stroke="#bdbdbd" stroke-width="1.2"/><text x="545.0" y="313.5" text-anchor="middle" font-size="12" font-weight="600" fill="#424242">y2</text>
+<line x1="545" y1="340" x2="545" y2="325" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="472" y1="360" x2="508" y2="360" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="545" y="400" text-anchor="middle" font-size="12" font-weight="600" fill="#7b1fa2">step 2</text>
+<rect x="620" y="340" width="70" height="40" rx="6" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.2"/><text x="655.0" y="364.5" text-anchor="middle" font-size="12" font-weight="600" fill="#e65100">decode</text>
+<rect x="630" y="295" width="50" height="28" rx="6" fill="#eeeeee" stroke="#bdbdbd" stroke-width="1.2"/><text x="655.0" y="313.5" text-anchor="middle" font-size="12" font-weight="600" fill="#424242">y3</text>
+<line x1="655" y1="340" x2="655" y2="325" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="582" y1="360" x2="618" y2="360" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="655" y="400" text-anchor="middle" font-size="12" font-weight="600" fill="#7b1fa2">step 3</text>
+<text x="852" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="#7b1fa2">3 steps</text>
+<text x="852" y="373" text-anchor="middle" font-size="11.5" font-weight="400" fill="#7b1fa2">in sequence</text>
+</svg>

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="#4a4a6a"/>
+    </marker>
+    <marker id="arr-purple-thick" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="#7c4dff"/>
+    </marker>
+    <marker id="arr-purple-med" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="#9e7cff"/>
+    </marker>
+    <marker id="arr-purple-thin" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="#c4b0ff"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="1" dy="1.5" stdDeviation="2" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- background -->
+  <rect width="900" height="340" rx="8" fill="#fafafc"/>
+
+  <!-- title -->
+  <text x="450" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2d44">Unrolled RNN with Backpropagation Through Time (BPTT)</text>
+
+  <!-- ===== h0 entering from left ===== -->
+  <rect x="30" y="120" width="60" height="36" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="60" y="143" text-anchor="middle" font-size="12" font-weight="600" fill="#1565c0">h&#x2080;</text>
+  <line x1="90" y1="138" x2="128" y2="138" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <!-- ===== TIME STEP POSITIONS: t1=195, t2=345, t3=495, t4=645 ===== -->
+
+  <!-- ── t=1 ── -->
+  <!-- input x1 -->
+  <rect x="157" y="42" width="56" height="30" rx="6" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="185" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#303f9f">x&#x2081;</text>
+  <!-- arrow x1 -> h1 -->
+  <line x1="185" y1="72" x2="185" y2="116" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#arr)"/>
+  <!-- hidden h1 -->
+  <rect x="145" y="118" width="80" height="40" rx="7" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="185" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#1565c0">h&#x2081;</text>
+  <!-- arrow h1 -> h2 -->
+  <line x1="225" y1="138" x2="278" y2="138" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#arr)"/>
+  <!-- arrow h1 -> y1 -->
+  <line x1="185" y1="158" x2="185" y2="192" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#arr)"/>
+  <!-- output y1 -->
+  <rect x="157" y="194" width="56" height="30" rx="6" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="185" y="214" text-anchor="middle" font-size="12" font-weight="600" fill="#303f9f">y&#x2081;</text>
+
+  <!-- ── t=2 ── -->
+  <rect x="307" y="42" width="56" height="30" rx="6" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="335" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#303f9f">x&#x2082;</text>
+  <line x1="335" y1="72" x2="335" y2="116" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#arr)"/>
+  <rect x="295" y="118" width="80" height="40" rx="7" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="335" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#1565c0">h&#x2082;</text>
+  <line x1="375" y1="138" x2="428" y2="138" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="335" y1="158" x2="335" y2="192" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#arr)"/>
+  <rect x="307" y="194" width="56" height="30" rx="6" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="335" y="214" text-anchor="middle" font-size="12" font-weight="600" fill="#303f9f">y&#x2082;</text>
+
+  <!-- ── t=3 ── -->
+  <rect x="457" y="42" width="56" height="30" rx="6" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="485" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#303f9f">x&#x2083;</text>
+  <line x1="485" y1="72" x2="485" y2="116" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#arr)"/>
+  <rect x="445" y="118" width="80" height="40" rx="7" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="485" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#1565c0">h&#x2083;</text>
+  <line x1="525" y1="138" x2="578" y2="138" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="485" y1="158" x2="485" y2="192" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#arr)"/>
+  <rect x="457" y="194" width="56" height="30" rx="6" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="485" y="214" text-anchor="middle" font-size="12" font-weight="600" fill="#303f9f">y&#x2083;</text>
+
+  <!-- ── t=4 ── -->
+  <rect x="607" y="42" width="56" height="30" rx="6" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="635" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#303f9f">x&#x2084;</text>
+  <line x1="635" y1="72" x2="635" y2="116" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#arr)"/>
+  <rect x="595" y="118" width="80" height="40" rx="7" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="635" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#1565c0">h&#x2084;</text>
+  <line x1="635" y1="158" x2="635" y2="192" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#arr)"/>
+  <rect x="607" y="194" width="56" height="30" rx="6" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="635" y="214" text-anchor="middle" font-size="12" font-weight="600" fill="#303f9f">y&#x2084;</text>
+
+  <!-- ===== Loss node ===== -->
+  <rect x="760" y="118" width="100" height="40" rx="7" fill="#fce4ec" stroke="#ef9a9a" stroke-width="1.4" filter="url(#shadow)"/>
+  <text x="810" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#c62828">L = &#x2211; L&#x1D57;</text>
+
+  <!-- arrows from outputs to loss -->
+  <path d="M213,209 Q740,209 760,138" fill="none" stroke="#ef9a9a" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M363,209 Q740,209 760,138" fill="none" stroke="#ef9a9a" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M513,209 Q740,209 760,138" fill="none" stroke="#ef9a9a" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="663" y1="209" x2="760" y2="148" stroke="#ef9a9a" stroke-width="1" marker-end="url(#arr)"/>
+
+  <!-- forward label -->
+  <text x="260" y="110" text-anchor="middle" font-size="10" fill="#4a4a6a" font-weight="600">W&#x2095;</text>
+  <text x="410" y="110" text-anchor="middle" font-size="10" fill="#4a4a6a" font-weight="600">W&#x2095;</text>
+  <text x="560" y="110" text-anchor="middle" font-size="10" fill="#4a4a6a" font-weight="600">W&#x2095;</text>
+
+  <!-- ===== SEPARATOR ===== -->
+  <line x1="30" y1="245" x2="870" y2="245" stroke="#ddd" stroke-width="1"/>
+  <text x="450" y="263" text-anchor="middle" font-size="11" font-weight="600" fill="#7c4dff">Backward pass (gradient flow) &#x2014; vanishing gradient</text>
+
+  <!-- ===== BACKWARD GRADIENT ARROWS (dashed purple, progressively thinner) ===== -->
+  <!-- h4 -> h3: thick -->
+  <line x1="595" y1="290" x2="530" y2="290" stroke="#7c4dff" stroke-width="2.8" stroke-dasharray="8,4" marker-end="url(#arr-purple-thick)"/>
+  <text x="562" y="284" text-anchor="middle" font-size="11" font-weight="600" fill="#7c4dff">&#xD7;0.9</text>
+
+  <!-- h3 -> h2: medium -->
+  <line x1="445" y1="290" x2="380" y2="290" stroke="#9e7cff" stroke-width="1.8" stroke-dasharray="7,4" marker-end="url(#arr-purple-med)"/>
+  <text x="412" y="284" text-anchor="middle" font-size="11" font-weight="600" fill="#9e7cff">&#xD7;0.81</text>
+
+  <!-- h2 -> h1: thin -->
+  <line x1="295" y1="290" x2="230" y2="290" stroke="#c4b0ff" stroke-width="1.0" stroke-dasharray="6,4" marker-end="url(#arr-purple-thin)"/>
+  <text x="262" y="284" text-anchor="middle" font-size="11" font-weight="600" fill="#c4b0ff">&#xD7;0.73</text>
+
+  <!-- hidden state labels below backward arrows -->
+  <text x="635" y="306" text-anchor="middle" font-size="10" fill="#7c4dff">h&#x2084;</text>
+  <text x="485" y="306" text-anchor="middle" font-size="10" fill="#9e7cff">h&#x2083;</text>
+  <text x="335" y="306" text-anchor="middle" font-size="10" fill="#c4b0ff">h&#x2082;</text>
+  <text x="185" y="306" text-anchor="middle" font-size="10" fill="#d5c4ff">h&#x2081;</text>
+
+  <!-- gradient dots at each hidden state position -->
+  <circle cx="635" cy="290" r="4" fill="#7c4dff"/>
+  <circle cx="485" cy="290" r="3.5" fill="#9e7cff"/>
+  <circle cx="335" cy="290" r="3" fill="#c4b0ff"/>
+  <circle cx="185" cy="290" r="2.5" fill="#d5c4ff"/>
+
+  <!-- annotation -->
+  <text x="450" y="332" text-anchor="middle" font-size="10.5" fill="#555" font-style="italic">Each step back multiplies the gradient by a similar factor: below 1, it vanishes exponentially</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 500" font-family="'Segoe UI', system-ui, -apple-system, sans-serif"><defs><marker id="a" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#455a64"/></marker><marker id="g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#2e7d32"/></marker><marker id="f" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#607d8b"/></marker></defs><rect width="790" height="500" rx="10" fill="#fafafa"/>
+<text x="395.0" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#2d2d44">Training the reward model on one pair</text>
+<text x="395.0" y="47" text-anchor="middle" font-size="11.5" fill="#666">Section 1.5. Two forward passes, one loss, and a gradient that reaches every weight.</text>
+<rect x="270" y="66" width="250" height="62" rx="7" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="395.0" y="85" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Loss = −log σ( r_w − r_l )</text>
+<text x="395.0" y="100" text-anchor="middle" font-size="11" fill="#37474f">−log σ(2.0 − 1.0) = 0.31</text>
+<rect x="125" y="168" width="140" height="44" rx="7" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="195.0" y="187" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">r_w = 2.0</text>
+<text x="195.0" y="202" text-anchor="middle" font-size="11" fill="#37474f">from the last position</text>
+<rect x="30" y="262" width="330" height="60" rx="7" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="195.0" y="281" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Reward model</text>
+<text x="195.0" y="296" text-anchor="middle" font-size="11" fill="#37474f">the same weights in both passes</text>
+<rect x="30" y="380" width="58" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="59.0" y="398.0" text-anchor="middle" font-size="11" fill="#263238">prompt</text>
+<path d="M54,380 L54,324" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="98" y="380" width="58" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="127.0" y="398.0" text-anchor="middle" font-size="11" fill="#263238">prompt</text>
+<path d="M122,380 L122,324" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="166" y="380" width="58" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="195.0" y="398.0" text-anchor="middle" font-size="11" fill="#263238">…</text>
+<path d="M190,380 L190,324" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="234" y="380" width="58" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="263.0" y="398.0" text-anchor="middle" font-size="11" fill="#263238">winner</text>
+<path d="M258,380 L258,324" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="302" y="380" width="58" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="331.0" y="398.0" text-anchor="middle" font-size="11" fill="#263238">winner</text>
+<path d="M326,380 L326,324" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M331,262 L331,228 L225,228 L225,214" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M335,128 L165,166" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#g)"/>
+<path d="M165,212 L165,240 L317,240 L317,260" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#g)"/>
+<path d="M343,322 L72,378" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#g)"/>
+<path d="M343,322 L140,378" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#g)"/>
+<path d="M343,322 L208,378" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#g)"/>
+<path d="M343,322 L276,378" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#g)"/>
+<path d="M343,322 L344,378" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#g)"/>
+<text x="195" y="428" text-anchor="middle" font-size="11" fill="#37474f">prompt, then winner</text>
+<rect x="525" y="168" width="140" height="44" rx="7" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="595.0" y="187" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">r_l = 1.0</text>
+<text x="595.0" y="202" text-anchor="middle" font-size="11" fill="#37474f">from the last position</text>
+<rect x="430" y="262" width="330" height="60" rx="7" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="595.0" y="281" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Reward model</text>
+<text x="595.0" y="296" text-anchor="middle" font-size="11" fill="#37474f">the same weights in both passes</text>
+<rect x="430" y="380" width="58" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="459.0" y="398.0" text-anchor="middle" font-size="11" fill="#263238">prompt</text>
+<path d="M454,380 L454,324" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="498" y="380" width="58" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="527.0" y="398.0" text-anchor="middle" font-size="11" fill="#263238">prompt</text>
+<path d="M522,380 L522,324" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="566" y="380" width="58" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="595.0" y="398.0" text-anchor="middle" font-size="11" fill="#263238">…</text>
+<path d="M590,380 L590,324" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="634" y="380" width="58" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="663.0" y="398.0" text-anchor="middle" font-size="11" fill="#263238">loser</text>
+<path d="M658,380 L658,324" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="702" y="380" width="58" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="731.0" y="398.0" text-anchor="middle" font-size="11" fill="#263238">loser</text>
+<path d="M726,380 L726,324" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M731,262 L731,228 L625,228 L625,214" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M455,128 L565,166" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#g)"/>
+<path d="M565,212 L565,240 L717,240 L717,260" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#g)"/>
+<path d="M743,322 L472,378" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#g)"/>
+<path d="M743,322 L540,378" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#g)"/>
+<path d="M743,322 L608,378" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#g)"/>
+<path d="M743,322 L676,378" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#g)"/>
+<path d="M743,322 L744,378" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#g)"/>
+<text x="595" y="428" text-anchor="middle" font-size="11" fill="#37474f">prompt, then loser</text>
+<text x="395" y="150" text-anchor="middle" font-size="10.5" fill="#2e7d32">the gradient starts here</text>
+<text x="395" y="288" text-anchor="middle" font-size="10.5" fill="#37474f" font-weight="700">one model,</text>
+<text x="395" y="303" text-anchor="middle" font-size="10.5" fill="#37474f" font-weight="700">drawn twice</text>
+<path d="M30,456 L70,456" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="78" y="460" text-anchor="start" font-size="11" fill="#37474f">forward pass</text>
+<path d="M190,456 L230,456" stroke="#2e7d32" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#g)"/>
+<text x="238" y="460" text-anchor="start" font-size="11" fill="#37474f">gradient, in the backward pass</text>
+<text x="30" y="482" text-anchor="start" font-size="11" fill="#37474f">The loss touches only the last position of each sequence. That position attended to every earlier one, so the gradient reaches them all.</text></svg>

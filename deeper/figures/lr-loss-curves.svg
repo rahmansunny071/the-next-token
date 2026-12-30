@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="700" height="420" viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="axArr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#333"/>
+    </marker>
+  </defs>
+
+  <rect width="700" height="420" fill="#fafafa" rx="8"/>
+
+  <text x="350" y="28" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="bold" fill="#222">Learning Rate Regimes: Three Loss Curve Signatures</text>
+
+  <!-- Axes -->
+  <line x1="80" y1="360" x2="640" y2="360" stroke="#333" stroke-width="1.5" marker-end="url(#axArr)"/>
+  <line x1="80" y1="360" x2="80" y2="50" stroke="#333" stroke-width="1.5"/>
+  <text x="370" y="400" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#444">Training steps</text>
+  <text x="30" y="210" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#444" transform="rotate(-90,30,210)">Loss</text>
+
+  <!-- Grid lines (subtle) -->
+  <line x1="80" y1="120" x2="630" y2="120" stroke="#eee" stroke-width="0.8"/>
+  <line x1="80" y1="200" x2="630" y2="200" stroke="#eee" stroke-width="0.8"/>
+  <line x1="80" y1="280" x2="630" y2="280" stroke="#eee" stroke-width="0.8"/>
+
+  <!-- Y-axis labels -->
+  <text x="72" y="84" text-anchor="end" font-family="system-ui,sans-serif" font-size="10" fill="#666">high</text>
+  <text x="72" y="364" text-anchor="end" font-family="system-ui,sans-serif" font-size="10" fill="#666">low</text>
+
+  <!-- Curve 1: LR too high — oscillates then diverges to NaN -->
+  <path d="M90,180 Q110,120 130,200 Q150,100 170,240 Q185,60 200,300 L210,80 L215,60"
+    fill="none" stroke="#c62828" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- NaN explosion -->
+  <text x="222" y="56" font-family="system-ui,sans-serif" font-size="16" fill="#c62828" font-weight="bold">NaN</text>
+  <line x1="215" y1="60" x2="225" y2="50" stroke="#c62828" stroke-width="2" stroke-dasharray="3,2"/>
+  <line x1="220" y1="60" x2="230" y2="45" stroke="#c62828" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+  <!-- Label: LR too high -->
+  <rect x="90" y="72" width="100" height="36" rx="4" fill="#ffebee" stroke="#c62828" stroke-width="0.8"/>
+  <text x="140" y="88" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#c62828" font-weight="bold">η = 10×</text>
+  <text x="140" y="104" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#c62828">spikes → NaN</text>
+
+  <!-- Curve 2: LR just right — smooth convergence -->
+  <path d="M90,180 Q140,160 190,135 Q260,110 330,95 Q400,85 470,82 Q540,80 610,79"
+    fill="none" stroke="#2e7d32" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Label: LR just right -->
+  <rect x="500" y="56" width="110" height="36" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="0.8"/>
+  <text x="555" y="72" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#2e7d32" font-weight="bold">η = 1×</text>
+  <text x="555" y="88" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#2e7d32">smooth convergence</text>
+
+  <!-- Curve 3: LR too low — barely decreasing, linear crawl -->
+  <path d="M90,180 Q200,175 310,170 Q420,165 530,160 Q580,158 630,156"
+    fill="none" stroke="#1565c0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Label: LR too low -->
+  <rect x="500" y="128" width="130" height="36" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="0.8"/>
+  <text x="565" y="144" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#1565c0" font-weight="bold">η = 0.01×</text>
+  <text x="565" y="160" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#1565c0">linear crawl, never plateaus</text>
+
+  <!-- Diagnostic callouts -->
+  <rect x="90" y="370" width="540" height="42" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="0.8"/>
+  <text x="360" y="386" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#e65100" font-weight="bold">Diagnostic rule of thumb:</text>
+  <text x="360" y="404" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#e65100">loss.item() not decreasing in first 100 steps → try η × 10 · grad_norm unbounded → clip at 1.0</text>
+
+  <!-- Starting point marker -->
+  <circle cx="90" cy="180" r="4" fill="#555"/>
+  <text x="95" y="198" font-family="system-ui,sans-serif" font-size="9" fill="#555">initial loss (≈ log K)</text>
+</svg>

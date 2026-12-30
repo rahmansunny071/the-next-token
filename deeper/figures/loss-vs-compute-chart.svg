@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+<defs><marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#7c4dff"/></marker><marker id="b" markerWidth="8" markerHeight="6" refX="0" refY="3" orient="auto"><path d="M8,0 L0,3 L8,6" fill="#7c4dff"/></marker></defs>
+<rect width="900" height="440" rx="12" fill="#fafafa"/>
+<text x="450.0" y="32" text-anchor="middle" font-size="17" font-weight="700" fill="#2d2d44">Reading a loss-against-compute chart</text>
+<line x1="125.1" y1="80" x2="125.1" y2="340" stroke="#e0e0e8" stroke-width="1"/>
+<text x="125.1" y="358.0" text-anchor="middle" font-size="11" font-weight="400" fill="#4a4a6a" >0.01×</text>
+<line x1="283.1" y1="80" x2="283.1" y2="340" stroke="#e0e0e8" stroke-width="1"/>
+<text x="283.1" y="358.0" text-anchor="middle" font-size="11" font-weight="400" fill="#4a4a6a" >0.1×</text>
+<line x1="441.1" y1="80" x2="441.1" y2="340" stroke="#e0e0e8" stroke-width="1"/>
+<text x="441.1" y="358.0" text-anchor="middle" font-size="11" font-weight="400" fill="#4a4a6a" >1×</text>
+<line x1="599.1" y1="80" x2="599.1" y2="340" stroke="#e0e0e8" stroke-width="1"/>
+<text x="599.1" y="358.0" text-anchor="middle" font-size="11" font-weight="400" fill="#4a4a6a" >10×</text>
+<line x1="757.1" y1="80" x2="757.1" y2="340" stroke="#e0e0e8" stroke-width="1"/>
+<text x="757.1" y="358.0" text-anchor="middle" font-size="11" font-weight="400" fill="#4a4a6a" >100×</text>
+<line x1="90" y1="303.9" x2="820" y2="303.9" stroke="#e0e0e8" stroke-width="1"/>
+<text x="82.0" y="307.9" text-anchor="end" font-size="11" font-weight="400" fill="#4a4a6a" >0.45</text>
+<line x1="90" y1="267.8" x2="820" y2="267.8" stroke="#e0e0e8" stroke-width="1"/>
+<text x="82.0" y="271.8" text-anchor="end" font-size="11" font-weight="400" fill="#4a4a6a" >0.50</text>
+<line x1="90" y1="231.7" x2="820" y2="231.7" stroke="#e0e0e8" stroke-width="1"/>
+<text x="82.0" y="235.7" text-anchor="end" font-size="11" font-weight="400" fill="#4a4a6a" >0.55</text>
+<line x1="90" y1="195.6" x2="820" y2="195.6" stroke="#e0e0e8" stroke-width="1"/>
+<text x="82.0" y="199.6" text-anchor="end" font-size="11" font-weight="400" fill="#4a4a6a" >0.60</text>
+<line x1="90" y1="159.4" x2="820" y2="159.4" stroke="#e0e0e8" stroke-width="1"/>
+<text x="82.0" y="163.4" text-anchor="end" font-size="11" font-weight="400" fill="#4a4a6a" >0.65</text>
+<line x1="90" y1="123.3" x2="820" y2="123.3" stroke="#e0e0e8" stroke-width="1"/>
+<text x="82.0" y="127.3" text-anchor="end" font-size="11" font-weight="400" fill="#4a4a6a" >0.70</text>
+<line x1="90" y1="87.2" x2="820" y2="87.2" stroke="#e0e0e8" stroke-width="1"/>
+<text x="82.0" y="91.2" text-anchor="end" font-size="11" font-weight="400" fill="#4a4a6a" >0.75</text>
+<line x1="90" y1="340" x2="820" y2="340" stroke="#4a4a6a" stroke-width="1.3"/>
+<line x1="90" y1="80" x2="90" y2="340" stroke="#4a4a6a" stroke-width="1.3"/>
+<text x="455.0" y="380.0" text-anchor="middle" font-size="12" font-weight="600" fill="#2d2d44" >Pretraining compute, relative to model P (log scale)</text>
+<text x="28.0" y="210.0" text-anchor="middle" font-size="12" font-weight="600" fill="#2d2d44" transform="rotate(-90 28 210.0)">Loss in bits per byte  (lower is better)</text>
+<polyline points="172.6,106.5 176.0,109.9 179.3,113.2 182.7,116.5 186.0,119.8 189.4,123.0 192.8,126.1 196.1,129.3 199.5,132.3 202.8,135.3 206.2,138.3 209.5,141.3 212.9,144.2 216.2,147.0 219.6,149.8 223.0,152.6 226.3,155.3 229.7,158.0 233.0,160.7 236.4,163.3 239.7,165.8 243.1,168.4 246.5,170.9 249.8,173.3 253.2,175.8 256.5,178.2 259.9,180.5 263.2,182.8 266.6,185.1 269.9,187.4 273.3,189.6 276.7,191.8 280.0,194.0 283.4,196.1 286.7,198.2 290.1,200.2 293.4,202.3 296.8,204.3 300.1,206.3 303.5,208.2 306.9,210.1 310.2,212.0 313.6,213.9 316.9,215.7 320.3,217.5 323.6,219.3 327.0,221.1 330.3,222.8 333.7,224.5 337.1,226.2 340.4,227.8 343.8,229.5 347.1,231.1 350.5,232.7 353.8,234.2 357.2,235.8 360.5,237.3 363.9,238.8 367.3,240.3 370.6,241.7 374.0,243.2 377.3,244.6 380.7,246.0 384.0,247.3 387.4,248.7 390.8,250.0 394.1,251.3 397.5,252.6 400.8,253.9 404.2,255.1 407.5,256.4 410.9,257.6 414.2,258.8 417.6,260.0 421.0,261.1 424.3,262.3 427.7,263.4 431.0,264.5 434.4,265.6 437.7,266.7 441.1,267.8" fill="none" stroke="#303f9f" stroke-width="2.2"/>
+<text x="211.0" y="130.6" text-anchor="start" font-size="11" font-weight="600" fill="#303f9f" >P during training:</text>
+<text x="211.0" y="144.6" text-anchor="start" font-size="11" font-weight="400" fill="#303f9f" >its loss at each checkpoint</text>
+<polyline points="441.1,267.8 599.1,267.8 599.1,289.4 709.6,289.4 709.6,311.1 804.7,311.1" fill="none" stroke="#7c4dff" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="520.9" y="284.8" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7c4dff" >Pareto frontier</text>
+<circle cx="488.7" cy="224.4" r="6" fill="#90a4ae" stroke="#fff" stroke-width="1.5"/>
+<text x="498.7" y="228.4" text-anchor="start" font-size="12" font-weight="600" fill="#2d2d44" >C</text>
+<circle cx="564.0" cy="246.1" r="6" fill="#90a4ae" stroke="#fff" stroke-width="1.5"/>
+<text x="574.0" y="250.1" text-anchor="start" font-size="12" font-weight="600" fill="#2d2d44" >D</text>
+<circle cx="536.2" cy="195.6" r="6" fill="#90a4ae" stroke="#fff" stroke-width="1.5"/>
+<text x="546.2" y="199.6" text-anchor="start" font-size="12" font-weight="600" fill="#2d2d44" >I</text>
+<circle cx="599.1" cy="289.4" r="6" fill="#7c4dff" stroke="#fff" stroke-width="1.5"/>
+<text x="589.1" y="306.4" text-anchor="end" font-size="12" font-weight="600" fill="#2d2d44" >E</text>
+<circle cx="646.7" cy="275.0" r="6" fill="#90a4ae" stroke="#fff" stroke-width="1.5"/>
+<text x="656.7" y="279.0" text-anchor="start" font-size="12" font-weight="600" fill="#2d2d44" >F</text>
+<circle cx="709.6" cy="311.1" r="6" fill="#7c4dff" stroke="#fff" stroke-width="1.5"/>
+<text x="699.6" y="328.1" text-anchor="end" font-size="12" font-weight="600" fill="#2d2d44" >G</text>
+<circle cx="741.8" cy="296.7" r="6" fill="#90a4ae" stroke="#fff" stroke-width="1.5"/>
+<text x="751.8" y="300.7" text-anchor="start" font-size="12" font-weight="600" fill="#2d2d44" >H</text>
+<circle cx="441.1" cy="267.8" r="8" fill="#303f9f" stroke="#fff" stroke-width="2"/>
+<text x="429.1" y="287.8" text-anchor="end" font-size="12" font-weight="700" fill="#303f9f" >P  (1×, 0.50)</text>
+<rect x="441.1" y="80" width="378.9" height="187.8" fill="#fce4ec" opacity="0.35"/>
+<text x="622.2" y="98.0" text-anchor="middle" font-size="11" font-weight="600" fill="#c2185b" >more compute than P and a worse loss:</text>
+<text x="622.2" y="113.0" text-anchor="middle" font-size="11" font-weight="400" fill="#c2185b" >P beats every model in this region</text>
+<line x1="235.5" y1="267.8" x2="137.6" y2="311.1" stroke="#7c4dff" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="241.5" y="271.4" text-anchor="start" font-size="11.5" font-weight="600" fill="#7c4dff" >better: lower and cheaper</text>
+<text x="450.0" y="425.0" text-anchor="middle" font-size="11" font-weight="400" fill="#4a4a6a" >Each dot is a finished model. Purple dots are on the frontier: no other model is both lower and further left. Illustrative.</text>
+</svg>

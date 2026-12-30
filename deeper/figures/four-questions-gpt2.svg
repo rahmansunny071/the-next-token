@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 640" font-family="'Segoe UI', system-ui, -apple-system, sans-serif"><defs><marker id="a" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#455a64"/></marker><marker id="g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#2e7d32"/></marker><marker id="f" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#607d8b"/></marker></defs><rect width="790" height="640" rx="10" fill="#fafafa"/>
+<text x="395.0" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#2d2d44">Four questions, in this order, before running anything</text>
+<text x="395.0" y="47" text-anchor="middle" font-size="11.5" fill="#666">GPT-2 small on the reference accelerator (80 GB, 400 TFLOP/s, 3 TB/s). 32 requests, each with 1,024 tokens.</text>
+<rect x="20" y="64" width="750" height="116" rx="8" fill="#ffffff" stroke="#b0bec5" stroke-width="1.3"/>
+<text x="36" y="87" text-anchor="start" font-size="13" fill="#2d2d44" font-weight="700">1. Does it fit?</text>
+<text x="270" y="87" text-anchor="start" font-size="12" fill="#1565c0" font-weight="700">memory needed ≤ memory there is</text>
+<text x="756" y="87" text-anchor="end" font-size="10.5" fill="#607d8b">Memory space</text>
+<path d="M395,181 L395,203" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="405" y="196" text-anchor="start" font-size="10.5" fill="#37474f">yes: go on</text>
+<rect x="20" y="204" width="750" height="116" rx="8" fill="#ffffff" stroke="#b0bec5" stroke-width="1.3"/>
+<text x="36" y="227" text-anchor="start" font-size="13" fill="#2d2d44" font-weight="700">2. How long before it starts?</text>
+<text x="270" y="227" text-anchor="start" font-size="12" fill="#1565c0" font-weight="700">TTFT = FLOPs for the prompt ÷ compute achieved</text>
+<text x="756" y="227" text-anchor="end" font-size="10.5" fill="#607d8b">Compute</text>
+<path d="M395,321 L395,343" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="405" y="336" text-anchor="start" font-size="10.5" fill="#37474f">then the answer starts</text>
+<rect x="20" y="344" width="750" height="116" rx="8" fill="#ffffff" stroke="#b0bec5" stroke-width="1.3"/>
+<text x="36" y="367" text-anchor="start" font-size="13" fill="#2d2d44" font-weight="700">3. How fast does it flow?</text>
+<text x="270" y="367" text-anchor="start" font-size="12" fill="#1565c0" font-weight="700">TPOT = bytes per step ÷ bandwidth</text>
+<text x="756" y="367" text-anchor="end" font-size="10.5" fill="#607d8b">Memory bandwidth</text>
+<path d="M395,461 L395,483" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="405" y="476" text-anchor="start" font-size="10.5" fill="#37474f">time per step</text>
+<rect x="20" y="484" width="750" height="116" rx="8" fill="#ffffff" stroke="#b0bec5" stroke-width="1.3"/>
+<text x="36" y="507" text-anchor="start" font-size="13" fill="#2d2d44" font-weight="700">4. How much can it serve?</text>
+<text x="270" y="507" text-anchor="start" font-size="12" fill="#1565c0" font-weight="700">throughput = batch ÷ time per step</text>
+<text x="756" y="507" text-anchor="end" font-size="10.5" fill="#607d8b">The batch</text>
+<rect x="36.0" y="102" width="2.2" height="28" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1.2"/>
+<rect x="38.2" y="102" width="10.9" height="28" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<rect x="49.1" y="102" width="90.0" height="28" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<text x="94.1" y="120.0" text-anchor="middle" font-size="10" fill="#37474f">overhead 10</text>
+<rect x="139.1" y="102" width="616.9" height="28" rx="2" fill="#ffffff" stroke="#9e9e9e" stroke-width="1.2"/>
+<text x="447.6" y="120.0" text-anchor="middle" font-size="10" fill="#37474f">free: 68.5 GB</text>
+<text x="36" y="148" text-anchor="start" font-size="11" fill="#37474f">the two thin strips on the left: weights 0.25 GB, and cache = 32 requests × 1,024 tokens × 36,864 bytes = 1.21 GB</text>
+<text x="36" y="166" text-anchor="start" font-size="11" fill="#37474f" font-weight="700">0.25 + 1.21 + 10 = 11.5 GB of 80 GB. It fits.</text>
+<rect x="36.0" y="242" width="200.0" height="28" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<text x="136.0" y="260.0" text-anchor="middle" font-size="10.5" fill="#37474f">1,024 prompt tokens × 2N</text>
+<path d="M238,256 L268,256" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="270.0" y="242" width="230.0" height="28" rx="2" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.2"/>
+<text x="385.0" y="260.0" text-anchor="middle" font-size="10.5" fill="#37474f">200 TFLOP/s: half of the peak</text>
+<path d="M502,256 L532,256" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="534.0" y="242" width="222.0" height="28" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="645.0" y="260.0" text-anchor="middle" font-size="10.5" fill="#37474f">first token after 1.3 ms</text>
+<text x="36" y="288" text-anchor="start" font-size="11" fill="#37474f">FLOPs = 2 × 124 million × 1,024 = 0.25 trillion</text>
+<text x="36" y="306" text-anchor="start" font-size="11" fill="#37474f" font-weight="700">0.25 trillion ÷ 200 trillion per second = 1.3 ms, for one prompt with no queue.</text>
+<rect x="36.0" y="382" width="34.0" height="28" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1.2"/>
+<text x="53.0" y="400.0" text-anchor="middle" font-size="10.5" fill="#37474f">0.25</text>
+<rect x="70.0" y="382" width="166.0" height="28" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="153.0" y="400.0" text-anchor="middle" font-size="10.5" fill="#37474f">cache 1.21 GB</text>
+<path d="M238,396 L268,396" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="270.0" y="382" width="230.0" height="28" rx="2" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.2"/>
+<text x="385.0" y="400.0" text-anchor="middle" font-size="10.5" fill="#37474f">3 TB/s</text>
+<path d="M502,396 L532,396" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="534.0" y="382" width="55.5" height="28" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="561.8" y="400.0" text-anchor="middle" font-size="10" fill="#37474f">0.49 ms</text>
+<rect x="589.5" y="382" width="55.5" height="28" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="617.2" y="400.0" text-anchor="middle" font-size="10" fill="#37474f">0.49 ms</text>
+<rect x="645.0" y="382" width="55.5" height="28" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="672.8" y="400.0" text-anchor="middle" font-size="10" fill="#37474f">0.49 ms</text>
+<rect x="700.5" y="382" width="55.5" height="28" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="728.2" y="400.0" text-anchor="middle" font-size="10" fill="#37474f">0.49 ms</text>
+<text x="36" y="428" text-anchor="start" font-size="11" fill="#37474f">bytes per step = 0.25 + 1.21 = 1.46 GB</text>
+<text x="36" y="446" text-anchor="start" font-size="11" fill="#37474f" font-weight="700">1.46 GB ÷ 3 TB/s = 0.49 ms per step, so each user gets a token every 0.49 ms.</text>
+<rect x="36.0" y="522" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="48.5" y="522" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="61.0" y="522" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="73.5" y="522" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="86.0" y="522" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="98.5" y="522" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="111.0" y="522" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="123.5" y="522" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="136.0" y="522" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="148.5" y="522" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="161.0" y="522" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="173.5" y="522" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="186.0" y="522" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="198.5" y="522" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="211.0" y="522" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="223.5" y="522" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="36.0" y="537" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="48.5" y="537" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="61.0" y="537" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="73.5" y="537" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="86.0" y="537" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="98.5" y="537" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="111.0" y="537" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="123.5" y="537" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="136.0" y="537" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="148.5" y="537" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="161.0" y="537" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="173.5" y="537" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="186.0" y="537" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="198.5" y="537" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="211.0" y="537" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<rect x="223.5" y="537" width="10.0" height="12" rx="2" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.2"/>
+<path d="M238,536 L268,536" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="270.0" y="522" width="230.0" height="28" rx="2" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.2"/>
+<text x="385.0" y="540.0" text-anchor="middle" font-size="10.5" fill="#37474f">one step, 0.49 ms</text>
+<path d="M502,536 L532,536" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="534.0" y="522" width="222.0" height="28" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="645.0" y="540.0" text-anchor="middle" font-size="10.5" fill="#37474f">65,900 tokens per second</text>
+<text x="36" y="568" text-anchor="start" font-size="11" fill="#37474f">32 requests, one token each per step</text>
+<text x="36" y="586" text-anchor="start" font-size="11" fill="#37474f" font-weight="700">32 ÷ 0.49 ms = 65,900 tokens/s. Then check the target: is a TPOT of 0.49 ms fast enough?</text>
+<text x="20" y="624" text-anchor="start" font-size="11.5" fill="#37474f">If the answer to 4 is too low, raise the batch and go back to 1: more requests need more cache, and every step gets slower.</text></svg>

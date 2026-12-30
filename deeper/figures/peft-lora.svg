@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 420" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#4a4a6a"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#1565c0"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#e65100"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fafafa"/>
+      <stop offset="100%" stop-color="#f0f0f5"/>
+    </linearGradient>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="440" height="420" rx="10" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="220" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2d44">LoRA (Low-Rank Adaptation)</text>
+  <text x="220" y="46" text-anchor="middle" font-size="10" fill="#888">~0.2–0.5% trainable params — zero inference overhead after merge</text>
+
+  <!-- Input x -->
+  <rect x="160" y="62" width="120" height="26" rx="5" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="220" y="80" text-anchor="middle" font-size="11" font-weight="600" fill="#1565c0">Input  x  [d]</text>
+
+  <!-- Split arrows -->
+  <line x1="180" y1="88" x2="130" y2="118" stroke="#4a4a6a" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="260" y1="88" x2="330" y2="118" stroke="#e65100" stroke-width="1.4" marker-end="url(#arrow-orange)"/>
+
+  <!-- Frozen W0 path (left) -->
+  <rect x="60" y="120" width="140" height="50" rx="6" fill="#eceff1" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="5,3" filter="url(#shadow)"/>
+  <text x="130" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#546e7a">W₀</text>
+  <text x="130" y="158" text-anchor="middle" font-size="9" fill="#78909c">[d × k] — FROZEN</text>
+  <text x="130" y="164" text-anchor="middle" font-size="7" fill="#90a4ae">16.8M params</text>
+
+  <!-- LoRA path (right) -->
+  <rect x="265" y="120" width="130" height="170" rx="7" fill="#fff3e0" stroke="#ff9800" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="330" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#e65100">LoRA Branch</text>
+  <text x="330" y="152" text-anchor="middle" font-size="8" fill="#f57c00">TRAINABLE</text>
+
+  <!-- Matrix A -->
+  <rect x="283" y="162" width="94" height="40" rx="4" fill="#ffcc80" stroke="#ff9800" stroke-width="1"/>
+  <text x="330" y="180" text-anchor="middle" font-size="10" font-weight="600" fill="#e65100">A</text>
+  <text x="330" y="194" text-anchor="middle" font-size="8" fill="#f57c00">[r × k]</text>
+
+  <!-- Arrow A to B -->
+  <line x1="330" y1="202" x2="330" y2="220" stroke="#e65100" stroke-width="1.2" marker-end="url(#arrow-orange)"/>
+
+  <!-- Matrix B -->
+  <rect x="283" y="222" width="94" height="40" rx="4" fill="#ffcc80" stroke="#ff9800" stroke-width="1"/>
+  <text x="330" y="240" text-anchor="middle" font-size="10" font-weight="600" fill="#e65100">B</text>
+  <text x="330" y="254" text-anchor="middle" font-size="8" fill="#f57c00">[d × r]</text>
+
+  <!-- Init labels -->
+  <text x="393" y="182" font-size="8" fill="#888">Gaussian init</text>
+  <text x="393" y="242" font-size="8" fill="#888">Zero init</text>
+
+  <!-- Rank annotation -->
+  <text x="330" y="280" text-anchor="middle" font-size="9" fill="#e65100" font-weight="600">r = 16 → 131K params</text>
+  <text x="330" y="292" text-anchor="middle" font-size="8" fill="#f57c00">128× fewer than W₀</text>
+
+  <!-- Arrows converging to sum -->
+  <line x1="130" y1="170" x2="130" y2="320" stroke="#4a4a6a" stroke-width="1.2"/>
+  <line x1="130" y1="320" x2="195" y2="340" stroke="#4a4a6a" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="330" y1="295" x2="330" y2="320" stroke="#e65100" stroke-width="1.2"/>
+  <line x1="330" y1="320" x2="245" y2="340" stroke="#e65100" stroke-width="1.2" marker-end="url(#arrow-orange)"/>
+
+  <!-- Sum circle -->
+  <circle cx="220" cy="345" r="14" fill="#fff" stroke="#4a4a6a" stroke-width="1.5"/>
+  <text x="220" y="350" text-anchor="middle" font-size="14" font-weight="700" fill="#4a4a6a">+</text>
+
+  <!-- Arrow to output -->
+  <line x1="220" y1="359" x2="220" y2="380" stroke="#4a4a6a" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Output -->
+  <rect x="145" y="382" width="150" height="26" rx="5" fill="#e8eaf6" stroke="#5c6bc0" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="220" y="399" text-anchor="middle" font-size="10" font-weight="600" fill="#283593">h = W₀x + BAx</text>
+
+  <!-- Formula -->
+  <text x="220" y="418" text-anchor="middle" font-size="9" fill="#666" font-style="italic">Merge at inference: W' = W₀ + BA → zero overhead</text>
+
+  <!-- Legend -->
+  <rect x="15" y="400" width="10" height="10" rx="2" fill="#eceff1" stroke="#90a4ae" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <text x="29" y="409" font-size="8" fill="#666">Frozen</text>
+  <rect x="75" y="400" width="10" height="10" rx="2" fill="#ffcc80" stroke="#ff9800" stroke-width="0.8"/>
+  <text x="89" y="409" font-size="8" fill="#666">Trainable (LoRA)</text>
+</svg>

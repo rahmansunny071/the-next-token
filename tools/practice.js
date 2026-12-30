@@ -141,4 +141,27 @@ module.exports = {
     if (heard.length !== want.length * 2 + 1) return heard.length - 1 + ' lines heard in place of ' + want.length * 2;
     for (const [q, a] of want) { const i = heard.indexOf(flat(q)); if (i < 0 || heard[i + 1] !== flat(a)) return 'not asked, or without its answer: ' + q; }
   },
+  // "Dive deeper" opens the part a topic is told from, holds the story, follows a link and comes back, and lets the story go on.
+  // Then every part of every chapter is opened: its figures are there, and nothing but a wide table or formula is wider than the panel.
+  'attention/2': async page => {
+    await page.waitForFunction(() => !document.querySelector('#deeperBtn').hidden); await page.evaluate(() => { window.PLAY_FAST = false; document.querySelector('#deeperBtn').click(); });
+    await page.waitForSelector('#deeper.show h2');
+    const now = () => page.evaluate(() => ({ title: document.querySelector('#deeper h2').textContent, paused: document.body.classList.contains('paused'), open: document.querySelector('#deeper').classList.contains('show') }));
+    const one = await now(); if (one.title !== 'The mechanism, as a soft lookup' || !one.paused) return 'Dive deeper opens "' + one.title + '", and the story ' + (one.paused ? 'waits' : 'goes on');
+    if (await page.evaluate(() => !!document.querySelector('#deeper article details[open]'))) return 'the math is open at first';
+    await page.evaluate(() => PLAY.deeper.show('ch02_transformer#masks')); await page.evaluate(() => document.querySelector('#deeper .back').click()); await new Promise(r => setTimeout(r, 100)); if ((await now()).title !== one.title) return 'Back does not go back';
+    await page.evaluate(() => document.querySelector('#deeper .close').click()); const end = await now(); if (end.open || end.paused) return 'the story does not go on after Close';
+    return page.evaluate(async () => {
+      PLAY.setPaused(true); const box = document.querySelector('#deeper'), bad = [], files = [...new Set(Object.values(PLAY.deeper.map).flat().map(t => t.split('#')[0]))];
+      for (const f of files) {
+        await PLAY.deeper.show(f);
+        for (const id of PLAY.deeper.parts(f)) {
+          await PLAY.deeper.show(f + '#' + id); box.querySelectorAll('article details').forEach(d => (d.open = true));
+          for (const i of box.querySelectorAll('img')) { i.loading = 'eager'; await i.decode().catch(() => bad.push('no figure ' + i.src)); }
+          if (box.scrollWidth > box.clientWidth + 1) bad.push('too wide: ' + f + '#' + id);
+        }
+      }
+      return bad.join(' | ');
+    });
+  },
 };

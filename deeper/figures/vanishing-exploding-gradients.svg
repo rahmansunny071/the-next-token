@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="720" height="420" viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="vanishBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7e57c2"/>
+      <stop offset="100%" stop-color="#b39ddb"/>
+    </linearGradient>
+    <linearGradient id="explodeBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e53935"/>
+      <stop offset="100%" stop-color="#ef9a9a"/>
+    </linearGradient>
+    <marker id="sigArr" markerWidth="8" markerHeight="6" refX="0" refY="3" orient="auto">
+      <path d="M8,0 L0,3 L8,6" fill="#666"/>
+    </marker>
+  </defs>
+
+  <rect width="720" height="420" fill="#fafafa" rx="8"/>
+
+  <text x="360" y="28" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="bold" fill="#222">Vanishing vs Exploding Gradients Through Layers</text>
+
+  <!-- Backprop direction arrow -->
+  <line x1="640" y1="48" x2="80" y2="48" stroke="#666" stroke-width="1.2" marker-end="url(#sigArr)"/>
+  <text x="360" y="44" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#666">← gradient flows backward (backpropagation)</text>
+
+  <!-- ===== TOP: VANISHING ===== -->
+  <text x="80" y="82" font-family="system-ui,sans-serif" font-size="13" font-weight="bold" fill="#5e35b1">Vanishing: ∂L/∂w shrinks each layer (derivatives &lt; 1)</text>
+
+  <!-- Layer labels -->
+  <text x="120" y="218" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#555">Layer 1</text>
+  <text x="210" y="218" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#555">Layer 2</text>
+  <text x="300" y="218" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#555">Layer 3</text>
+  <text x="390" y="218" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#555">Layer 4</text>
+  <text x="480" y="218" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#555">Layer 5</text>
+  <text x="570" y="218" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#555">Output</text>
+
+  <!-- Vanishing gradient bars (shrink from right to left) -->
+  <rect x="100" y="194" width="40" height="8" rx="2" fill="url(#vanishBar)" opacity="0.3"/>
+  <rect x="190" y="188" width="40" height="14" rx="2" fill="url(#vanishBar)" opacity="0.4"/>
+  <rect x="280" y="178" width="40" height="24" rx="2" fill="url(#vanishBar)" opacity="0.55"/>
+  <rect x="370" y="160" width="40" height="42" rx="2" fill="url(#vanishBar)" opacity="0.7"/>
+  <rect x="460" y="132" width="40" height="70" rx="2" fill="url(#vanishBar)" opacity="0.85"/>
+  <rect x="550" y="100" width="40" height="102" rx="2" fill="url(#vanishBar)"/>
+
+  <!-- Magnitude labels -->
+  <text x="120" y="190" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#5e35b1">≈0</text>
+  <text x="570" y="96" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#5e35b1">1.0</text>
+
+  <!-- Annotation -->
+  <text x="300" y="100" font-family="system-ui,sans-serif" font-size="10" fill="#5e35b1" font-style="italic">Early layers barely learn — signal dies</text>
+
+  <!-- Multiply signs between bars -->
+  <text x="165" y="200" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#999">×</text>
+  <text x="255" y="200" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#999">×</text>
+  <text x="345" y="200" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#999">×</text>
+  <text x="435" y="200" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#999">×</text>
+  <text x="525" y="200" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#999">×</text>
+
+  <!-- Separator -->
+  <line x1="60" y1="240" x2="680" y2="240" stroke="#ddd" stroke-width="1"/>
+
+  <!-- ===== BOTTOM: EXPLODING ===== -->
+  <text x="80" y="270" font-family="system-ui,sans-serif" font-size="13" font-weight="bold" fill="#c62828">Exploding: ∂L/∂w grows each layer (derivatives &gt; 1)</text>
+
+  <!-- Layer labels -->
+  <text x="120" y="398" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#555">Layer 1</text>
+  <text x="210" y="398" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#555">Layer 2</text>
+  <text x="300" y="398" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#555">Layer 3</text>
+  <text x="390" y="398" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#555">Layer 4</text>
+  <text x="480" y="398" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#555">Layer 5</text>
+  <text x="570" y="398" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#555">Output</text>
+
+  <!-- Exploding gradient bars (grow from right to left) -->
+  <rect x="100" y="288" width="40" height="96" rx="2" fill="url(#explodeBar)"/>
+  <rect x="190" y="308" width="40" height="76" rx="2" fill="url(#explodeBar)" opacity="0.85"/>
+  <rect x="280" y="326" width="40" height="58" rx="2" fill="url(#explodeBar)" opacity="0.7"/>
+  <rect x="370" y="342" width="40" height="42" rx="2" fill="url(#explodeBar)" opacity="0.55"/>
+  <rect x="460" y="356" width="40" height="28" rx="2" fill="url(#explodeBar)" opacity="0.4"/>
+  <rect x="550" y="370" width="40" height="14" rx="2" fill="url(#explodeBar)" opacity="0.3"/>
+
+  <!-- Magnitude labels -->
+  <text x="120" y="284" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#c62828">∞</text>
+  <text x="570" y="366" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#c62828">1.0</text>
+
+  <!-- Annotation -->
+  <text x="300" y="296" font-family="system-ui,sans-serif" font-size="10" fill="#c62828" font-style="italic">Early layers get destructive updates — NaN</text>
+
+  <!-- Multiply signs between bars -->
+  <text x="165" y="380" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#999">×</text>
+  <text x="255" y="380" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#999">×</text>
+  <text x="345" y="380" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#999">×</text>
+  <text x="435" y="380" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#999">×</text>
+  <text x="525" y="380" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#999">×</text>
+
+  <!-- Fixes box -->
+  <rect x="620" y="280" width="90" height="95" rx="4" fill="#e8f5e9" stroke="#43a047" stroke-width="0.8"/>
+  <text x="665" y="296" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="bold" fill="#2e7d32">Fixes</text>
+  <text x="665" y="314" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#2e7d32">Residual conn.</text>
+  <text x="665" y="330" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#2e7d32">ReLU family</text>
+  <text x="665" y="346" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#2e7d32">He / Xavier init</text>
+  <text x="665" y="362" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#2e7d32">Grad clipping</text>
+</svg>

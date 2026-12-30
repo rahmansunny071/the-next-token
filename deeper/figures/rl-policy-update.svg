@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 520" font-family="'Segoe UI', system-ui, -apple-system, sans-serif"><defs><marker id="a" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#455a64"/></marker><marker id="g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#2e7d32"/></marker><marker id="f" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#607d8b"/></marker></defs><rect width="790" height="520" rx="10" fill="#fafafa"/>
+<text x="395.0" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#2d2d44">How one response updates the policy</text>
+<text x="395.0" y="47" text-anchor="middle" font-size="11.5" fill="#666">Sections 2.3 and 2.4. The policy is run twice on the same text. Only the second run carries a gradient.</text>
+<text x="200" y="74" text-anchor="middle" font-size="12" fill="#37474f" font-weight="700">1. Write: tokens are picked, no gradient is kept</text>
+<text x="590" y="74" text-anchor="middle" font-size="12" fill="#37474f" font-weight="700">2. Read back: one forward pass, with a gradient</text>
+<rect x="30" y="88" width="340" height="44" rx="7" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="200.0" y="107" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Prompt</text>
+<text x="200.0" y="122" text-anchor="middle" font-size="11" fill="#37474f">What stops two threads writing at once?</text>
+<path d="M200,132 L200,150" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="30" y="152" width="340" height="58" rx="7" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="200.0" y="171" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Policy</text>
+<text x="200.0" y="185" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1565c0">trained</text>
+<text x="200.0" y="200" text-anchor="middle" font-size="11" fill="#37474f">picks one token at a time</text>
+<path d="M200,210 L200,228" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="30" y="230" width="340" height="44" rx="7" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="200.0" y="249" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Response</text>
+<text x="200.0" y="264" text-anchor="middle" font-size="11" fill="#37474f">Use · a · mutex</text>
+<path d="M200,274 L200,292" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="30" y="294" width="340" height="58" rx="7" fill="#eceff1" stroke="#607d8b" stroke-width="1.5"/>
+<text x="200.0" y="313" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Reward model</text>
+<text x="200.0" y="327" text-anchor="middle" font-size="10.5" font-style="italic" fill="#607d8b">frozen</text>
+<text x="200.0" y="342" text-anchor="middle" font-size="11" fill="#37474f">reads the prompt and the response</text>
+<path d="M200,352 L200,370" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="30" y="372" width="340" height="62" rx="7" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="200.0" y="391" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Reward 7, where the usual is 5.3</text>
+<text x="200.0" y="406" text-anchor="middle" font-size="11" fill="#37474f">advantage = 7 − 5.3 = +1.7</text>
+<rect x="420" y="440" width="76" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="458.0" y="458.0" text-anchor="middle" font-size="11" fill="#263238">prompt</text>
+<path d="M458,440 L458,412" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="506" y="440" width="76" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="544.0" y="458.0" text-anchor="middle" font-size="11" fill="#263238">Use</text>
+<path d="M544,440 L544,412" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="592" y="440" width="76" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="630.0" y="458.0" text-anchor="middle" font-size="11" fill="#263238">a</text>
+<path d="M630,440 L630,412" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="678" y="440" width="76" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="716.0" y="458.0" text-anchor="middle" font-size="11" fill="#263238">mutex</text>
+<path d="M716,440 L716,412" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="420" y="350" width="334" height="60" rx="7" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="587.0" y="369" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Policy</text>
+<text x="587.0" y="383" text-anchor="middle" font-size="10.5" font-style="italic" fill="#1565c0">trained</text>
+<text x="587.0" y="398" text-anchor="middle" font-size="11" fill="#37474f">the same weights, now with a gradient</text>
+<rect x="468" y="262" width="88" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="512.0" y="280.0" text-anchor="middle" font-size="11" fill="#263238">Use: 0.40</text>
+<path d="M512,350 L512,292" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M512,262 L512,196" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="566" y="262" width="88" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="610.0" y="280.0" text-anchor="middle" font-size="11" fill="#263238">a: 0.90</text>
+<path d="M610,350 L610,292" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M610,262 L610,196" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="664" y="262" width="88" height="28" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.3"/>
+<text x="708.0" y="280.0" text-anchor="middle" font-size="11" fill="#263238">mutex: 0.20</text>
+<path d="M708,350 L708,292" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M708,262 L708,196" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="611" y="318" text-anchor="middle" font-size="10.5" fill="#37474f">the probability the policy gave to each token it had written</text>
+<rect x="420" y="118" width="334" height="76" rx="7" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="587.0" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Loss for this response</text>
+<text x="587.0" y="152" text-anchor="middle" font-size="11" fill="#37474f">advantage × SFT loss</text>
+<text x="587.0" y="167" text-anchor="middle" font-size="11" fill="#37474f">1.7 × −(log 0.40 + log 0.90 + log 0.20) = 1.7 × 2.63</text>
+<path d="M436,194 L436,348" fill="none" stroke="#2e7d32" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#g)"/>
+<text x="442" y="232" text-anchor="start" font-size="10.5" fill="#2e7d32">the gradient</text>
+<path d="M370,403 L404,403 L404,156 L418,156" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="396" y="285" font-size="10.5" fill="#455a64" text-anchor="middle" transform="rotate(-90 396 285)">only a multiplier: no gradient passes this way</text>
+<text x="30" y="500" text-anchor="start" font-size="11.5" fill="#2e7d32">The gradient reaches every weight of the policy. The reward model is outside it and is not changed.</text></svg>

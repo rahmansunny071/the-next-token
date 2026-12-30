@@ -42,10 +42,10 @@ The maintainer edits this table to use other models.
 In a Claude Code cloud session `gh issue`, `gh pr` and GraphQL are refused. Run the factory's scripts there as `python3 tools/factory.py queue` and `python3 tools/factory.py lanes …`. The Project board can only be changed from the maintainer's computer.
 
 ## Definition of "checks pass" (identical to .github/workflows/ci.yml; run all, in order)
-1. node tools/check.js      # scripts parse, every spoken line is recorded, every file the page loads exists, every card points to a topic, the tests of tools/cards.js, tools/faithful.js and tools/voice.py pass
+1. node tools/check.js      # scripts parse, every spoken line is recorded, every file the page loads exists, every card points to a topic, every topic opens a part of a chapter ("Dive deeper"), the tests of tools/cards.js, tools/deeper.js, tools/faithful.js and tools/voice.py pass
 2. node tools/play.js       # every story on the home page plays to its end (CHROME=path when Chrome is not in the usual macOS place)
 
-A new or changed script also needs `tools/faithful.js` (README, "Checking a script against the chapters"). It needs the lab's folder, so it is not in ci.yml.
+A new or changed script also needs `tools/faithful.js` (README, "Checking a script against the chapters"). It needs the lab's folder, so it is not in ci.yml. After it, run `tools/deeper.js` (README, "Making the pages of Dive deeper"), so that "Dive deeper" knows the new topics.
 
 The checks run locally, not on GitHub: the maintainer asked for no GitHub Actions (2026-12-30, the free minutes were nearly used up). Run all of them on the branch's last commit before a merge, and say so in the PR. `ci.yml` holds the same list and starts only by hand.
 
@@ -56,7 +56,7 @@ Content:
 - The chapters are the script. Terms, examples, analogies and numbers come from the scene's source section. Never invent a term or an explanation. When a scene needs wording the chapter does not have, ask the maintainer. The book-reading analogy of the opening is the maintainer's own.
 - Introduce a concept before using it. Name things instead of counting them. No vague phrases.
 - GPT-2 small is the model every story carries. Any other model is a toggle.
-- Symbols, formulas and derivations go on `door:` lines, never in the main stream. Every topic with math has its own `door:` lines, and a spoken `math:` line after them that points to "Show the math" (the maintainer's ask, 2026-12-29). Flash cards and the board follow the same rule: a symbol sits behind the card's "Show the math" (2026-12-30).
+- Symbols, formulas and derivations go on `door:` lines, never in the main stream. Every topic with math has its own `door:` lines, and a spoken `math:` line after them that points to "Show the math" (the maintainer's ask, 2026-12-29). "Dive deeper" shows the chapter word for word, with formulas, examples and other models than GPT-2 closed at first (2026-12-30). Flash cards and the board follow the same rule: a symbol sits behind the card's "Show the math" (2026-12-30).
 - Never show, quote or commit a drill's function body or anything from the lab's `solutions/`. Never edit the lab from here.
 
 Feel:

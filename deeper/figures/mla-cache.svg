@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 420" font-family="'Segoe UI', system-ui, -apple-system, sans-serif"><defs><marker id="a" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#455a64"/></marker><marker id="g" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#2e7d32"/></marker><marker id="f" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 z" fill="#607d8b"/></marker></defs><rect width="790" height="420" rx="10" fill="#fafafa"/>
+<text x="395.0" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#2d2d44">Multi-head latent attention: save the summary</text>
+<text x="395.0" y="47" text-anchor="middle" font-size="11.5" fill="#666">One token, one layer, with DeepSeek-V2's sizes: 128 heads of 128 numbers.</text>
+<rect x="20" y="82" width="150" height="62" rx="7" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+<text x="95.0" y="101" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">The token's vector</text>
+<text x="95.0" y="116" text-anchor="middle" font-size="11" fill="#37474f">5,120 numbers</text>
+<path d="M172,113 L258,113" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="214" y="105" text-anchor="middle" font-size="10.5" fill="#455a64">compress</text>
+<rect x="260" y="72" width="200" height="82" rx="7" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="360.0" y="91" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">The summary, c</text>
+<text x="360.0" y="105" text-anchor="middle" font-size="10.5" font-style="italic" fill="#2e7d32">SAVED IN THE CACHE</text>
+<text x="360.0" y="120" text-anchor="middle" font-size="11" fill="#37474f">512 numbers</text>
+<text x="360.0" y="135" text-anchor="middle" font-size="11" fill="#37474f">one for all 128 heads</text>
+<path d="M462,98 L566,98" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="512" y="90" text-anchor="middle" font-size="10.5" fill="#455a64">expand</text>
+<path d="M462,130 L566,130" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="512" y="146" text-anchor="middle" font-size="10.5" fill="#455a64">expand</text>
+<rect x="568" y="66" width="202" height="42" rx="7" fill="#ffffff" stroke="#9e9e9e" stroke-width="1.5"/>
+<text x="669.0" y="85" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Keys, 128 heads</text>
+<text x="669.0" y="100" text-anchor="middle" font-size="11" fill="#37474f">16,384 numbers, not saved</text>
+<rect x="568" y="118" width="202" height="42" rx="7" fill="#ffffff" stroke="#9e9e9e" stroke-width="1.5"/>
+<text x="669.0" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">Values, 128 heads</text>
+<text x="669.0" y="152" text-anchor="middle" font-size="11" fill="#37474f">16,384 numbers, not saved</text>
+<path d="M95,146 L95,199 L258,199" fill="none" stroke="#455a64" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="178" y="191" text-anchor="middle" font-size="10.5" fill="#455a64">position key</text>
+<rect x="260" y="170" width="200" height="58" rx="7" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="360.0" y="189" text-anchor="middle" font-size="12.5" font-weight="700" fill="#263238">A small key with RoPE</text>
+<text x="360.0" y="203" text-anchor="middle" font-size="10.5" font-style="italic" fill="#2e7d32">SAVED IN THE CACHE</text>
+<text x="360.0" y="218" text-anchor="middle" font-size="11" fill="#37474f">64 numbers, for position</text>
+<text x="20" y="262" text-anchor="start" font-size="12.5" fill="#37474f" font-weight="700">Numbers stored per token, per layer, drawn to scale</text>
+<text x="20" y="293" text-anchor="start" font-size="11.5" fill="#37474f">Multi-head</text>
+<rect x="170" y="278" width="500.0" height="22" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="678.0" y="293" text-anchor="start" font-size="11.5" fill="#37474f" font-weight="700">32,768</text>
+<text x="20" y="325" text-anchor="start" font-size="11.5" fill="#37474f">Grouped, 4 heads share</text>
+<rect x="170" y="310" width="125.0" height="22" rx="2" fill="#eceff1" stroke="#607d8b" stroke-width="1.3"/>
+<text x="303.0" y="325" text-anchor="start" font-size="11.5" fill="#37474f" font-weight="700">8,192</text>
+<text x="20" y="357" text-anchor="start" font-size="11.5" fill="#37474f">Latent, MLA</text>
+<rect x="170" y="342" width="8.8" height="22" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.3"/>
+<text x="186.7890625" y="357" text-anchor="start" font-size="11.5" fill="#37474f" font-weight="700">576 = 512 + 64</text>
+<text x="20" y="396" text-anchor="start" font-size="11" fill="#37474f">The first two bars show what this model would store if it were built those ways. MLA stores 57 times fewer numbers than multi-head.</text></svg>

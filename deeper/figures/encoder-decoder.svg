@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+<defs>
+<marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#4a4a6a"/></marker>
+<marker id="r" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#7c4dff"/></marker>
+<marker id="c" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#e65100"/></marker>
+</defs>
+<rect width="720" height="640" rx="12" fill="#fafafa"/>
+<text x="360.0" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#2d2d44">The transformer of 2017</text>
+<rect x="36" y="250" width="279" height="256" rx="10" fill="none" stroke="#9fa8da" stroke-dasharray="5 4"/><text x="43" y="244" font-size="12" fill="#5c6bc0" font-weight="600">Encoder layer × 6</text>
+<rect x="395" y="140" width="289" height="366" rx="10" fill="none" stroke="#9fa8da" stroke-dasharray="5 4"/><text x="402" y="134" font-size="12" fill="#5c6bc0" font-weight="600">Decoder layer × 6</text>
+<rect x="85" y="590" width="210" height="30" rx="6" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.2"/><text x="190.0" y="609.5" text-anchor="middle" font-size="12" font-weight="600" fill="#303f9f">Source token ids</text>
+<line x1="190" y1="590" x2="190" y2="566" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="85" y="534" width="210" height="32" rx="6" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.2"/><text x="190.0" y="554.5" text-anchor="middle" font-size="12" font-weight="600" fill="#303f9f">Embedding × √d  +  position</text>
+<line x1="190" y1="534" x2="190" y2="470" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="415" y="590" width="210" height="30" rx="6" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.2"/><text x="520.0" y="609.5" text-anchor="middle" font-size="12" font-weight="600" fill="#303f9f">Target so far (shifted right)</text>
+<line x1="520" y1="590" x2="520" y2="566" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="415" y="534" width="210" height="32" rx="6" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.2"/><text x="520.0" y="554.5" text-anchor="middle" font-size="12" font-weight="600" fill="#303f9f">Embedding × √d  +  position</text>
+<line x1="520" y1="534" x2="520" y2="470" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="90" y="436" width="200" height="34" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.2"/><text x="190.0" y="457.5" text-anchor="middle" font-size="13" font-weight="600" fill="#1565c0">Self-attention</text>
+<line x1="190" y1="436" x2="190" y2="412" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="90" y="380" width="200" height="32" rx="6" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.2"/><text x="190.0" y="400.5" text-anchor="middle" font-size="12" font-weight="600" fill="#e65100">Add, then LayerNorm</text>
+<line x1="190" y1="380" x2="190" y2="346" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="90" y="312" width="200" height="34" rx="6" fill="#e8f5e9" stroke="#81c784" stroke-width="1.2"/><text x="190.0" y="333.5" text-anchor="middle" font-size="13" font-weight="600" fill="#2e7d32">Feed-forward</text>
+<line x1="190" y1="312" x2="190" y2="292" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="90" y="260" width="200" height="32" rx="6" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.2"/><text x="190.0" y="280.5" text-anchor="middle" font-size="12" font-weight="600" fill="#e65100">Add, then LayerNorm</text>
+<rect x="420" y="436" width="200" height="34" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.2"/><text x="520.0" y="457.5" text-anchor="middle" font-size="13" font-weight="600" fill="#1565c0">Masked self-attention</text>
+<line x1="520" y1="436" x2="520" y2="418" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="420" y="386" width="200" height="32" rx="6" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.2"/><text x="520.0" y="406.5" text-anchor="middle" font-size="12" font-weight="600" fill="#e65100">Add, then LayerNorm</text>
+<line x1="520" y1="386" x2="520" y2="362" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="420" y="328" width="200" height="34" rx="6" fill="#fce4ec" stroke="#f06292" stroke-width="1.2"/><text x="520.0" y="349.5" text-anchor="middle" font-size="13" font-weight="600" fill="#ad1457">Cross-attention</text>
+<line x1="520" y1="328" x2="520" y2="310" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="420" y="278" width="200" height="32" rx="6" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.2"/><text x="520.0" y="298.5" text-anchor="middle" font-size="12" font-weight="600" fill="#e65100">Add, then LayerNorm</text>
+<line x1="520" y1="278" x2="520" y2="254" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="420" y="220" width="200" height="34" rx="6" fill="#e8f5e9" stroke="#81c784" stroke-width="1.2"/><text x="520.0" y="241.5" text-anchor="middle" font-size="13" font-weight="600" fill="#2e7d32">Feed-forward</text>
+<line x1="520" y1="220" x2="520" y2="202" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="420" y="170" width="200" height="32" rx="6" fill="#fff3e0" stroke="#ffb74d" stroke-width="1.2"/><text x="520.0" y="190.5" text-anchor="middle" font-size="12" font-weight="600" fill="#e65100">Add, then LayerNorm</text>
+<line x1="520" y1="170" x2="520" y2="112" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="420" y="80" width="200" height="32" rx="6" fill="#e8eaf6" stroke="#7986cb" stroke-width="1.2"/><text x="520.0" y="100.5" text-anchor="middle" font-size="12" font-weight="600" fill="#303f9f">Linear, then softmax</text>
+<line x1="520" y1="80" x2="520" y2="62" stroke="#4a4a6a" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="520" y="56" text-anchor="middle" font-size="12.5" font-weight="600" fill="#303f9f">Probabilities for the next token</text>
+<path d="M190 260 V200 H355 V345 H418" fill="none" stroke="#ad1457" stroke-width="1.8" marker-end="url(#c)"/>
+<text x="272" y="192" text-anchor="middle" font-size="11.5" fill="#ad1457" font-weight="600">memory: one vector per source token</text>
+<text x="384" y="361" text-anchor="middle" font-size="10.5" fill="#ad1457">keys, values</text>
+<path d="M190 488 H60 V396 H88" fill="none" stroke="#7c4dff" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#r)"/><circle cx="190" cy="488" r="4" fill="#7c4dff"/><text x="54" y="442" transform="rotate(-90 54 442)" text-anchor="middle" font-size="11" font-weight="600" fill="#7c4dff">skip</text>
+<path d="M190 363 H60 V276 H88" fill="none" stroke="#7c4dff" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#r)"/><circle cx="190" cy="363" r="4" fill="#7c4dff"/><text x="54" y="319" transform="rotate(-90 54 319)" text-anchor="middle" font-size="11" font-weight="600" fill="#7c4dff">skip</text>
+<path d="M520 488 H660 V402 H622" fill="none" stroke="#7c4dff" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#r)"/><circle cx="520" cy="488" r="4" fill="#7c4dff"/><text x="677" y="445" transform="rotate(-90 677 445)" text-anchor="middle" font-size="11" font-weight="600" fill="#7c4dff">skip</text>
+<path d="M520 372 H660 V294 H622" fill="none" stroke="#7c4dff" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#r)"/><circle cx="520" cy="372" r="4" fill="#7c4dff"/><text x="677" y="333" transform="rotate(-90 677 333)" text-anchor="middle" font-size="11" font-weight="600" fill="#7c4dff">skip</text>
+<path d="M520 264 H660 V186 H622" fill="none" stroke="#7c4dff" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#r)"/><circle cx="520" cy="264" r="4" fill="#7c4dff"/><text x="677" y="225" transform="rotate(-90 677 225)" text-anchor="middle" font-size="11" font-weight="600" fill="#7c4dff">skip</text>
+<rect x="36" y="56" width="300" height="108" rx="8" fill="#f3efff" stroke="#b39ddb"/><path d="M50 78 H86" fill="none" stroke="#7c4dff" stroke-width="2.4" marker-end="url(#r)"/><circle cx="50" cy="78" r="4" fill="#7c4dff"/><text x="96" y="82" font-size="12" font-weight="700" fill="#5e35b1">Skip (residual) connection</text><text x="50" y="102" font-size="11.5" fill="#4a4a6a">At each dot the vector splits. One copy goes</text><text x="50" y="118" font-size="11.5" fill="#4a4a6a">through the sublayer, the other goes around it.</text><text x="50" y="138" font-size="11.5" fill="#4a4a6a">Each "Add" box sums the two: the copy that</text><text x="50" y="154" font-size="11.5" fill="#4a4a6a">went around plus the sublayer's output.</text>
+</svg>

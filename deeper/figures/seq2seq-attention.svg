@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 166 900 244" font-family="'Segoe UI', system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="#4a4a6a"/>
+    </marker>
+    <marker id="arr-red" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="#c62828"/>
+    </marker>
+    <marker id="arr-green" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
+      <path d="M0,0 L7,2.5 L0,5" fill="#2e7d32"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="1" dy="1.5" stdDeviation="2" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- background -->
+  <rect y="166" width="900" height="244" rx="8" fill="#fafafc"/>
+
+  
+  <text x="450" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#2d2d44">With attention: each decoder step reads every encoder state</text>
+
+  <!-- Encoder label -->
+  <text x="165" y="206" text-anchor="middle" font-size="11" font-weight="600" fill="#1565c0">Encoder</text>
+
+  <!-- Encoder hidden states -->
+  <rect x="50" y="220" width="70" height="36" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="85" y="243" text-anchor="middle" font-size="12" font-weight="600" fill="#1565c0">h&#x2081;</text>
+
+  <rect x="145" y="220" width="70" height="36" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="170" y="243" text-anchor="middle" font-size="12" font-weight="600" fill="#1565c0">h&#x2082;</text>
+
+  <rect x="240" y="220" width="70" height="36" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="275" y="243" text-anchor="middle" font-size="12" font-weight="600" fill="#1565c0">h&#x2083;</text>
+
+  <rect x="335" y="220" width="70" height="36" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="370" y="243" text-anchor="middle" font-size="12" font-weight="600" fill="#1565c0">h&#x2084;</text>
+
+  <!-- Forward arrows between encoder states -->
+  <line x1="120" y1="238" x2="143" y2="238" stroke="#4a4a6a" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="215" y1="238" x2="238" y2="238" stroke="#4a4a6a" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="310" y1="238" x2="333" y2="238" stroke="#4a4a6a" stroke-width="1.3" marker-end="url(#arr)"/>
+
+  <!-- Encoder inputs below -->
+  <rect x="60" y="268" width="50" height="24" rx="5" fill="#e8eaf6" stroke="#7986cb" stroke-width="1" filter="url(#shadow)"/>
+  <text x="85" y="285" text-anchor="middle" font-size="10" font-weight="600" fill="#303f9f">x&#x2081;</text>
+  <rect x="145" y="268" width="50" height="24" rx="5" fill="#e8eaf6" stroke="#7986cb" stroke-width="1" filter="url(#shadow)"/>
+  <text x="170" y="285" text-anchor="middle" font-size="10" font-weight="600" fill="#303f9f">x&#x2082;</text>
+  <rect x="250" y="268" width="50" height="24" rx="5" fill="#e8eaf6" stroke="#7986cb" stroke-width="1" filter="url(#shadow)"/>
+  <text x="275" y="285" text-anchor="middle" font-size="10" font-weight="600" fill="#303f9f">x&#x2083;</text>
+  <rect x="345" y="268" width="50" height="24" rx="5" fill="#e8eaf6" stroke="#7986cb" stroke-width="1" filter="url(#shadow)"/>
+  <text x="370" y="285" text-anchor="middle" font-size="10" font-weight="600" fill="#303f9f">x&#x2084;</text>
+
+  <!-- Arrows from inputs to encoder -->
+  <line x1="85" y1="268" x2="85" y2="258" stroke="#4a4a6a" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="170" y1="268" x2="170" y2="258" stroke="#4a4a6a" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="275" y1="268" x2="275" y2="258" stroke="#4a4a6a" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="370" y1="268" x2="370" y2="258" stroke="#4a4a6a" stroke-width="1" marker-end="url(#arr)"/>
+
+  <!-- Decoder label -->
+  <text x="665" y="280" text-anchor="middle" font-size="11" font-weight="600" fill="#1565c0">Decoder</text>
+
+  <!-- Decoder hidden states -->
+  <rect x="530" y="220" width="70" height="36" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="565" y="243" text-anchor="middle" font-size="12" font-weight="600" fill="#1565c0">s&#x2081;</text>
+
+  <rect x="630" y="220" width="70" height="36" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="665" y="243" text-anchor="middle" font-size="12" font-weight="600" fill="#1565c0">s&#x2082;</text>
+
+  <rect x="730" y="220" width="70" height="36" rx="6" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.2" filter="url(#shadow)"/>
+  <text x="765" y="243" text-anchor="middle" font-size="12" font-weight="600" fill="#1565c0">s&#x2083;</text>
+
+  <!-- Forward arrows between decoder states -->
+  <line x1="600" y1="238" x2="628" y2="238" stroke="#4a4a6a" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="700" y1="238" x2="728" y2="238" stroke="#4a4a6a" stroke-width="1.3" marker-end="url(#arr)"/>
+
+  <!-- Decoder outputs above -->
+  <rect x="540" y="190" width="50" height="24" rx="5" fill="#e8eaf6" stroke="#7986cb" stroke-width="1" filter="url(#shadow)"/>
+  <text x="565" y="207" text-anchor="middle" font-size="10" font-weight="600" fill="#303f9f">y&#x0302;&#x2081;</text>
+  <rect x="640" y="190" width="50" height="24" rx="5" fill="#e8eaf6" stroke="#7986cb" stroke-width="1" filter="url(#shadow)"/>
+  <text x="665" y="207" text-anchor="middle" font-size="10" font-weight="600" fill="#303f9f">y&#x0302;&#x2082;</text>
+  <rect x="740" y="190" width="50" height="24" rx="5" fill="#e8eaf6" stroke="#7986cb" stroke-width="1" filter="url(#shadow)"/>
+  <text x="765" y="207" text-anchor="middle" font-size="10" font-weight="600" fill="#303f9f">y&#x0302;&#x2083;</text>
+
+  <!-- Arrows from decoder to outputs -->
+  <line x1="565" y1="220" x2="565" y2="216" stroke="#4a4a6a" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="665" y1="220" x2="665" y2="216" stroke="#4a4a6a" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="765" y1="220" x2="765" y2="216" stroke="#4a4a6a" stroke-width="1" marker-end="url(#arr)"/>
+
+  <!-- ===== ATTENTION CONNECTIONS (green/teal, varying thickness) ===== -->
+  <!-- s1 attends to all encoder states -->
+  <!-- s1 -> h4 (highest weight, thickest) -->
+  <path d="M530,240 Q460,260 405,248" fill="none" stroke="#26a69a" stroke-width="3" opacity="0.7" marker-end="url(#arr-green)"/>
+  <!-- s1 -> h3 -->
+  <path d="M530,244 Q420,272 310,248" fill="none" stroke="#26a69a" stroke-width="2" opacity="0.5"/>
+  <!-- s1 -> h2 -->
+  <path d="M530,248 Q380,284 215,248" fill="none" stroke="#26a69a" stroke-width="1.2" opacity="0.35"/>
+  <!-- s1 -> h1 -->
+  <path d="M530,252 Q340,296 120,248" fill="none" stroke="#26a69a" stroke-width="0.8" opacity="0.25"/>
+
+  <!-- s2 attends to all encoder states -->
+  <!-- s2 -> h2 (highest weight) -->
+  <path d="M630,244 Q430,280 215,248" fill="none" stroke="#26a69a" stroke-width="3" opacity="0.7" marker-end="url(#arr-green)"/>
+  <!-- s2 -> h3 -->
+  <path d="M630,248 Q460,274 310,248" fill="none" stroke="#26a69a" stroke-width="2.2" opacity="0.55"/>
+  <!-- s2 -> h1 -->
+  <path d="M630,252 Q400,290 120,248" fill="none" stroke="#26a69a" stroke-width="1" opacity="0.3"/>
+  <!-- s2 -> h4 -->
+  <path d="M630,240 Q520,262 405,248" fill="none" stroke="#26a69a" stroke-width="1.2" opacity="0.35"/>
+
+  <!-- s3 attends to all encoder states -->
+  <!-- s3 -> h1 (highest weight) -->
+  <path d="M730,252 Q430,300 120,248" fill="none" stroke="#26a69a" stroke-width="3" opacity="0.7" marker-end="url(#arr-green)"/>
+  <!-- s3 -> h2 -->
+  <path d="M730,248 Q460,286 215,248" fill="none" stroke="#26a69a" stroke-width="1.8" opacity="0.45"/>
+  <!-- s3 -> h3 -->
+  <path d="M730,244 Q530,274 310,248" fill="none" stroke="#26a69a" stroke-width="1" opacity="0.3"/>
+  <!-- s3 -> h4 -->
+  <path d="M730,240 Q560,262 405,248" fill="none" stroke="#26a69a" stroke-width="0.8" opacity="0.25"/>
+
+  <!-- Label: "Decoder attends to all encoder states at every step" -->
+  <text x="450" y="330" text-anchor="middle" font-size="12" font-weight="600" fill="#00695c">Decoder attends to all encoder states at every step</text>
+
+  <!-- Attention weight labels -->
+  <text x="470" y="310" text-anchor="middle" font-size="9" fill="#26a69a" font-style="italic">&#x3B1;&#x2081;&#x2081;, &#x3B1;&#x2081;&#x2082;, &#x3B1;&#x2081;&#x2083;, &#x3B1;&#x2081;&#x2084; (learned per step)</text>
+
+  <!-- Green annotation -->
+  <rect x="180" y="350" width="540" height="28" rx="6" fill="#e8f5e9" stroke="#66bb6a" stroke-width="1"/>
+  <text x="450" y="369" text-anchor="middle" font-size="11" font-weight="600" fill="#2e7d32">Dynamic, weighted combination replaces fixed bottleneck: context&#x209C; = &#x2211; &#x3B1;&#x209C;&#x2C7C; h&#x2C7C;</text>
+
+  <!-- Comparison summary -->
+  <rect x="780" y="310" width="100" height="92" rx="6" fill="#fff" stroke="#ccc" stroke-width="0.8" opacity="0.92"/>
+  <text x="830" y="328" text-anchor="middle" font-size="10" font-weight="600" fill="#555">Key Insight</text>
+  <text x="830" y="346" text-anchor="middle" font-size="9" fill="#c62828">Before: one vector</text>
+  <text x="830" y="360" text-anchor="middle" font-size="9" fill="#c62828">= information loss</text>
+  <text x="830" y="378" text-anchor="middle" font-size="9" fill="#2e7d32">Now: every state</text>
+  <text x="830" y="392" text-anchor="middle" font-size="9" fill="#2e7d32">= full context</text>
+</svg>

@@ -3,7 +3,7 @@
 //
 // Script lines:
 //   # Title | card: name of the card earned
-//   source: chapter file and section the scene is taken from
+//   source: chapter file and section the scene is taken from   (tools/deeper.js finds the parts for "Dive deeper" there)
 //   topic: name in the outline     (the outline can jump here, so a topic starts with its own picture)
 //   Guide: a spoken line            Asker: a spoken question
 //   ? recall question | *right answer | wrong     (the answer is shown after a few seconds, picked or not)
@@ -150,7 +150,7 @@
     if (!start || told !== ids.join(' ')) story.innerHTML = '';
     else { story.querySelectorAll('section>*').forEach(n => { if (n.classList.contains('end') || +n.dataset.topic >= from) n.remove(); }); story.querySelectorAll('section').forEach(n => n.children.length || n.remove()); }
     document.body.classList.add('playing'); if (told !== ids.join(' ')) { told = ids.join(' '); outline(ids, list); } PLAY.ended = false; mark(from || 0); snap = true;
-    $('#doorBtn').hidden = true; $('#door').classList.remove('show');
+    $('#doorBtn').hidden = $('#deeperBtn').hidden = true; $('#door').classList.remove('show'); PLAY.deeper.close();
     $('#pause').hidden = false;
     if (!start) scrollTo(0, 0);
     try {
@@ -163,7 +163,7 @@
       PLAY.ended = true;
     } catch (e) { if (e !== LEFT) throw e; }
   }
-  function leave() { run++; hush(); document.body.classList.remove('playing', 'paused', 'outlined'); $('#door').classList.remove('show'); history.replaceState(null, '', location.pathname); scrollTo(0, 0); mark(-1); }
+  function leave() { run++; hush(); document.body.classList.remove('playing', 'paused', 'outlined'); $('#door').classList.remove('show'); PLAY.deeper.close(); history.replaceState(null, '', location.pathname); scrollTo(0, 0); mark(-1); }
 
   // ---- the outline: the topics of the open story; a click tells it from there ----
   let here = 0, told = '';
@@ -209,7 +209,7 @@
     };
     for (const [n, s] of scene.steps.entries()) {
       if (n < begin) continue;
-      if (s.t === 'topic') { topic = s.text; mark(list.findIndex(t => t.id === def.id && t.step === n)); continue; }
+      if (s.t === 'topic') { topic = s.text; PLAY.deeper.at(def.id, scene.steps.slice(0, n).filter(p => p.t === 'topic').length); mark(list.findIndex(t => t.id === def.id && t.step === n)); continue; }
       if (s.t === 'act') { acts.push(s); continue; }
       const late = a => /^answer/.test(a.at), now = acts.filter(a => !late(a)), later = acts.filter(late).map(a => Object.assign({}, a, { at: a.at.replace(/^answer:?/, '') })); acts = [];
       if (s.math) await pointer(s, now);
@@ -255,7 +255,7 @@
     const btn = $('#doorBtn'), door = $('#door'); btn.hidden = false;
     btn.onclick = () => {
       if (door.classList.contains('show')) { door.classList.remove('show'); return setPaused(false); }
-      setPaused(true);                       // the story waits while you read the math
+      PLAY.deeper.close(); setPaused(true);  // the story waits while you read the math
       door.innerHTML = '<button id="doorClose">Close</button>';
       const names = { formula: 'The formula', derivation: 'The derivation', calculator: 'The calculator' };
       // The section told last comes first, and the ones before it follow.
@@ -291,9 +291,9 @@
     // Only your own hand counts: the wheel, a finger, the keys or the scrollbar, not a shift in the page.
     const hold = () => { if (document.body.classList.contains('playing') && !PLAY.ended) setPaused(true); };
     let finger = 0;
-    addEventListener('wheel', e => { if (e.deltaY < 0 && !e.target.closest('#door')) hold(); }, { passive: true });
+    addEventListener('wheel', e => { if (e.deltaY < 0 && !e.target.closest('#door,#deeper')) hold(); }, { passive: true });
     addEventListener('touchstart', e => (finger = e.touches[0].clientY), { passive: true });
-    addEventListener('touchmove', e => { if (e.touches[0].clientY > finger + 8 && !e.target.closest('#door,input')) hold(); }, { passive: true });
+    addEventListener('touchmove', e => { if (e.touches[0].clientY > finger + 8 && !e.target.closest('#door,#deeper,input')) hold(); }, { passive: true });
     addEventListener('keydown', e => { if (/^(ArrowUp|PageUp|Home)$/.test(e.key) && !/INPUT|SELECT/.test(e.target.tagName)) hold(); });
     addEventListener('mousedown', e => { if (e.clientX >= document.documentElement.clientWidth) hold(); });
     document.addEventListener('visibilitychange', () => { if (document.hidden && document.body.classList.contains('playing')) setPaused(true); });
