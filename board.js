@@ -1,6 +1,6 @@
 // The board: every concept of chapter 12 as a card. A story that has been told to its end earns the cards it tells.
 (function () {
-  const { el, esc } = PLAY, { place, button, told } = EXTRAS;
+  const { el, esc } = PLAY, { place, button, told, math } = EXTRAS;
   const COLOURS = PLAY.themeColours, colour = c => COLOURS[CONCEPTS.themes.findIndex(t => t.name === c.theme)];
   const tells = story => CONCEPTS.cards.filter(c => PLACES[c.name][0].split('/')[0] === story);
   const earned = c => PLAY.finished().includes(PLACES[c.name][0].split('/')[0]);
@@ -8,12 +8,13 @@
   // The whole entry, in the order of the chapter.
   function read(c) {
     const box = document.body.appendChild(el('dialog', 'entry')); box.style.setProperty('--c', colour(c));
-    box.innerHTML = '<button class="shut" aria-label="Close">Close</button><p class="q">' + esc(c.theme) + '</p><h2>' + esc(c.name) + '</h2><p><b>What it is.</b> ' + c.what + '</p>' + c.asks.map(k => '<p><b>' + k.q + '</b> ' + k.a + '</p>').join('') +
-      (c.also ? '<p><b>Also under.</b> ' + c.also + '</p>' : '') + '<p class="more"><b>Read more in the lab.</b> ' + c.more.join(' · ') + '</p><div class="row links"></div>';
+    box.innerHTML = '<button class="shut" aria-label="Close">Close</button><p class="q">' + esc(c.theme) + '</p><h2>' + esc(c.title || c.name) + '</h2><p><b>What it is.</b> ' + c.what + '</p>' + c.asks.map(k => '<p><b>' + k.q + '</b> ' + k.a + '</p>').join('') +
+      (c.also ? '<p><b>Also under.</b> ' + c.also + '</p>' : '') + '<p class="more"><b>Read more in the lab.</b> ' + c.more.join(' · ') + '</p><div class="math" hidden></div><div class="row links"></div>';
     const go = told(box.querySelector('.links'), PLACES[c.name][0]); if (go) go.addEventListener('click', () => box.close()); else box.querySelector('.links').textContent = 'No story tells this one yet.';
+    math(box.querySelector('.links'), box.querySelector('.math'), [c, ...c.asks].flatMap(k => k.math || []));
     box.querySelector('.shut').onclick = () => box.close(); box.onclick = e => { if (e.target === box) box.close(); }; box.onclose = () => box.remove(); box.showModal();
   }
-  const chip = (par, c) => { const b = button(par, esc(c.name), () => read(c), 'chip' + (earned(c) ? ' earned' : '')); b.style.setProperty('--c', colour(c)); if (earned(c)) b.setAttribute('aria-label', c.name + ', earned'); return b; };
+  const chip = (par, c) => { const b = button(par, esc(c.title || c.name), () => read(c), 'chip' + (earned(c) ? ' earned' : '')); b.style.setProperty('--c', colour(c)); if (earned(c)) b.setAttribute('aria-label', (c.title || c.name) + ', earned'); return b; };
 
   // ---- the three ways to group the cards ----
   const PHASES = [['P', 'Pretraining'], ['T', 'Post-training'], ['I', 'Inference'], ['E', 'Evaluation']];
@@ -58,7 +59,7 @@
       const { n, q, found, over } = quiz; panel.hidden = false;
       panel.innerHTML = '<p class="mute">Question ' + (n + 1) + ' of ' + QUESTIONS.length + ', from ' + q.from.replace(/ch0?(\d+)_.*/, 'chapter $1') + '</p><p class="asks">' + esc(q.ask) + (q.lead ? '. ' + q.lead : '') + '</p>' + (over ? '' : '<p class="mute">Pick the cards on the board. ' + found.length + ' of ' + q.need + ' found.</p>') + '<div class="costs"></div><div class="row"></div>';
       if (over && q.says) panel.querySelector('.costs').appendChild(el('p', '', '<b>The chapter\'s answer:</b> ' + esc(q.says) + '.'));
-      (over ? q.right : found).forEach(name => { const c = CONCEPTS.cards.find(c => c.name === name), cost = c.asks.find(k => k.q === 'What does it cost?') || c.asks.find(k => k.q === 'What happens when you lower it?'); panel.querySelector('.costs').appendChild(el('p', '', '<b>' + esc(name) + '.</b> ' + cost.q + ' ' + cost.a)); });
+      (over ? q.right : found).forEach(name => { const c = CONCEPTS.cards.find(c => c.name === name), cost = c.asks.find(k => k.q === 'What does it cost?') || c.asks.find(k => k.q === 'What happens when you lower it?'); panel.querySelector('.costs').appendChild(el('p', '', '<b>' + esc(c.title || name) + '.</b> ' + cost.q + ' ' + cost.a)); });
       const row = panel.querySelector('.row');
       if (!over) button(row, 'Show the answer', () => { quiz.over = true; tell(); draw(); });
       if (n + 1 < QUESTIONS.length) button(row, 'Next question', () => ask(n + 1), over ? 'primary' : '');

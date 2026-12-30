@@ -42,6 +42,7 @@ const cards = {}; for (const f of ['concepts', 'places', 'questions']) new Funct
 const names = cards.CONCEPTS.cards.map(c => c.name), topics = {};
 for (const [, story, ids] of page.matchAll(/href="#([^"]+)"[^>]*? data-story="([^"]+)"/g)) topics[story] = ids.split(' ').reduce((n, id) => n + (read('scripts/' + id + '.js').match(/^topic:/gm) || []).length, 0);
 for (const q of cards.QUESTIONS) for (const n of q.right) if (!names.includes(n) || q.right.length < q.need) bad.push('cards/questions.js: no such card, or too few: "' + n + '"');
+for (const c of cards.CONCEPTS.cards) for (const t of [c.title || c.name, c.what, c.also || '', ...c.more, ...c.asks.map(k => k.a)]) if (/<su[bp]>|<i>|[α-ωΑ-Ω√=₀-₉]/.test(t)) bad.push('cards/concepts.js shows a symbol outside "Show the math", in "' + c.name + '": ' + t);
 for (const n of names) if (!cards.PLACES[n]) bad.push('cards/places.js has no place for "' + n + '"');
 for (const [n, [at, phases, work]] of Object.entries(cards.PLACES)) {
   const [story, topic] = at.split('/');

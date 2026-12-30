@@ -32,6 +32,11 @@
     const [story, n] = at.split('/'), card = document.querySelector('[data-story][href="#' + story + '"]'), topic = PLAY.topics(card.dataset.story.split(' '))[+n].title;
     return button(par, 'Watch it: ' + PLAY.esc(topic), () => { close(); PLAY.go(at); }, 'told');
   }
+  // The chapter's sentences with their symbols, closed until "Show the math" is pressed. Nothing is added where there are none.
+  function math(row, panel, list, opened) {
+    if (!list.length) return; panel.hidden = true; panel.innerHTML = list.map(s => '<p>' + s + '</p>').join('');
+    const b = button(row, 'Show the math', () => { panel.hidden = !panel.hidden; b.textContent = panel.hidden ? 'Show the math' : 'Hide the math'; b.setAttribute('aria-expanded', !panel.hidden); if (opened) opened(!panel.hidden); }, 'mathBtn'); b.setAttribute('aria-expanded', 'false');
+  }
   // Kept in this browser only. A browser that keeps nothing still works.
   const keep = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* nothing is kept */ } };
   const kept = (key, none) => { try { const v = JSON.parse(localStorage.getItem(key)); return v && typeof v === 'object' ? v : none; } catch (e) { return none; } };
@@ -41,5 +46,5 @@
     open(location.hash.slice(1));
   }
   PLAY.themeColours = ['#1f6f5c', '#2d5fa8', '#7a4fa3', '#b4541a', '#0f7c8c', '#8a5a12', '#a23b6b', '#a23b3b', '#4a5a9a', '#4c7a1f'];      // one for each theme of chapter 12, in its order
-  window.EXTRAS = { place(name, f) { places[name] = f; }, open, close, button, told, keep, kept, ready };
+  window.EXTRAS = { place(name, f) { places[name] = f; }, open, close, button, told, math, keep, kept, ready };
 })();
