@@ -77,10 +77,10 @@ say aloud: What does learning from examples need? || A function with adjustable 
 topic: Where to go from here
 > picture | places
 ~ enter | 0 | @reading
-~ enter | 1 | @tasks
+~ enter | 1 | @task
 ~ enter | 2 | @feedback
-~ enter | 3 | @deployed
-leaves open: Reading, carrying out tasks, feedback, deployed. Each stage has stories of its own. Which one would you enter first?
+~ enter | 3 | @deployment
+leaves open: Reading, task execution, feedback, deployment. Each stage has stories of its own. Which one would you enter first?
 `, {
   doors: {
     push: `<p>The model gives every token a score <i>z</i>, and the scores become probabilities <i>p</i>. The slope of the loss for the score of token <i>i</i> is</p>

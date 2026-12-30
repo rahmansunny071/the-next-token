@@ -83,7 +83,7 @@ module.exports = {
   // The home page: the nav goes to every chapter, a click on a stage shows its stories only, and every shelf moves sideways to its last story.
   home: page => page.evaluate(async () => {
     const tick = () => new Promise(r => setTimeout(r, 80)), all = s => [...document.querySelectorAll(s)], names = all('#chapters button').map(b => b.textContent).join(' | ');
-    if (names !== 'From a conversation to learning | The machinery | Reading | Carrying out tasks | Feedback | Deployed | Evaluation | Practise what you have seen | The Clinic: what went wrong') return 'the nav has ' + names;
+    if (names !== 'From a conversation to learning | The machinery | Reading (Pre-training) | Task Execution (SFT) | Feedback (Reinforcement Learning) | Deployment | Evaluation | Practise what you have seen | The Clinic: what went wrong') return 'the nav has ' + names;
     if (/Listen/.test(document.querySelector('#home').textContent)) return 'Listen is on the home page';
     for (const b of all('#chapters button')) {
       b.click(); await tick(); const c = document.querySelector('[data-chapter="' + b.textContent + '"]'), top = (c.closest('.stages') || c).getBoundingClientRect().top;

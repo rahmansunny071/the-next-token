@@ -67,7 +67,7 @@ Guide: A person shown the two answers can say which is better in a few seconds.
 ~ judge | @judgements
 ~ likely | @likely
 Guide: With many judgements like this, the model is trained again, so that better answers become more likely and worse ones less likely.
-topic: Deployed
+topic: Deployment
 > picture | deployed
 ~ stage
 ~ type | @type
