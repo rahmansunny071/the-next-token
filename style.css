@@ -216,3 +216,4 @@ svg.line{display:block;width:min(570px,100%);margin:0 0 8px -8px;font-family:sys
 .stories{padding:0 0 0 24px;color:var(--mute);columns:2;column-gap:30px}.stories button{border:0;background:none;text-align:left;padding:7px 8px;font-size:15.5px}.stories .now{background:#e4f0ec;font-weight:600}
 .over-all button{margin-right:10px}
 @media(max-width:700px){.tape{padding:20px}.tape .said{font-size:22px;min-height:220px}.stories{columns:1}}
+.see{margin:10px auto 0;display:block;border:1px solid var(--accent);color:var(--accent);font:15px system-ui,sans-serif}
