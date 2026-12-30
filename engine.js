@@ -265,6 +265,9 @@
     };
   }
 
+  // Opens a story from elsewhere on the page, at a topic: "batching/3".
+  function go(at) { const [name, n] = at.split('/'), card = $('[data-story][href="#' + name + '"]'); history.replaceState(null, '', '#' + name); return tell(card.dataset.story.split(' '), +n || 0); }
+
   function ready() {
     $('#topics').onclick = () => document.body.classList.toggle('outlined');
     $('#pause').onclick = () => setPaused(!paused);
@@ -296,5 +299,5 @@
     });
   }
 
-  window.PLAY = { add(id, script, extra) { scenes[id] = Object.assign({ id, script, doors: {} }, extra); }, widget(n, f) { widgets[n] = f; }, ready, tell, wait, follow, el, esc, parse, scenes, tween, loop, setPaused, clip: () => clip, ended: false };
+  window.PLAY = { add(id, script, extra) { scenes[id] = Object.assign({ id, script, doors: {} }, extra); }, widget(n, f) { widgets[n] = f; }, ready, tell, go, topics, wait, follow, el, esc, parse, scenes, tween, loop, setPaused, clip: () => clip, ended: false };
 })();
