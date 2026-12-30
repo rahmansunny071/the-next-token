@@ -45,6 +45,8 @@
         <a class="card" href="#rank" data-name="What a low-rank change is" data-story="copying-8-rank"><h4>What a low-rank change is</h4><p>Training every weight costs memory and a whole model for each job. Rank says how much a change really contains. At the end you send inputs through a rank 1 change.</p></a>
         <a class="card" href="#lora" data-name="LoRA: two thin matrices beside a frozen one" data-story="copying-9-lora"><h4>LoRA: two thin matrices beside a frozen one</h4><p>An adapter holds a few patterns and a few vectors, and one half starts at zero. At the end you choose how the two halves start and take steps.</p></a>
         <a class="card" href="#adapters" data-name="Where the adapters go, and what they save" data-story="copying-10-adapters"><h4>Where the adapters go, and what they save</h4><p>Freezing a weight takes its gradient away, and not the gradient that travels through it. At the end you place the adapters and read the memory.</p></a>
+        <a class="card" href="#merge" data-name="Merging an adapter, and training with one" data-story="copying-11-merge"><h4>Merging an adapter, and training with one</h4><p>Add the adapter into the weights, or keep a small file for each task. Then the steps, the settings and the faults. At the end you find what went wrong.</p></a>
+        <a class="card" href="#real-run" data-name="A real run, from the data to the score" data-story="copying-12-real"><h4>A real run, from the data to the score</h4><p>A model learns to use memory tools in under nine minutes. What that took, what it gave and what it cost. At the end you audit the rows.</p></a>
       </div>
     </section>
     <section class="stage s2"><svg class="icon" data-stage="2" viewBox="-50 -50 100 100" aria-hidden="true"></svg><h2>Feedback</h2>
@@ -151,6 +153,8 @@
 <script src="voice/copying-8-rank.js"></script>
 <script src="voice/copying-9-lora.js"></script>
 <script src="voice/copying-10-adapters.js"></script>
+<script src="voice/copying-11-merge.js"></script>
+<script src="voice/copying-12-real.js"></script>
 <script src="engine.js"></script>
 <script src="widgets/kitchen.js"></script><script src="pictures/film.js"></script><script src="pictures/opening.js"></script><script src="pictures/opening-3.js"></script><script src="pictures/bottlenecks.js"></script>
 <script src="pictures/opening-4.js"></script>
@@ -206,6 +210,8 @@
 <script src="pictures/rank.js"></script>
 <script src="pictures/lora.js"></script>
 <script src="pictures/adapters.js"></script>
+<script src="pictures/merge.js"></script>
+<script src="pictures/real.js"></script>
 <script src="scripts/opening-1-a-conversation.js"></script><script src="scripts/opening-2-the-next-token.js"></script><script src="scripts/opening-3-where-the-inclinations-come-from.js"></script><script src="scripts/inference-why-the-bottlenecks-differ.js"></script>
 <script src="scripts/opening-4-text-becomes-numbers.js"></script>
 <script src="scripts/opening-5-learning-becomes-arithmetic.js"></script>
@@ -260,6 +266,8 @@
 <script src="scripts/copying-8-rank.js"></script>
 <script src="scripts/copying-9-lora.js"></script>
 <script src="scripts/copying-10-adapters.js"></script>
+<script src="scripts/copying-11-merge.js"></script>
+<script src="scripts/copying-12-real.js"></script>
 <script src="home.js"></script>
 <script>PLAY.ready();</script>
 </body>
