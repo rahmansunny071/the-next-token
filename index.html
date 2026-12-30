@@ -158,6 +158,13 @@
   <section class="under practice"><h2>Practise what you have seen</h2>
     <div class="places">
       <div class="place wide" data-after="infer-21-review"><h3>The clinic</h3><p>Something is wrong. Choose what to check first, and then see the likely cause, the check and the fix.</p>
+        <a class="card" href="#clinic-loss" data-name="The clinic: the training loss" data-story="clinic-loss"><h4>The training loss</h4><p>It is not a number, or a straight line, or nearly zero at once.</p></a>
+        <a class="card" href="#clinic-layers" data-name="The clinic: gradients and layers" data-story="clinic-layers"><h4>Gradients and layers</h4><p>What the loss curve alone does not show: early layers that stand still, and steps that are too large.</p></a>
+        <a class="card" href="#clinic-data" data-name="The clinic: data and tokens" data-story="clinic-data"><h4>Data and tokens</h4><p>Menus in the answers, passages word for word, and a prompt that changed with no changes.</p></a>
+        <a class="card" href="#clinic-tuning" data-name="The clinic: fine-tuning" data-story="clinic-tuning"><h4>Fine-tuning</h4><p>It never stops, it writes the user’s turn, or every answer opens the same way.</p></a>
+        <a class="card" href="#clinic-lora" data-name="The clinic: LoRA" data-story="clinic-lora"><h4>LoRA</h4><p>An adapter that changes nothing, or gives nonsense, or gets worse when it is merged.</p></a>
+        <a class="card" href="#clinic-student" data-name="The clinic: a student and its teacher" data-story="clinic-student"><h4>A student and its teacher</h4><p>The student copies mistakes and habits, and is sure of both.</p></a>
+        <a class="card" href="#clinic-reward" data-name="The clinic: preferences and rewards" data-story="clinic-reward"><h4>Preferences and rewards</h4><p>Reward rises and answers get worse. A first loss that is not 0.693. Groups that teach nothing.</p></a>
         <a class="card" href="#clinic-cache" data-name="The clinic: cache and batching" data-story="clinic-1-cache"><h4>Cache and batching</h4><p>The first token is right and the rest are nonsense. Memory climbs. Long prompts never start.</p></a>
         <a class="card" href="#clinic-tokens" data-name="The clinic: rounding, drawing and guessing" data-story="clinic-2-tokens"><h4>Rounding, drawing and guessing</h4><p>A quantised model that is no faster, a phrase that never ends, and guesses that change the text.</p></a>
         <a class="card" href="#clinic-device" data-name="The clinic: on a device" data-story="clinic-3-device"><h4>On a device</h4><p>Ten times slower, or fast for a minute, or a model that will not load.</p></a>
@@ -259,6 +266,13 @@
 <script src="voice/clinic-1-cache.js"></script>
 <script src="voice/clinic-2-tokens.js"></script>
 <script src="voice/clinic-3-device.js"></script>
+<script src="voice/clinic-loss.js"></script>
+<script src="voice/clinic-layers.js"></script>
+<script src="voice/clinic-data.js"></script>
+<script src="voice/clinic-tuning.js"></script>
+<script src="voice/clinic-lora.js"></script>
+<script src="voice/clinic-student.js"></script>
+<script src="voice/clinic-reward.js"></script>
 <script src="voice/judging-1-loop.js"></script>
 <script src="voice/judging-2-preference.js"></script>
 <script src="voice/judging-3-reward.js"></script>
@@ -406,6 +420,8 @@
 <script src="pictures/bought.js"></script>
 <script src="pictures/others.js"></script>
 <script src="pictures/clinic.js"></script>
+<script src="pictures/clinic-training.js"></script>
+<script src="pictures/clinic-tuning.js"></script>
 <script src="scripts/opening-1-a-conversation.js"></script><script src="scripts/opening-2-the-next-token.js"></script><script src="scripts/opening-3-where-the-inclinations-come-from.js"></script><script src="scripts/inference-why-the-bottlenecks-differ.js"></script>
 <script src="scripts/opening-4-text-becomes-numbers.js"></script>
 <script src="scripts/opening-5-learning-becomes-arithmetic.js"></script>
@@ -491,6 +507,13 @@
 <script src="scripts/clinic-1-cache.js"></script>
 <script src="scripts/clinic-2-tokens.js"></script>
 <script src="scripts/clinic-3-device.js"></script>
+<script src="scripts/clinic-loss.js"></script>
+<script src="scripts/clinic-layers.js"></script>
+<script src="scripts/clinic-data.js"></script>
+<script src="scripts/clinic-tuning.js"></script>
+<script src="scripts/clinic-lora.js"></script>
+<script src="scripts/clinic-student.js"></script>
+<script src="scripts/clinic-reward.js"></script>
 <script src="scripts/judging-1-loop.js"></script>
 <script src="scripts/judging-2-preference.js"></script>
 <script src="scripts/judging-3-reward.js"></script>

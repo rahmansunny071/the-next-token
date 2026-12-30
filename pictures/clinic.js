@@ -26,7 +26,10 @@
       };
     });
   }
+  // Bars that stand side by side, with heights from 0 to 1.
+  const dist = async (g, l, o) => { o = Object.assign({ x: 0, w: 60, gap: 14, h: 120 }, o); const b = []; for (const [i, v] of l.entries()) { b.push(box(g, o.x + i * (o.w + o.gap), 4 + o.h * (1 - v), o.w, o.h * v, (o.c && o.c[i]) || C.blue, { rx: 5 })); await wait(90); } line(g, `M${o.x - 6} ${o.h + 6} H${o.x + l.length * (o.w + o.gap)}`, '#b9ab88', 3); return b; };
   const all = (part, l) => l.forEach((o, i) => sheet(part + '-' + (i + 1), o));
+  PLAY.film.clinic = { all, text, words, bars, chart, room, caches, dist };
 
   all('clinic-1-cache', [
     { async see(g) { await words(g, 0, 40, [['The', SKY, C.ink], ['capital', SKY, C.ink], ['of', SKY, C.ink], ['France', SKY, C.ink], ['is', SKY, C.ink]]); await wait(300); await words(g, 480, 40, [['Paris', C.green]]); text(g, 480, 95, 'right', C.green); await wait(600); await words(g, 580, 40, range(6).map(() => ['?', RED])); text(g, 585, 95, 'nonsense', RED); },
@@ -55,7 +58,6 @@
       async why(g) { room(g, 0, 30, 560, 104, 'memory'); const l = []; for (const i of range(4)) { const b = block(g, 12 + i * 136, 46, 126, 72, 'prefix', C.blue, 25); show(b); l.push(b); await wait(120); } await wait(600); for (const i of [3, 2, 1]) { fly(l[i], 600 - i * 136, 0, 800).catch(() => {}); fade(l[i], 0, 1100).catch(() => {}); show(block(g, 12 + i * 136, 46, 126, 72, 'running', C.orange, 25)); await wait(650); } text(g, 600, 92, 'dropped', RED, 26); }, fix: ['more memory', 'fewer distinct prefixes'] },
   ]);
 
-  const dist = async (g, l, o) => { o = Object.assign({ x: 0, w: 60, gap: 14, h: 120 }, o); const b = []; for (const [i, v] of l.entries()) { b.push(box(g, o.x + i * (o.w + o.gap), 4 + o.h * (1 - v), o.w, o.h * v, (o.c && o.c[i]) || C.blue, { rx: 5 })); await wait(90); } line(g, `M${o.x - 6} ${o.h + 6} H${o.x + l.length * (o.w + o.gap)}`, '#b9ab88', 3); return b; };
   all('clinic-2-tokens', [
     { async see(g) { await bars(g, [['benchmarks', .85, C.green, 'hold'], ['arithmetic, code', .4, RED, 'get worse']], { x: 225, w: 500, h: 52, gap: 74 }); line(g, 'M650 0 V140', C.mute, 3); },
       async why(g) { const b = await dist(g, [.92, .9, .94, .3, .92, .35, .9, .93], { h: 110 }); await wait(600); [3, 5].forEach(i => b[i].setAttribute('fill', RED)); line(g, 'M-6 28 H590', C.orange, 5); text(g, 610, 36, 'the average', C.orange, 27); text(g, 610, 90, 'the damage', RED, 27); }, check: ['your own task, not only a general benchmark'] },
