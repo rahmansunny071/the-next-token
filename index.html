@@ -63,6 +63,7 @@
         <a class="card" href="#clip" data-name="Using a batch again: the ratio and the clip" data-story="judging-7-clip"><h4>Using a batch again: the ratio and the clip</h4><p>Writing answers is expensive, so PPO learns from one batch several times. A ratio counts the old answers again, and a clip stops it in time. At the end you take the steps.</p></a>
         <a class="card" href="#value-model" data-name="The value model: what is usual for this prompt" data-story="judging-8-value"><h4>The value model: what is usual for this prompt</h4><p>A second model learns what the policy usually scores on each prompt, so that every token gets its own credit. At the end you blend the credit.</p></a>
         <a class="card" href="#kl-penalty" data-name="Staying close: reward hacking and the KL penalty" data-story="judging-9-close"><h4>Staying close: reward hacking and the KL penalty</h4><p>The score climbs while the answers get worse. A frozen copy of the policy, and a price for moving away from it, hold that back. At the end you set the price.</p></a>
+        <a class="card" href="#one-iteration" data-name="One iteration of PPO, followed through one token" data-story="judging-10-iteration"><h4>One iteration of PPO, followed through one token</h4><p>The reward, the penalty, the prediction and the clip, all acting on the token lock. Then the four models, and the bill. At the end you switch parts off.</p></a>
       </div>
     </section>
     <section class="stage s3"><svg class="icon" data-stage="3" viewBox="-50 -50 100 100" aria-hidden="true"></svg><h2>Deployed</h2>
@@ -180,6 +181,7 @@
 <script src="voice/judging-7-clip.js"></script>
 <script src="voice/judging-8-value.js"></script>
 <script src="voice/judging-9-close.js"></script>
+<script src="voice/judging-10-iteration.js"></script>
 <script src="engine.js"></script>
 <script src="widgets/kitchen.js"></script><script src="pictures/film.js"></script><script src="pictures/opening.js"></script><script src="pictures/opening-3.js"></script><script src="pictures/bottlenecks.js"></script>
 <script src="pictures/opening-4.js"></script>
@@ -249,6 +251,7 @@
 <script src="pictures/clip.js"></script>
 <script src="pictures/value.js"></script>
 <script src="pictures/close.js"></script>
+<script src="pictures/iteration.js"></script>
 <script src="scripts/opening-1-a-conversation.js"></script><script src="scripts/opening-2-the-next-token.js"></script><script src="scripts/opening-3-where-the-inclinations-come-from.js"></script><script src="scripts/inference-why-the-bottlenecks-differ.js"></script>
 <script src="scripts/opening-4-text-becomes-numbers.js"></script>
 <script src="scripts/opening-5-learning-becomes-arithmetic.js"></script>
@@ -317,6 +320,7 @@
 <script src="scripts/judging-7-clip.js"></script>
 <script src="scripts/judging-8-value.js"></script>
 <script src="scripts/judging-9-close.js"></script>
+<script src="scripts/judging-10-iteration.js"></script>
 <script src="home.js"></script>
 <script>PLAY.ready();</script>
 </body>
