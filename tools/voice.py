@@ -26,6 +26,7 @@ SAY = [
   (r'\btop-p\b',                  'top P',            r'\btop[- ]?p\b',                         'Sampling with top-p keeps the most likely tokens.'),
   (r'\btop-k\b',                  'top K',            r'\btop[- ]?k\b',                         'Sampling with top-k keeps the most likely tokens.'),
   (r'\b[Tt]oo small\b',           'too small',        r'\btwo small\b',                          'Too small wastes steps.'),
+  (r'(?<=\d) ?GB\b',              ' gigabytes',       r'(?<=\d) ?GB\b',                       'The model needs 8 GB to run.'),
   (r'\bpass\^k\b',                'pass hat K',       r'\bpass[- ]hat[- ]k\b',                  'The second measure is pass^k for the agent.'),
   (r'\bpass@k\b',                 'pass at K',        r'\bpass(?:ed)? at K\b',                  'The first measure is pass@k for the agent.'),
 ]
