@@ -15,6 +15,7 @@
     <section class="stage s0"><svg class="icon" data-stage="0" viewBox="-50 -50 100 100" aria-hidden="true"></svg><h2>Reading</h2>
       <div class="place"><h3>Pretraining</h3><p>Predict the next token, measure how wrong you were, adjust.</p>
         <a class="card" href="#objective" data-name="What makes the scores good" data-story="pretraining-1-objective"><h4>What makes the scores good</h4><p>The text is its own supervision: the loss of a text, what a model that knows nothing should score, and the push that every score gets. At the end the scores are yours.</p></a>
+        <a class="card" href="#perplexity" data-name="How unsure is the model?" data-story="pretraining-2-perplexity"><h4>How unsure is the model?</h4><p>A loss said as a number of choices, and why two models with different tokenizers need another unit. At the end you cut the word.</p></a>
       </div>
     </section>
     <section class="stage s1"><svg class="icon" data-stage="1" viewBox="-50 -50 100 100" aria-hidden="true"></svg><h2>Carrying out tasks</h2>
@@ -80,6 +81,7 @@
 <script src="voice/transformer-8-assembled.js"></script>
 <script src="voice/transformer-9-experts.js"></script>
 <script src="voice/pretraining-1-objective.js"></script>
+<script src="voice/pretraining-2-perplexity.js"></script>
 <script src="engine.js"></script>
 <script src="widgets/kitchen.js"></script><script src="pictures/film.js"></script><script src="pictures/opening.js"></script><script src="pictures/opening-3.js"></script><script src="pictures/bottlenecks.js"></script>
 <script src="pictures/opening-4.js"></script>
@@ -101,6 +103,7 @@
 <script src="pictures/assembled.js"></script>
 <script src="pictures/experts.js"></script>
 <script src="pictures/objective.js"></script>
+<script src="pictures/perplexity.js"></script>
 <script src="scripts/opening-1-a-conversation.js"></script><script src="scripts/opening-2-the-next-token.js"></script><script src="scripts/opening-3-where-the-inclinations-come-from.js"></script><script src="scripts/inference-why-the-bottlenecks-differ.js"></script>
 <script src="scripts/opening-4-text-becomes-numbers.js"></script>
 <script src="scripts/opening-5-learning-becomes-arithmetic.js"></script>
@@ -121,6 +124,7 @@
 <script src="scripts/transformer-8-assembled.js"></script>
 <script src="scripts/transformer-9-experts.js"></script>
 <script src="scripts/pretraining-1-objective.js"></script>
+<script src="scripts/pretraining-2-perplexity.js"></script>
 <script src="home.js"></script>
 <script>PLAY.ready();</script>
 </body>
