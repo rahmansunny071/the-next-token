@@ -16,7 +16,7 @@ To add a story, put its card inside its place in `index.html`, and take `empty` 
 
 ## Practising
 
-**The clinic** (`#clinic-cache`, `#clinic-tokens`, `#clinic-device`) starts from what goes wrong. Its three stories hold the 29 inference problems of chapter 14, sections 8 to 10. A case is a topic: the symptom, eight seconds to choose what to check first (`check:`), the likely cause, the check and the fix where the chapter has them, and a button to the topic that explains it (`see:`). The choices that are not the cause are the causes of other cases. All its pictures are sheets of the same form, in `pictures/clinic.js`.
+**The clinic** (addresses that start with `#clinic-`) starts from what goes wrong. Its ten stories hold 90 of the problems of chapter 14: training, data, fine-tuning, LoRA, distillation, rewards and inference. The 11 on evaluation wait for the evaluation stories. The two on embedding models are left out, because no story introduces an embedding model. A case is a topic: the symptom, eight seconds to choose what to check first (`check:`), the likely cause, the check and the fix where the chapter has them, and a button to the topic that explains it (`see:`). The choices that are not the cause are the causes of other cases. All pictures are sheets of the same form: the sheet is in `pictures/clinic.js`, and the cases are there and in `pictures/clinic-training.js` and `pictures/clinic-tuning.js`.
 
 Under the places of the home page are the places to practise in. Each has its own address and does not touch the stories.
 
