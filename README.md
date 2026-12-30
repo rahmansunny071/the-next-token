@@ -140,7 +140,7 @@ The five opening scenes play as one continuous story. The other scenes are stori
 - `widgets/kitchen.js` the chapter 7 formulas, and the dials to play with at the end of the cook and the porter.
 - `voice/` the recordings, in one folder for each scene, and `<scene>.js` with the start time of each word. `index.html` loads that file, so a new scene needs a line there
 - `tools/voice.py` records new or changed lines (see "Recording the voice"), and `tools/voice_test.py` tests how it judges a take; `tools/lines.js` lists the spoken lines
-- `tools/play.js` a robot viewer that opens each story, clicks nothing, and checks that it plays to its end (`npm i --no-save puppeteer-core@24`, then `node tools/play.js`)
+- `tools/play.js` a robot viewer that opens each story, clicks nothing, and checks that it plays to its end (`npm i --no-save puppeteer-core@24`, then `node tools/play.js`). It plays 5 stories at a time; `JOBS=2` makes that 2
 - `tools/faithful.js` compares a scene script with the chapters it is taken from (see "Checking a script against the chapters"); `tools/faithful.test.js` tests it
 - `tools/check.js` checks without a browser that every script parses, every topic with math has a spoken line that points to it, every spoken line is recorded and every file is there, and runs the tests of `tools/faithful.js` and `tools/voice.py`
 
