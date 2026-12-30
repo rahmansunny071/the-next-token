@@ -65,4 +65,12 @@ assert.throws(() => read(chapter('    A loose line.')), /cannot read/);
 assert.throws(() => read(chapter('    - **What it costs.** Room.')), /not complete/);
 assert.throws(() => read(chapter('', '| [Lever](#lever) | Dials | x |')), /lookup list and the entries differ: Lever, Knob/);
 assert.throws(() => read(chapter('    - **Where it is used.** In $\\zeta$.\n    - **What it costs.** Room.')), /Cannot write \\zeta/);
+
+// The order of a deck, and the way back of a missed card
+global.CONCEPTS = { cards: ['a', 'b', 'c'].map(name => ({ name, asks: [{ q: '1' }, { q: '2' }] })) };
+const { order, again, ALL } = require('../cards.js'), ids = l => l.map(k => k.id).join(' ');
+assert.strictEqual(ids(order(ALL, {})), 'a|1 b|1 c|1 a|2 b|2 c|2');
+assert.strictEqual(ids(order(ALL, { 'c|2': 'missed', 'a|1': 'known' })), 'c|2 b|1 c|1 a|2 b|2 a|1', 'missed first, known last');
+assert.deepStrictEqual(again([1, 2, 3, 4, 5, 6], 'x'), [1, 2, 3, 4, 'x', 5, 6], 'a missed card comes back after four others');
+assert.deepStrictEqual(again([1, 2], 'x'), [1, 2, 'x']);
 console.log('ok');

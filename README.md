@@ -18,7 +18,7 @@ To add a story, put its card inside its place in `index.html`, and take `empty` 
 
 Under the places of the home page are the places to practise in. Each has its own address and does not touch the stories.
 
-- **Flash cards** (`#cards`): ten decks, one for each theme of chapter 12. The front names a concept and asks one thing; the card turns itself after a pause, and a tap or Enter turns it sooner. The back has the chapter's answer, what the concept is, and a button to the topic that tells it. The space bar makes it wait. The cards are silent.
+- **Flash cards** (`#cards`): ten decks, one for each theme of chapter 12. The front names a concept and asks one thing; the card turns itself after a pause, and a tap or Enter turns it sooner. The back has the chapter's answer, what the concept is, and a button to the topic that tells it. The space bar makes it wait. The cards are silent. "I missed it" brings a card back after four others and, on the next visit, first in its deck; "Cards you missed" collects them from every deck. "I knew it" moves a card to the end of its deck. The marks are kept in this browser only.
 
 ## The samples
 
