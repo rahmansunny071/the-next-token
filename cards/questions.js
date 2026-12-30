@@ -1,0 +1,13 @@
+// The questions of the board. ask and says are the chapters' own words; tools/cards.js --check looks them up in the lab.
+//   from: the chapter    ask: the question    lead: what the chapter says about the question    need: how many cards to find
+//   right: the cards that answer it    says: the chapter's whole answer, which can name things that have no card
+window.QUESTIONS = [
+  { from: 'ch12_concepts_inverted.md', ask: 'A training step for GPT-2 small does not fit in memory at a batch of 32. Name three concepts that help, and what each one costs.', need: 3, right: ['Gradient accumulation', 'Activation checkpointing', 'Mixed precision', 'Batch size', 'LoRA', 'Distributed training'] },
+  { from: 'ch12_concepts_inverted.md', ask: 'Name four concepts that replace a label written by a person with something cheaper.', need: 4, right: ['Pretraining on raw text', 'The next-token objective', 'Preference pairs', 'The reward model', 'A model as the judge (RLAIF)', 'Verifiable rewards', 'Synthetic data and rejection sampling', 'In-batch negatives', 'A written constitution'], says: 'raw text, a comparison, a program that checks, or another model' },
+  { from: 'ch07_inference.md', ask: 'TTFT is high on long prompts', lead: 'What do you reach for?', need: 1, right: ['Prefix caching'], says: 'Prefix caching, prompt compression, a model with sparse attention, then more compute' },
+  { from: 'ch07_inference.md', ask: "Text freezes when someone else's long prompt arrives", lead: 'What do you reach for?', need: 1, right: ['Chunked prefill'], says: 'Chunked prefill, or disaggregation' },
+  { from: 'ch07_inference.md', ask: 'TPOT is high at a small batch', lead: 'What do you reach for?', need: 2, right: ['Quantisation', 'Speculative decoding'], says: 'Weight quantisation, speculative decoding' },
+  { from: 'ch07_inference.md', ask: 'TPOT is high at a large batch or long context', lead: 'What do you reach for?', need: 1, right: ['Grouped-query attention (GQA)', 'Context length', 'Batch size'], says: 'A model with GQA, MLA or sparse attention, an 8-bit cache, shorter context, a smaller batch' },
+  { from: 'ch07_inference.md', ask: 'Requests are refused or preempted', lead: 'What do you reach for?', need: 3, right: ['Paged cache', 'Admission control', 'Quantisation'], says: 'Paging, a token budget, quantising the weights or the cache, moving idle caches out' },
+  { from: 'ch07_inference.md', ask: 'Cost per token is high and the chip is mostly idle', lead: 'What do you reach for?', need: 1, right: ['Continuous batching'], says: 'Continuous batching, and more traffic per machine' },
+];

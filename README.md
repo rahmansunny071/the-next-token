@@ -19,7 +19,7 @@ To add a story, put its card inside its place in `index.html`, and take `empty` 
 Under the places of the home page are the places to practise in. Each has its own address and does not touch the stories.
 
 - **Flash cards** (`#cards`): ten decks, one for each theme of chapter 12. The front names a concept and asks one thing; the card turns itself after a pause, and a tap or Enter turns it sooner. The back has the chapter's answer, what the concept is, and a button to the topic that tells it. The space bar makes it wait. The cards are silent. "I missed it" brings a card back after four others and, on the next visit, first in its deck; "Cards you missed" collects them from every deck. "I knew it" moves a card to the end of its deck. The marks are kept in this browser only.
-- **The board** (`#board`): the same 103 concepts as cards, with the whole entry of chapter 12 on each. A story that has played to its end earns the cards of the concepts it tells, and shows them at its end; `cards/places.js` says which. Cards that are not earned yet are pale, and can be read too.
+- **The board** (`#board`): the same 103 concepts as cards, with the whole entry of chapter 12 on each. A story that has played to its end earns the cards of the concepts it tells, and shows them at its end; `cards/places.js` says which. Cards that are not earned yet are pale, and can be read too. The board groups them by what they are for (chapter 12's themes), by phase, with a line that joins the phases of one idea, and by what they do to the work (chapter 7's review, which covers the optimisations of inference only). "Ask me" asks questions of chapters 7 and 12 that are answered by picking cards; they are in `cards/questions.js`.
 
 ## The samples
 
@@ -235,7 +235,7 @@ It does not see numbers that `pictures/` and `widgets/` draw or compute on their
 
     LAB=~/Documents/llm-fundamentals-lab node tools/cards.js
 
-It reads the entries of chapter 12 and writes `cards/concepts.js`: 103 concepts under ten themes, with 319 questions. Run it again after the chapter changes. `--check` only says whether the file is up to date. The words are the chapter's; a sentence that only points to a table of the chapter's appendix is left out, because the tables are not in the app. An entry with a line the tool does not know stops it, so nothing is dropped in silence.
+It reads the entries of chapter 12 and writes `cards/concepts.js`: 103 concepts under ten themes, with 319 questions. Run it again after the chapter changes. `--check` only says whether the file is up to date, and whether the board's questions are still in the chapters. The words are the chapter's; a sentence that only points to a table of the chapter's appendix is left out, because the tables are not in the app. An entry with a line the tool does not know stops it, so nothing is dropped in silence.
 A new concept also needs a line in `cards/places.js`, and so does a concept that a new story tells. `tools/check.js` says which one is missing.
 
 ## Putting it online
