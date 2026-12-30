@@ -22,6 +22,8 @@ Guide: Here is the causal mask as a square. Each row is one position, and each c
 Guide: The first position sees only itself. The second sees the first and itself. The last one sees them all.
 ~ one | @weight
 Guide: The first position has a single weight, and that weight is 1. So its output is exactly its own value.
+door: formula | allowed
+math: To see the rule behind this square, press Show the math.
 topic: Mask the scores
 > picture | mask-row
 ~ forbid | @scores
@@ -30,6 +32,8 @@ Guide: The mask is applied to the scores, before the softmax. The score of every
 ~ softmax | @softmax
 ~ sum | @sum
 Guide: The softmax gives those positions a weight of exactly zero, and the remaining weights still sum to 1.
+door: formula | infinity
+math: To see what the softmax does with minus infinity, press Show the math.
 topic: After the softmax is too late
 > picture | mask-late
 ~ softmax
@@ -37,6 +41,8 @@ topic: After the softmax is too late
 ~ zero | @no
 ~ sum | @1
 Guide: Then the row no longer sums to 1. The order matters: mask the scores, before the softmax.
+door: derivation | late
+math: To see the missing share, press Show the math.
 topic: Padding
 > picture | padding
 ~ stack | @stacking
@@ -47,19 +53,32 @@ Guide: Every row of the block must be the same length, and real sentences are no
 ~ grid | @padding
 ~ both | @together
 Guide: The padding mask forbids it. Both masks can be used together: a position is allowed only if both allow it.
-door: formula | infinity
+door: formula | both
+math: To see both rules together, press Show the math.
 ~ again | @answer
 say aloud: Why is the mask applied before the softmax? || So that the forbidden positions get a weight of exactly zero, and the remaining weights still sum to 1.
 ~ several
 leaves open: Every position now has one set of weights. Is one set enough for a token that needs several things at once?
 topic: Mask it yourself
 > picture | mask-yourself
+math: All the math of this story is under Show the math.
 > play
 `, {
   doors: {
-    infinity: `<p>Under the causal mask, position <i>i</i> may look at position <i>j</i> only if</p>
+    both: `<p>With both masks, position <i>i</i> may look at position <i>j</i> only if</p>
+      <div class="math"><i>j</i> ≤ <i>i</i> &nbsp; and &nbsp; <i>j</i> is not padding</div>
+      <p>Every other score is set to −∞ before the softmax.</p>
+      <p class="mute">Chapter 2, section 3, "Masks".</p>`,
+    late: `<p>The softmax makes all the weights of a row sum to 1:</p>
+      <div class="math"><i>A</i><sub>i1</sub> + <i>A</i><sub>i2</sub> + … + <i>A<sub>in</sub></i> = 1</div>
+      <p>Setting some of them to zero afterwards takes their share away, so what is left is</p>
+      <div class="math">1 − (the weights that were removed)</div>
+      <p class="mute">Chapter 2, section 3, "Masks".</p>`,
+    allowed: `<p>Under the causal mask, position <i>i</i> may look at position <i>j</i> only if</p>
       <div class="math"><i>j</i> ≤ <i>i</i></div>
-      <p>The score of every forbidden position is set to −∞ before the softmax. Since</p>
+      <p>For the first position only <i>j</i> = 1 is left. Its single weight is 1, so its output is its own value.</p>
+      <p class="mute">Chapter 2, section 3, "Masks".</p>`,
+    infinity: `<p>The score of every forbidden position is set to −∞ before the softmax. Since</p>
       <div class="math"><i>e</i><sup>−∞</sup> = 0</div>
       <p>those positions add nothing to the sum that the softmax divides by. They get a weight of exactly zero, and the remaining weights still sum to 1.</p>
       <p class="mute">Chapter 2, section 3, "Masks".</p>`,

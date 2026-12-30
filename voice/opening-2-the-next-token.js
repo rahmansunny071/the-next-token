@@ -105,6 +105,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 8.12
 ]
 },
+"Guide|To see how scores become these probabilities, press Show the math.": {
+"id": "opening-2-the-next-token/afa2904237",
+"d": 3.71,
+"s": [
+0.0,
+0.19,
+0.37,
+0.62,
+0.99,
+1.36,
+1.61,
+2.66,
+2.97,
+3.22,
+3.4
+]
+},
 "Asker|\"mutex\" had a 20% chance. If you send the same message again, the third token will be...": {
 "id": "opening-2-the-next-token/c07f67d0c5",
 "d": 6.63,
@@ -229,6 +246,22 @@ window.VOICE=Object.assign(window.VOICE||{},{
 2.69
 ]
 },
+"Guide|To see the stretches as sums, press Show the math.": {
+"id": "opening-2-the-next-token/dcf1112156",
+"d": 2.69,
+"s": [
+0.0,
+0.17,
+0.34,
+0.51,
+1.03,
+1.2,
+1.72,
+2.0,
+2.23,
+2.4
+]
+},
 "Guide|The model only ever answers one question: what comes next? The probability of a whole text is its next-token predictions multiplied together.": {
 "id": "opening-2-the-next-token/d011fe1b80",
 "d": 9.13,
@@ -255,6 +288,24 @@ window.VOICE=Object.assign(window.VOICE||{},{
 7.22,
 7.92,
 8.62
+]
+},
+"Guide|To see the formula for a whole text, press Show the math.": {
+"id": "opening-2-the-next-token/5bac593bf9",
+"d": 3.18,
+"s": [
+0.0,
+0.17,
+0.33,
+0.5,
+1.0,
+1.23,
+1.39,
+1.67,
+2.23,
+2.51,
+2.73,
+2.9
 ]
 },
 "Asker|Where do these probabilities come from?": {

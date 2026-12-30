@@ -11,6 +11,17 @@ for (const dir of ['.', 'pictures', 'scripts', 'widgets', 'tools']) for (const f
   if (dir !== '.' && dir !== 'tools' && !loads.includes(file)) bad.push(file + ' is not loaded by index.html');
 }
 for (const f of fs.readdirSync(path.join(root, 'scripts'))) for (const need of ['source:', 'topic:']) if (!new RegExp('^' + need, 'm').test(read('scripts/' + f))) bad.push('scripts/' + f + ' has no "' + need + '" line');
+// Math is announced: a topic with a "door:" line has a "math:" line after it, and a "math:" line has a door before it.
+for (const f of fs.readdirSync(path.join(root, 'scripts'))) {
+  let topic = '', waiting = false, any = false;
+  const close = () => { if (waiting) bad.push('scripts/' + f + ': "' + topic + '" has math, but no "math:" line after its last door points to it'); waiting = false; };
+  for (const l of read('scripts/' + f).split('\n')) {
+    if (l.startsWith('topic:')) { close(); topic = l.slice(6).trim(); }
+    else if (l.startsWith('door:')) waiting = any = true;
+    else if (l.startsWith('math:')) { if (!any) bad.push('scripts/' + f + ': "' + topic + '" points to math before the story has any'); waiting = false; }
+  }
+  close();
+}
 const recorded = { VOICE: {} }; for (const f of fs.readdirSync(path.join(root, 'voice')).filter(f => f.endsWith('.js'))) { new Function('window', read('voice/' + f))(recorded); if (!loads.includes('voice/' + f)) bad.push('voice/' + f + ' is not loaded by index.html'); }
 const voice = recorded.VOICE;
 const lines = JSON.parse(execFileSync('node', [path.join(__dirname, 'lines.js')], { encoding: 'utf8' }));

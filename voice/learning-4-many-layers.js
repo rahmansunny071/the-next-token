@@ -70,6 +70,21 @@ window.VOICE=Object.assign(window.VOICE||{},{
 5.17
 ]
 },
+"Guide|To see the whole product, press Show the math.": {
+"id": "learning-4-many-layers/899ac2ed2e",
+"d": 2.39,
+"s": [
+0.0,
+0.17,
+0.33,
+0.5,
+0.78,
+1.44,
+1.72,
+1.94,
+2.11
+]
+},
 "Guide|Multiplying many numbers together is unforgiving. If the typical factor is a little below 1, the product shrinks with depth. If it is a little above 1, it grows.": {
 "id": "learning-4-many-layers/42d15e068b",
 "d": 9.83,
@@ -198,6 +213,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 5.08
 ]
 },
+"Guide|To see more factors, and more layers, press Show the math.": {
+"id": "learning-4-many-layers/9011b52083",
+"d": 3.11,
+"s": [
+0.0,
+0.17,
+0.33,
+0.56,
+1.17,
+1.39,
+1.61,
+2.17,
+2.45,
+2.67,
+2.84
+]
+},
 "Guide|When the product shrinks, the early layers receive a gradient that is almost zero. Their weights barely move, so they stay close to their random starting values. This is the vanishing gradient problem.": {
 "id": "learning-4-many-layers/cd45306850",
 "d": 11.71,
@@ -276,6 +308,22 @@ window.VOICE=Object.assign(window.VOICE||{},{
 12.75,
 13.24,
 13.45
+]
+},
+"Guide|To see ten quarters multiplied together, press Show the math.": {
+"id": "learning-4-many-layers/2c1da5057f",
+"d": 3.33,
+"s": [
+0.0,
+0.18,
+0.35,
+0.58,
+1.05,
+1.69,
+2.34,
+2.63,
+2.86,
+3.04
 ]
 },
 "Guide|When the product grows, gradients become enormous. One update throws the weights far across the landscape, and the loss jumps. This is the exploding gradient problem.": {
@@ -359,6 +407,22 @@ window.VOICE=Object.assign(window.VOICE||{},{
 6.16,
 6.48,
 6.66
+]
+},
+"Guide|To see how fast it grows, press Show the math.": {
+"id": "learning-4-many-layers/a5871ad2b3",
+"d": 2.56,
+"s": [
+0.0,
+0.17,
+0.34,
+0.57,
+0.85,
+1.02,
+1.59,
+1.88,
+2.1,
+2.28
 ]
 },
 "Guide|Each fix takes hold of one part of the product. Initialisation controls the weights at the start. The aim is for a layer's output to have the same spread as its input.": {
@@ -561,6 +625,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 8.75
 ]
 },
+"Guide|To see the math of these fixes, press Show the math.": {
+"id": "learning-4-many-layers/6ef627abff",
+"d": 2.82,
+"s": [
+0.0,
+0.18,
+0.35,
+0.53,
+0.76,
+0.94,
+1.17,
+1.82,
+2.11,
+2.35,
+2.52
+]
+},
 "Guide|GPT-2 small is 12 layers deep. Every one of them has two residual connections, two normalisation layers and an activation of the ReLU family. Models of this kind are trained with clipping and warm-up.": {
 "id": "learning-4-many-layers/e7aa08ec7a",
 "d": 13.7,
@@ -646,6 +727,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 2.45,
 2.82,
 3.18
+]
+},
+"Guide|All the math of this story is under Show the math.": {
+"id": "learning-4-many-layers/85650129e2",
+"d": 2.71,
+"s": [
+0.0,
+0.19,
+0.38,
+0.63,
+0.82,
+1.07,
+1.45,
+1.64,
+1.95,
+2.21,
+2.39
 ]
 }
 });

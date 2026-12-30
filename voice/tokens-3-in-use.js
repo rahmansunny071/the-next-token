@@ -124,6 +124,22 @@ window.VOICE=Object.assign(window.VOICE||{},{
 6.91
 ]
 },
+"Guide|To see the rule for English, press Show the math.": {
+"id": "tokens-3-in-use/e7e24745b7",
+"d": 2.58,
+"s": [
+0.0,
+0.17,
+0.34,
+0.52,
+0.75,
+0.98,
+1.61,
+1.89,
+2.12,
+2.29
+]
+},
 "Guide|The training text had \"bun\" only once, so its letters were never merged. It breaks into many small pieces.": {
 "id": "tokens-3-in-use/9b31d94701",
 "d": 6.29,
@@ -212,6 +228,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 6.26
 ]
 },
+"Guide|To see how bytes become characters again, press Show the math.": {
+"id": "tokens-3-in-use/84c43094d4",
+"d": 3.48,
+"s": [
+0.0,
+0.18,
+0.37,
+0.61,
+0.98,
+1.34,
+1.89,
+2.44,
+2.75,
+2.99,
+3.17
+]
+},
 "Asker|Ask a model to count the letters in \"hug\". What does it receive?": {
 "id": "tokens-3-in-use/b0ecc54fef",
 "d": 4.52,
@@ -292,6 +325,25 @@ window.VOICE=Object.assign(window.VOICE||{},{
 9.36,
 9.58,
 9.85
+]
+},
+"Guide|To see what the same cuts do to numbers, press Show the math.": {
+"id": "tokens-3-in-use/ef07ec2f33",
+"d": 3.22,
+"s": [
+0.0,
+0.17,
+0.34,
+0.57,
+0.73,
+1.02,
+1.3,
+1.47,
+1.64,
+2.26,
+2.54,
+2.77,
+2.94
 ]
 },
 "Guide|Now change one letter to a capital. The merges were learned on the small \"h\", so the word is cut in a different place.": {
@@ -500,6 +552,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 5.11,
 5.28,
 5.61
+]
+},
+"Guide|All the math of this story is under Show the math.": {
+"id": "tokens-3-in-use/85650129e2",
+"d": 2.71,
+"s": [
+0.0,
+0.19,
+0.38,
+0.63,
+0.82,
+1.07,
+1.45,
+1.64,
+1.95,
+2.21,
+2.39
 ]
 }
 });

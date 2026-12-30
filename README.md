@@ -64,14 +64,14 @@ The five opening scenes play as one continuous story. The other scenes are stori
 
 - `scripts/` one file per scene. The scene is plain text inside the file: read and mark these up.
 - `home.js` draws the home page's four stages and marks the finished stories.
-- `engine.js` plays a script. The line formats are listed at its top.
+- `engine.js` plays a script. The line formats are listed at its top. Math goes on `door:` lines at the end of the topic it belongs to, followed by a `math:` line, which is spoken and lights up the "Show the math" button. The panel opens at the math of the topic being told, with the earlier topics below, and the story waits while it is open.
 - `pictures/` the animated pictures: `film.js` is the drawing kit, `opening.js`, `opening-3.js`, `opening-4.js`, `opening-5.js`, `learning.js`, `network.js`, `backward.js`, `depth.js`, `tokens.js`, `table.js`, `usage.js`, `attention.js`, `masks.js`, `heads.js`, `position.js`, `feed-forward.js`, `residual.js`, `normalisation.js`, `assembled.js`, `experts.js` and `bottlenecks.js` draw the stories. `opening-3.js` also holds the strip of four stages, as `PLAY.film.strip`, and the drawings that later scenes use again, as `PLAY.film.things`. A line starting with `~` in a scene script plays a picture's action at a chosen word.
 - `widgets/kitchen.js` the chapter 7 formulas, and the dials to play with at the end of the cook and the porter.
 - `voice/` the recordings, in one folder for each scene, and `<scene>.js` with the start time of each word. `index.html` loads that file, so a new scene needs a line there
 - `tools/voice.py` records new or changed lines (see "Recording the voice"), and `tools/voice_test.py` tests how it judges a take; `tools/lines.js` lists the spoken lines
 - `tools/play.js` a robot viewer that opens each story, clicks nothing, and checks that it plays to its end (`npm i --no-save puppeteer-core@24`, then `node tools/play.js`)
 - `tools/faithful.js` compares a scene script with the chapters it is taken from (see "Checking a script against the chapters"); `tools/faithful.test.js` tests it
-- `tools/check.js` checks without a browser that every script parses, every spoken line is recorded and every file is there, and runs the tests of `tools/faithful.js` and `tools/voice.py`
+- `tools/check.js` checks without a browser that every script parses, every topic with math has a spoken line that points to it, every spoken line is recorded and every file is there, and runs the tests of `tools/faithful.js` and `tools/voice.py`
 
 ## Recording the voice
 

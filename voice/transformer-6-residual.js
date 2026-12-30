@@ -181,6 +181,25 @@ window.VOICE=Object.assign(window.VOICE||{},{
 6.75
 ]
 },
+"Guide|To see what doing nothing asks of a layer, press Show the math.": {
+"id": "transformer-6-residual/b37dfee719",
+"d": 3.35,
+"s": [
+0.0,
+0.17,
+0.35,
+0.58,
+0.87,
+1.21,
+1.5,
+1.67,
+1.85,
+2.37,
+2.66,
+2.89,
+3.06
+]
+},
 "Guide|The fix is to ask the layer for something else. Do not ask for the result. Ask for the difference between the result and the input, and add the input back.": {
 "id": "transformer-6-residual/3f5f639be9",
 "d": 8.98,
@@ -265,6 +284,25 @@ window.VOICE=Object.assign(window.VOICE||{},{
 4.41
 ]
 },
+"Guide|To see the one plus sign that does it, press Show the math.": {
+"id": "transformer-6-residual/8e4d3aad50",
+"d": 3.07,
+"s": [
+0.0,
+0.17,
+0.34,
+0.5,
+0.73,
+1.01,
+1.28,
+1.51,
+1.73,
+2.12,
+2.4,
+2.63,
+2.79
+]
+},
 "Guide|The transformer has this path around both parts of a layer, attention and the feed-forward network. GPT-2 small has 12 layers, with two additions in each.": {
 "id": "transformer-6-residual/edae21a7a9",
 "d": 10.37,
@@ -345,6 +383,21 @@ window.VOICE=Object.assign(window.VOICE||{},{
 5.09
 ]
 },
+"Guide|To see the whole sum, press Show the math.": {
+"id": "transformer-6-residual/b373603444",
+"d": 2.2,
+"s": [
+0.0,
+0.17,
+0.34,
+0.51,
+0.79,
+1.24,
+1.52,
+1.75,
+1.92
+]
+},
 "Guide|Training sends a gradient the other way, from the loss back to every layer. In a plain stack each layer multiplies it, and it can fade.": {
 "id": "transformer-6-residual/8875cd49de",
 "d": 8.02,
@@ -406,6 +459,24 @@ window.VOICE=Object.assign(window.VOICE||{},{
 7.27,
 7.74,
 7.94
+]
+},
+"Guide|To see every path the gradient can take, press Show the math.": {
+"id": "transformer-6-residual/a874dbb1ea",
+"d": 3.37,
+"s": [
+0.0,
+0.17,
+0.35,
+0.64,
+0.87,
+1.05,
+1.63,
+1.86,
+2.38,
+2.67,
+2.91,
+3.08
 ]
 },
 "Guide|You can measure this. Take a stack of 36 small layers, and compare the gradient at the first layer with the gradient at the last.": {
@@ -492,6 +563,20 @@ window.VOICE=Object.assign(window.VOICE||{},{
 6.09
 ]
 },
+"Guide|To see both measurements, press Show the math.": {
+"id": "transformer-6-residual/6bd9c04bf9",
+"d": 2.43,
+"s": [
+0.0,
+0.17,
+0.35,
+0.64,
+1.45,
+1.74,
+1.97,
+2.14
+]
+},
 "Asker|What does adding the input back do?": {
 "id": "transformer-6-residual/5e958f3c14",
 "d": 2.26,
@@ -545,6 +630,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 5.07,
 5.24,
 5.42
+]
+},
+"Guide|All the math of this story is under Show the math.": {
+"id": "transformer-6-residual/85650129e2",
+"d": 2.71,
+"s": [
+0.0,
+0.19,
+0.38,
+0.63,
+0.82,
+1.07,
+1.45,
+1.64,
+1.95,
+2.21,
+2.39
 ]
 }
 });

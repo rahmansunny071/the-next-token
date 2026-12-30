@@ -14,7 +14,8 @@
 //                                    starts when that word is said, with @answer when the answer is shown,
 //                                    with @answer:word when the answer says that word)
 //   cost: what it costs             leaves open: what this leaves open
-//   door: formula|derivation|calculator | id of the door content
+//   door: formula|derivation|calculator | id of the door content   (in the topic whose math it is)
+//   math: a spoken line that points to the "Show the math" button, after the doors of its topic; the button lights up
 //   say aloud: question || the chapter's answer   (a pause to answer, then the answer)
 (function () {
   const scenes = {}, widgets = {};
@@ -36,6 +37,7 @@
       else if ((m = line.match(/^leaves open:\s*(.*)$/))) scene.steps.push({ t: 'note', kind: 'open', label: 'What this leaves open', text: m[1] });
       else if ((m = line.match(/^topic:\s*(.*)$/))) scene.steps.push({ t: 'topic', text: m[1] });
       else if ((m = line.match(/^door:\s*(.*)$/))) { const [kind, id] = cells(m[1]); scene.steps.push({ t: 'door', kind, id }); }
+      else if ((m = line.match(/^math:\s*(.*)$/))) scene.steps.push({ t: 'say', who: 'Guide', text: m[1], math: true });
       else if ((m = line.match(/^say aloud:\s*(.*)$/))) { const [q, a] = m[1].split('||').map(s => s.trim()); scene.steps.push({ t: 'aloud', q, a }); }
       else if (line[0] === '?') { const p = cells(line.slice(1)); scene.steps.push({ t: 'ask', q: p[0], opts: p.slice(1).map(o => ({ text: o.replace(/^\*/, ''), right: o[0] === '*' })) }); }
       else if (line[0] === '=') { const p = cells(line.slice(1)); scene.steps.push({ t: 'guess', q: p[0], opts: p.slice(1).map(text => ({ text })) }); }
@@ -187,18 +189,28 @@
     state.add = add;
     $('#src').textContent = 'From the lab: ' + scene.source;
     if (!scene.steps.slice(0, begin).some(s => s.t !== 'topic')) { add(el('h2', 'scene', esc(scene.title))); await wait(900); }
-    scene.steps.slice(0, begin).forEach(s => { if (s.t === 'door') { state.doors.push(s); openable(state); } });
+    let topic = '';
+    const door = s => { state.doors.push(Object.assign({ topic }, s)); openable(state); };
+    scene.steps.slice(0, begin).forEach(s => { if (s.t === 'topic') topic = s.text; if (s.t === 'door') door(s); });
     // In a picture the words are its caption; outside one they are a paragraph.
     const words = (cls, html) => { if (!state.pic) return add(el('div', cls, html)); state.pic.caption.className = 'caption ' + cls; state.pic.caption.innerHTML = html; follow(); return state.pic.caption; };
     const doing = a => { if (!state.pic || !state.pic.acts[a.name]) throw new Error('No action named ' + a.name); return state.pic.acts[a.name](...a.args); };
     const along = async (who, text, list) => Promise.all(list.map(async a => { if (a.at) await wait(wordAt(who, text, a.at)); await doing(a); }));
     const say = (who, text, node, list) => Promise.all([speak(who, text, node), along(who, text, list || [])]);
+    // The line that points to the math lights the button up. A picture that wrote its own caption gets it back.
+    const pointer = async (s, now) => {
+      const cap = state.pic && state.pic.caption, was = cap && !cap.querySelector('.w') && cap.innerHTML ? [cap.className, cap.innerHTML] : null, node = words('line', '<p>' + spans(s.text) + '</p>');
+      $('#doorBtn').classList.add('call');
+      try { await say('Guide', s.text, node, now); } finally { $('#doorBtn').classList.remove('call'); }
+      if (was && cap.querySelector('.w')) [cap.className, cap.innerHTML] = was;
+    };
     for (const [n, s] of scene.steps.entries()) {
       if (n < begin) continue;
-      if (s.t === 'topic') { mark(list.findIndex(t => t.id === def.id && t.step === n)); continue; }
+      if (s.t === 'topic') { topic = s.text; mark(list.findIndex(t => t.id === def.id && t.step === n)); continue; }
       if (s.t === 'act') { acts.push(s); continue; }
       const late = a => /^answer/.test(a.at), now = acts.filter(a => !late(a)), later = acts.filter(late).map(a => Object.assign({}, a, { at: a.at.replace(/^answer:?/, '') })); acts = [];
-      if (s.t === 'say') await say(s.who, s.text, words('line ' + s.who.toLowerCase(), '<p>' + spans(s.text) + '</p>'), now);
+      if (s.math) await pointer(s, now);
+      else if (s.t === 'say') await say(s.who, s.text, words('line ' + s.who.toLowerCase(), '<p>' + spans(s.text) + '</p>'), now);
       else if (s.t === 'note') await say('Guide', s.text, words('line', '<p>' + spans(s.text) + '</p>'), now);
       else if (s.t === 'ask' || s.t === 'guess') {
         const box = words('line asker ask', '<p>' + spans(s.q) + '</p><div class="opts"></div>'); let picked = false;
@@ -212,7 +224,7 @@
         else if (state.pic && state.pic.acts[s.name]) await state.pic.acts[s.name](...s.args);
         else if (widgets[s.name]) { state.pic = null; await widgets[s.name](state, ...s.args); }
         else throw new Error('No widget named ' + s.name);
-      } else if (s.t === 'door') { state.doors.push(s); openable(state); }
+      } else if (s.t === 'door') door(s);
       else if (s.t === 'aloud') {
         await say('Asker', s.q, words('line asker', '<p>' + spans(s.q) + '</p>'), now);
         const count = state.pic ? state.pic.caption.appendChild(el('div', 'count', '<i></i>')) : add(el('div', 'count', '<i></i>'));
@@ -235,13 +247,19 @@
     btn.onclick = () => {
       if (door.classList.contains('show')) { door.classList.remove('show'); return setPaused(false); }
       setPaused(true);                       // the story waits while you read the math
-      door.innerHTML = '<button id="doorClose">Close</button><h2>The math for this scene</h2>';
+      door.innerHTML = '<button id="doorClose">Close</button>';
       const names = { formula: 'The formula', derivation: 'The derivation', calculator: 'The calculator' };
-      Object.keys(names).forEach(kind => state.doors.filter(d => d.kind === kind).forEach(d => {
-        door.appendChild(el('h3', '', names[kind]));
-        const body = door.appendChild(el('div')), c = state.def.doors[d.id];
-        if (typeof c === 'function') c(body, state); else body.innerHTML = c;
-      }));
+      // The section told last comes first, and the ones before it follow.
+      [...new Set(state.doors.map(d => d.topic))].reverse().forEach((topic, k) => {
+        if (k === 1) door.appendChild(el('p', 'mute before', 'Earlier in this story'));
+        door.appendChild(el('h2', '', esc(topic)));
+        Object.keys(names).forEach(kind => state.doors.filter(d => d.topic === topic && d.kind === kind).forEach(d => {
+          door.appendChild(el('h3', '', names[kind]));
+          const body = door.appendChild(el('div')), c = state.def.doors[d.id];
+          if (typeof c === 'function') c(body, state); else body.innerHTML = c;
+        }));
+      });
+      door.scrollTop = 0;
       $('#doorClose').onclick = btn.onclick;
       door.classList.add('show');
     };

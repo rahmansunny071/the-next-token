@@ -54,7 +54,7 @@ Content:
 - The chapters are the script. Terms, examples, analogies and numbers come from the scene's source section. Never invent a term or an explanation. When a scene needs wording the chapter does not have, ask the maintainer. The book-reading analogy of the opening is the maintainer's own.
 - Introduce a concept before using it. Name things instead of counting them. No vague phrases.
 - GPT-2 small is the model every story carries. Any other model is a toggle.
-- Symbols, formulas and derivations go on `door:` lines, never in the main stream.
+- Symbols, formulas and derivations go on `door:` lines, never in the main stream. Every topic with math has its own `door:` lines, and a spoken `math:` line after them that points to "Show the math" (the maintainer's ask, 2026-12-29).
 - Never show, quote or commit a drill's function body or anything from the lab's `solutions/`. Never edit the lab from here.
 
 Feel:

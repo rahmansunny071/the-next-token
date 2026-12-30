@@ -316,6 +316,24 @@ window.VOICE=Object.assign(window.VOICE||{},{
 7.2
 ]
 },
+"Guide|To see how an id selects a row, press Show the math.": {
+"id": "opening-4-text-becomes-numbers/a57cb95269",
+"d": 3.11,
+"s": [
+0.0,
+0.17,
+0.35,
+0.58,
+0.75,
+1.04,
+1.5,
+1.67,
+2.13,
+2.42,
+2.65,
+2.83
+]
+},
 "Guide|Text, bytes, token ids, vectors. That is the whole journey of \"the cat\".": {
 "id": "opening-4-text-becomes-numbers/422facb78f",
 "d": 4.63,

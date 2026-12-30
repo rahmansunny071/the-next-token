@@ -35,6 +35,22 @@ window.VOICE=Object.assign(window.VOICE||{},{
 2.47
 ]
 },
+"Guide|To see the number of passes, press Show the math.": {
+"id": "inference-why-the-bottlenecks-differ/952207f5d4",
+"d": 2.56,
+"s": [
+0.0,
+0.17,
+0.34,
+0.51,
+0.85,
+1.02,
+1.59,
+1.88,
+2.1,
+2.28
+]
+},
 "Guide|An accelerator does two things. It performs arithmetic, and it fetches the numbers to do arithmetic on from its memory. Each has its own maximum rate.": {
 "id": "inference-why-the-bottlenecks-differ/864c2a960e",
 "d": 9.37,
@@ -65,6 +81,21 @@ window.VOICE=Object.assign(window.VOICE||{},{
 8.24,
 8.48,
 9.01
+]
+},
+"Guide|To see the two times, press Show the math.": {
+"id": "inference-why-the-bottlenecks-differ/2a7f255098",
+"d": 2.33,
+"s": [
+0.0,
+0.18,
+0.36,
+0.54,
+0.72,
+1.31,
+1.61,
+1.85,
+2.03
 ]
 },
 "Guide|Picture a cook and a porter. The cook is the arithmetic. The porter carries ingredients from the store room, one tray at a time.": {
@@ -332,6 +363,22 @@ window.VOICE=Object.assign(window.VOICE||{},{
 9.04
 ]
 },
+"Guide|To see both times, worked out, press Show the math.": {
+"id": "inference-why-the-bottlenecks-differ/d0237f9c77",
+"d": 2.82,
+"s": [
+0.0,
+0.17,
+0.33,
+0.61,
+1.16,
+1.44,
+1.88,
+2.15,
+2.37,
+2.54
+]
+},
 "Guide|Faster arithmetic does not buy faster decode. The number to compare on a specification sheet is bytes per second, not FLOPs.": {
 "id": "inference-why-the-bottlenecks-differ/efa6faa327",
 "d": 8.09,
@@ -357,6 +404,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 6.73,
 7.41,
 7.65
+]
+},
+"Guide|To see several chips, side by side, press Show the math.": {
+"id": "inference-why-the-bottlenecks-differ/126f79f3b0",
+"d": 3.5,
+"s": [
+0.0,
+0.18,
+0.36,
+0.78,
+1.39,
+1.69,
+1.93,
+2.47,
+2.77,
+3.02,
+3.2
 ]
 },
 "Asker|Show that a decode step for one request in 16 bits has intensity exactly 1. What does that say about buying a chip with faster arithmetic?": {
@@ -463,6 +527,25 @@ window.VOICE=Object.assign(window.VOICE||{},{
 23.42
 ]
 },
+"Guide|To see intensity and the ridge point, as formulas, press Show the math.": {
+"id": "inference-why-the-bottlenecks-differ/89a2ae203c",
+"d": 4.12,
+"s": [
+0.0,
+0.17,
+0.34,
+0.91,
+1.14,
+1.32,
+1.6,
+2.17,
+2.34,
+3.15,
+3.43,
+3.66,
+3.83
+]
+},
 "Guide|Every decode step reads all the weights. What stops it from also redoing every earlier token?": {
 "id": "inference-why-the-bottlenecks-differ/2a89a81c44",
 "d": 5.76,
@@ -514,6 +597,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 7.46,
 7.94,
 8.18
+]
+},
+"Guide|To see the size of the cache, press Show the math.": {
+"id": "inference-why-the-bottlenecks-differ/82b54a7852",
+"d": 2.58,
+"s": [
+0.0,
+0.17,
+0.34,
+0.52,
+0.8,
+0.98,
+1.15,
+1.61,
+1.89,
+2.12,
+2.29
 ]
 },
 "Guide|Now several requests arrive together. Each one is an order ticket, and each decode step makes one token for every ticket.": {
@@ -700,6 +800,25 @@ window.VOICE=Object.assign(window.VOICE||{},{
 6.46
 ]
 },
+"Guide|To see the bytes and the tokens per second, press Show the math.": {
+"id": "inference-why-the-bottlenecks-differ/134356e2bd",
+"d": 3.43,
+"s": [
+0.0,
+0.17,
+0.34,
+0.51,
+0.84,
+1.07,
+1.24,
+1.69,
+1.86,
+2.48,
+2.76,
+2.98,
+3.15
+]
+},
 "Guide|Each cache grows with every token of context. How big does it get, and what can make it smaller?": {
 "id": "inference-why-the-bottlenecks-differ/7dcdcae01c",
 "d": 5.76,
@@ -723,6 +842,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 4.95,
 5.22,
 5.38
+]
+},
+"Guide|All the math of this story is under Show the math.": {
+"id": "inference-why-the-bottlenecks-differ/85650129e2",
+"d": 2.71,
+"s": [
+0.0,
+0.19,
+0.38,
+0.63,
+0.82,
+1.07,
+1.45,
+1.64,
+1.95,
+2.21,
+2.39
 ]
 }
 });

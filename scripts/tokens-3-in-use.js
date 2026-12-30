@@ -22,6 +22,8 @@ topic: Tokens are not words
 Guide: So token count is not word count. English runs about 1.3 tokens per word. Code, JSON and many other languages run much higher.
 ~ measure | @cost
 Guide: Cost is counted in tokens, and so is the limit on how much text the model can read at once. So measure tokens.
+door: formula | perword
+math: To see the rule for English, press Show the math.
 topic: Some languages cost more
 > picture | rare-script
 ~ bun | @bun
@@ -31,6 +33,8 @@ Guide: The training text had "bun" only once, so its letters were never merged. 
 Guide: The same happens to a script that was rare in the training text. And it can start from more bytes: most Chinese characters are three bytes, and most emoji are four.
 ~ cost | @two
 Guide: So some languages cost two to three times more. The same content costs more, and fills the model's limit sooner.
+door: derivation | decoding
+math: To see how bytes become characters again, press Show the math.
 topic: Letters the model never sees
 > picture | hidden-letters
 = Ask a model to count the letters in "hug". What does it receive? | the letters h, u and g | the id 257
@@ -39,6 +43,8 @@ topic: Letters the model never sees
 Guide: It receives the id 257. The model works with pieces it has never seen spelled out.
 ~ reverse | @reversing
 Guide: That is why counting the letters in a word, or reversing it, is hard. It is a limit of what the model was shown, not of its reasoning. A cleverer prompt does not fix it.
+door: derivation | digits
+math: To see what the same cuts do to numbers, press Show the math.
 topic: A small edit moves the cuts
 > picture | one-capital
 ~ capital | @capital
@@ -54,17 +60,20 @@ topic: Markers that are never cut
 Guide: Special tokens are set aside before any cutting. The marker for the end of a text, and the tags around a chat turn, are always exactly one token.
 ~ stop | @stops
 Guide: Chat models rely on this. The marker that ends a turn is a single token, and the model stops when it emits it.
-door: derivation | digits
-door: derivation | decoding
 ~ spelled | @answer
 say aloud: Why is counting letters hard for a language model? || The model works with pieces it has never seen spelled out. It is a limit of what it was shown, not of its reasoning.
 ~ next
 leaves open: Text is ids now, and ids select vectors. How do vectors become a score for the next token?
 topic: Cut your own text
 > picture | cut-yourself
+math: All the math of this story is under Show the math.
 > play
 `, {
   doors: {
+    perword: `<p>For English, as an estimate:</p>
+      <div class="math">tokens ≈ 1.3 × words</div>
+      <p>Code, JSON and many other languages have a larger number in place of 1.3.</p>
+      <p class="mute">Chapter 1, section 9.</p>`,
     digits: `<p>Plain byte-pair encoding splits digit strings wherever its merges happen to fall. So the same digit can sit at different places in different tokens, which hurts arithmetic.</p>
       <p>Recent tokenizers restrict number tokens to one digit, or to at most three.</p>
       <p class="mute">Chapter 1, section 9.</p>`,

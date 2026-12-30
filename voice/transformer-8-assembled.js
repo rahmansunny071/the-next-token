@@ -135,6 +135,20 @@ window.VOICE=Object.assign(window.VOICE||{},{
 3.94
 ]
 },
+"Guide|To see this sum, press Show the math.": {
+"id": "transformer-8-assembled/dd4494cc68",
+"d": 2.01,
+"s": [
+0.0,
+0.17,
+0.34,
+0.57,
+1.03,
+1.32,
+1.55,
+1.72
+]
+},
 "Guide|At the first dot the vector splits. One copy goes around, untouched. The other is normalised, and then attention reads it, with 12 heads and the causal mask.": {
 "id": "transformer-8-assembled/a39e057a59",
 "d": 10.15,
@@ -211,6 +225,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 6.08
 ]
 },
+"Guide|To see one layer in two equations, press Show the math.": {
+"id": "transformer-8-assembled/d2a8b9d3dc",
+"d": 3.09,
+"s": [
+0.0,
+0.18,
+0.36,
+0.59,
+0.89,
+1.07,
+1.25,
+2.08,
+2.38,
+2.62,
+2.8
+]
+},
 "Guide|The vector leaves the first layer and enters the next. There are 12 layers.": {
 "id": "transformer-8-assembled/d8fa83032c",
 "d": 4.57,
@@ -257,6 +288,20 @@ window.VOICE=Object.assign(window.VOICE||{},{
 7.19,
 7.37,
 7.55
+]
+},
+"Guide|To see the shapes, press Show the math.": {
+"id": "transformer-8-assembled/7d45a6670d",
+"d": 2.03,
+"s": [
+0.0,
+0.17,
+0.34,
+0.51,
+1.07,
+1.35,
+1.58,
+1.75
 ]
 },
 "Guide|After the last layer comes the final norm. Then the embedding table is used again, this time to score the vector against every token.": {
@@ -334,6 +379,21 @@ window.VOICE=Object.assign(window.VOICE||{},{
 3.38
 ]
 },
+"Guide|To see the way out, press Show the math.": {
+"id": "transformer-8-assembled/538efdecb5",
+"d": 2.09,
+"s": [
+0.0,
+0.17,
+0.33,
+0.5,
+0.72,
+1.16,
+1.43,
+1.65,
+1.82
+]
+},
 "Asker|Where are most of the parameters of GPT-2 small?": {
 "id": "transformer-8-assembled/8f8908af4a",
 "d": 3.54,
@@ -382,6 +442,25 @@ window.VOICE=Object.assign(window.VOICE||{},{
 1.71,
 3.01,
 3.43
+]
+},
+"Guide|To see the count, one matrix at a time, press Show the math.": {
+"id": "transformer-8-assembled/586ea03268",
+"d": 3.43,
+"s": [
+0.0,
+0.16,
+0.32,
+0.48,
+1.02,
+1.23,
+1.72,
+1.88,
+2.04,
+2.52,
+2.79,
+3.01,
+3.17
 ]
 },
 "Asker|What does a token's vector go through, from the bottom to the top?": {
@@ -456,6 +535,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 4.31,
 4.49,
 4.67
+]
+},
+"Guide|All the math of this story is under Show the math.": {
+"id": "transformer-8-assembled/85650129e2",
+"d": 2.71,
+"s": [
+0.0,
+0.19,
+0.38,
+0.63,
+0.82,
+1.07,
+1.45,
+1.64,
+1.95,
+2.21,
+2.39
 ]
 }
 });

@@ -17,6 +17,8 @@ Guide: Those numbers are its weights: how much each input counts, and in which d
 Guide: A positive weight says: more of this input pushes the output up. A negative one says the opposite, and a weight near zero says the input is ignored.
 ~ params | @parameters
 Guide: Together, the weights and the bias are the neuron's parameters, the numbers learning will adjust.
+door: formula | neuron
+math: To see a neuron as a formula, press Show the math.
 topic: A layer
 > picture | layer
 ~ second | @several
@@ -39,6 +41,8 @@ Guide: A network feeds the output of one layer into the next. The layers between
 ~ tall | @gpt-2
 ~ count | @3072
 Guide: This one has 2 hidden units and 1 output. In GPT-2 small, one hidden layer has 3,072 units.
+door: formula | matrix
+math: To see the whole layer as one matrix product, press Show the math.
 topic: Why layers need a bend
 > picture | bend
 ~ fold | @together
@@ -53,6 +57,8 @@ Guide: Exactly what one can: a straight-line relationship between input and outp
 ~ between | @applied
 ~ apart | @merge
 Guide: To get more, something between the layers has to bend. An activation function is a simple non-linear function applied to each number of a layer's output separately. Now the layers no longer merge.
+door: derivation | collapse
+math: To see why the layers merge into one, press Show the math.
 topic: Three ways to bend
 > picture | curve
 ~ curve | sigmoid
@@ -74,6 +80,8 @@ Guide: ReLU passes positive numbers through and replaces negative ones with zero
 Guide: Its weakness is the other half. A unit whose input is negative has slope 0.
 ~ morph | smooth | @smooth
 Guide: Modern language models use smooth relatives of ReLU, which keep a small slope for negative inputs.
+door: formula | curves
+math: To see the formulas of the three curves, press Show the math.
 topic: The forward pass
 > picture | forward
 ~ relu | @relu
@@ -88,6 +96,8 @@ Guide: The small network uses ReLU. The first layer gave 2 and minus 0.5. ReLU p
 Guide: The output neuron has weights 0.5 and minus 1, and a bias of 0.1. It computes 0.5 times 2, plus minus 1 times 0, plus 0.1, which is 1.1.
 ~ run
 Guide: Computing the output from the input like this is the forward pass.
+door: derivation | forward
+math: To see the whole pass, line by line, press Show the math.
 > picture | fold
 ~ one | @answer:one
 ~ curve | @answer:bend
@@ -96,21 +106,25 @@ say aloud: What happens to two layers with nothing between them? || They are one
 ~ right | @right
 ~ ask | @which
 leaves open: The network said 1.1 and the right answer was 2. Which way should each weight move?
-door: formula | matrix
-door: formula | curves
-door: derivation | collapse
 topic: Try the network
 > picture | trynet
+math: All the math of this story is under Show the math.
 > play
 `, {
   doors: {
+    forward: `<p>The first layer gave <i>z</i> = (2, −0.5). ReLU keeps the positive number and replaces the negative one with zero:</p>
+      <div class="math"><i>a</i> = ReLU(<i>z</i>) = (2, 0)</div>
+      <p>The output neuron has weights 0.5 and −1, and a bias of 0.1:</p>
+      <div class="math"><i>ŷ</i> = <i>W</i><sub>2</sub> <i>a</i> + <i>b</i><sub>2</sub> = 0.5 · 2 + (−1) · 0 + 0.1 = 1.1</div>
+      <p class="mute">Chapter 0, section 2.</p>`,
+    neuron: `<p>A neuron with two inputs <i>x</i>, a weight <i>w</i> for each, and a bias <i>b</i>:</p>
+      <div class="math"><i>z</i> = <i>w</i><sub>1</sub> <i>x</i><sub>1</sub> + <i>w</i><sub>2</sub> <i>x</i><sub>2</sub> + <i>b</i></div>
+      <p class="mute">Chapter 0, section 1, "One neuron".</p>`,
     matrix: `<p>A layer is one matrix product. Row <i>i</i> of <i>W</i> is neuron <i>i</i>'s weights, and <i>z<sub>i</sub></i> is its output.</p>
       <div class="math"><i>z</i> = <i>W</i> <i>x</i> + <i>b</i></div>
       <p>For the small network, with <i>x</i> = (1, 2) and both biases 0:</p>
       <div class="math"><i>z</i> = (1 · 1 + 0.5 · 2, &nbsp; −1 · 1 + 0.25 · 2) = (2, −0.5)</div>
-      <p>With ReLU, <i>a</i> = (2, 0), and the output is</p>
-      <div class="math"><i>ŷ</i> = 0.5 · 2 + (−1) · 0 + 0.1 = 1.1</div>
-      <p class="mute">Chapter 0, sections 1 and 2.</p>`,
+      <p class="mute">Chapter 0, section 1, "Many neurons: a layer".</p>`,
     curves: `<div class="math"><i>σ</i>(<i>z</i>) = <span class="frac"><span>1</span><span>1 + <i>e</i><sup>−<i>z</i></sup></span></span>, &nbsp; <i>σ</i>′(<i>z</i>) = <i>σ</i>(<i>z</i>) (1 − <i>σ</i>(<i>z</i>))</div>
       <div class="math">tanh(<i>z</i>) = <span class="frac"><span><i>e</i><sup><i>z</i></sup> − <i>e</i><sup>−<i>z</i></sup></span><span><i>e</i><sup><i>z</i></sup> + <i>e</i><sup>−<i>z</i></sup></span></span>, &nbsp; tanh′(<i>z</i>) = 1 − tanh<sup>2</sup>(<i>z</i>)</div>
       <div class="math">ReLU(<i>z</i>) = max(0, <i>z</i>), &nbsp; ReLU′(<i>z</i>) = 1 for <i>z</i> &gt; 0, and 0 for <i>z</i> &lt; 0</div>

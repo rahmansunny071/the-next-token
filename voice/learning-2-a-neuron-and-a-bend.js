@@ -111,6 +111,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 4.76
 ]
 },
+"Guide|To see a neuron as a formula, press Show the math.": {
+"id": "learning-2-a-neuron-and-a-bend/969d851eb3",
+"d": 2.92,
+"s": [
+0.0,
+0.17,
+0.34,
+0.51,
+0.9,
+1.07,
+1.24,
+1.97,
+2.25,
+2.47,
+2.64
+]
+},
 "Guide|One neuron computes one number. A layer is several neurons looking at the same inputs, each with its own weights.": {
 "id": "learning-2-a-neuron-and-a-bend/2cae90b829",
 "d": 7.02,
@@ -287,6 +304,25 @@ window.VOICE=Object.assign(window.VOICE||{},{
 7.29
 ]
 },
+"Guide|To see the whole layer as one matrix product, press Show the math.": {
+"id": "learning-2-a-neuron-and-a-bend/579ba47d10",
+"d": 3.84,
+"s": [
+0.0,
+0.18,
+0.36,
+0.54,
+0.84,
+1.14,
+1.32,
+1.56,
+2.1,
+2.82,
+3.12,
+3.36,
+3.54
+]
+},
 "Guide|Feed the first layer's output straight into the second. The two layers together compute 1.5 times the first input, plus 0.1, and nothing more.": {
 "id": "learning-2-a-neuron-and-a-bend/9963377b0f",
 "d": 9.94,
@@ -391,6 +427,24 @@ window.VOICE=Object.assign(window.VOICE||{},{
 11.15,
 11.4,
 11.79
+]
+},
+"Guide|To see why the layers merge into one, press Show the math.": {
+"id": "learning-2-a-neuron-and-a-bend/8f0c4285a2",
+"d": 3.07,
+"s": [
+0.0,
+0.17,
+0.34,
+0.57,
+0.74,
+1.08,
+1.37,
+1.65,
+2.1,
+2.39,
+2.62,
+2.79
 ]
 },
 "Guide|Sigmoid squashes any number into the range 0 to 1. It was the original choice because it looks like a neuron switching on.": {
@@ -591,6 +645,24 @@ window.VOICE=Object.assign(window.VOICE||{},{
 5.94
 ]
 },
+"Guide|To see the formulas of the three curves, press Show the math.": {
+"id": "learning-2-a-neuron-and-a-bend/a49962c2c3",
+"d": 3.22,
+"s": [
+0.0,
+0.18,
+0.35,
+0.53,
+1.11,
+1.29,
+1.46,
+1.7,
+2.23,
+2.52,
+2.75,
+2.93
+]
+},
 "Guide|The small network uses ReLU. The first layer gave 2 and minus 0.5. ReLU passes the 2 through and replaces minus 0.5 with zero.": {
 "id": "learning-2-a-neuron-and-a-bend/e85574a748",
 "d": 11.16,
@@ -674,6 +746,24 @@ window.VOICE=Object.assign(window.VOICE||{},{
 3.43
 ]
 },
+"Guide|To see the whole pass, line by line, press Show the math.": {
+"id": "learning-2-a-neuron-and-a-bend/e5ec76130f",
+"d": 3.07,
+"s": [
+0.0,
+0.16,
+0.32,
+0.49,
+0.75,
+1.19,
+1.46,
+1.67,
+2.16,
+2.43,
+2.64,
+2.8
+]
+},
 "Asker|What happens to two layers with nothing between them?": {
 "id": "learning-2-a-neuron-and-a-bend/466da45469",
 "d": 3.18,
@@ -725,6 +815,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 4.48,
 4.73,
 5.04
+]
+},
+"Guide|All the math of this story is under Show the math.": {
+"id": "learning-2-a-neuron-and-a-bend/85650129e2",
+"d": 2.71,
+"s": [
+0.0,
+0.19,
+0.38,
+0.63,
+0.82,
+1.07,
+1.45,
+1.64,
+1.95,
+2.21,
+2.39
 ]
 }
 });

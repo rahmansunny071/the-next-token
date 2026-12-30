@@ -55,6 +55,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 6.18
 ]
 },
+"Guide|To see the sum that keeps growing, press Show the math.": {
+"id": "transformer-7-normalisation/a933f07ee4",
+"d": 2.9,
+"s": [
+0.0,
+0.17,
+0.35,
+0.52,
+0.75,
+0.99,
+1.28,
+1.91,
+2.21,
+2.44,
+2.61
+]
+},
 "Guide|A score is a query times a key. If both are 4.5 times larger, the score is about 20 times larger.": {
 "id": "transformer-7-normalisation/548cced32f",
 "d": 7.4,
@@ -144,6 +161,20 @@ window.VOICE=Object.assign(window.VOICE||{},{
 7.95
 ]
 },
+"Guide|To see both softmaxes, press Show the math.": {
+"id": "transformer-7-normalisation/4fcbaac861",
+"d": 2.6,
+"s": [
+0.0,
+0.18,
+0.36,
+0.67,
+1.57,
+1.88,
+2.12,
+2.3
+]
+},
 "Guide|Take the detector that needs two things to be present. Each scores 1, and the bias is minus 1.5. One alone gives minus 0.5, so it stays silent.": {
 "id": "transformer-7-normalisation/c8e7f6d902",
 "d": 10.88,
@@ -225,6 +256,20 @@ window.VOICE=Object.assign(window.VOICE||{},{
 3.09,
 3.37,
 3.72
+]
+},
+"Guide|To see both sums, press Show the math.": {
+"id": "transformer-7-normalisation/6f3c1b2495",
+"d": 2.15,
+"s": [
+0.0,
+0.17,
+0.35,
+0.64,
+1.16,
+1.46,
+1.69,
+1.86
 ]
 },
 "Guide|The fix is normalisation: a volume control in front of every part. It measures the actual vector each time, and rescales it.": {
@@ -344,6 +389,22 @@ window.VOICE=Object.assign(window.VOICE||{},{
 5.61
 ]
 },
+"Guide|To see the formula of LayerNorm, press Show the math.": {
+"id": "transformer-7-normalisation/80162b150b",
+"d": 2.97,
+"s": [
+0.0,
+0.17,
+0.34,
+0.51,
+1.03,
+1.2,
+2.0,
+2.28,
+2.51,
+2.68
+]
+},
 "Guide|The model of 2017 put the norm after each addition, on the stream itself. So the gradient has to pass through a norm at every addition.": {
 "id": "transformer-7-normalisation/7482966de5",
 "d": 9.3,
@@ -427,6 +488,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 4.23
 ]
 },
+"Guide|To see the two places, as formulas, press Show the math.": {
+"id": "transformer-7-normalisation/1af7dad136",
+"d": 3.22,
+"s": [
+0.0,
+0.17,
+0.33,
+0.5,
+0.67,
+1.33,
+1.5,
+2.28,
+2.55,
+2.78,
+2.94
+]
+},
 "Guide|But then the stream itself is never normalised, and what leaves the last layer has an uncontrolled size. So one final norm comes after it, just before the scores.": {
 "id": "transformer-7-normalisation/0b6f92cf76",
 "d": 10.05,
@@ -460,6 +538,21 @@ window.VOICE=Object.assign(window.VOICE||{},{
 9.08,
 9.44,
 9.63
+]
+},
+"Guide|To see the last step, press Show the math.": {
+"id": "transformer-7-normalisation/e3e217e34e",
+"d": 2.24,
+"s": [
+0.0,
+0.17,
+0.34,
+0.5,
+0.78,
+1.29,
+1.57,
+1.79,
+1.96
 ]
 },
 "Asker|What is the norm for?": {
@@ -522,6 +615,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 3.58,
 3.76,
 4.0
+]
+},
+"Guide|All the math of this story is under Show the math.": {
+"id": "transformer-7-normalisation/85650129e2",
+"d": 2.71,
+"s": [
+0.0,
+0.19,
+0.38,
+0.63,
+0.82,
+1.07,
+1.45,
+1.64,
+1.95,
+2.21,
+2.39
 ]
 }
 });

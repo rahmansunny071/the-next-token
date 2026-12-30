@@ -137,6 +137,24 @@ window.VOICE=Object.assign(window.VOICE||{},{
 9.49
 ]
 },
+"Guide|To see the same merges on the numbers, press Show the math.": {
+"id": "tokens-1-merging-pairs/f29bb3a5c7",
+"d": 3.24,
+"s": [
+0.0,
+0.18,
+0.35,
+0.53,
+0.83,
+1.24,
+1.41,
+1.59,
+2.24,
+2.54,
+2.77,
+2.95
+]
+},
 "Guide|Carry on for tens of thousands of merges over a large corpus. Common words become single tokens, and less common words are a few pieces.": {
 "id": "tokens-1-merging-pairs/f15319ed66",
 "d": 8.98,
@@ -225,6 +243,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 8.39,
 8.64,
 8.89
+]
+},
+"Guide|To see the size of the vocabulary, press Show the math.": {
+"id": "tokens-1-merging-pairs/e87d7ca27f",
+"d": 3.22,
+"s": [
+0.0,
+0.18,
+0.36,
+0.54,
+0.84,
+1.01,
+1.19,
+2.21,
+2.51,
+2.74,
+2.92
 ]
 },
 "Guide|Where do the spaces go? If each space is its own token, this sentence is 11 tokens, and nearly half of them are spaces.": {
@@ -369,6 +404,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 10.9,
 11.09,
 11.4
+]
+},
+"Guide|To see what the shorter text saves, press Show the math.": {
+"id": "tokens-1-merging-pairs/d7102ced86",
+"d": 2.88,
+"s": [
+0.0,
+0.17,
+0.33,
+0.55,
+0.72,
+1.05,
+1.38,
+1.94,
+2.22,
+2.44,
+2.6
 ]
 },
 "Guide|Before any merging, the text is cut into chunks. A chunk is a word with the space before it, if there is one.": {
@@ -546,6 +598,22 @@ window.VOICE=Object.assign(window.VOICE||{},{
 6.45
 ]
 },
+"Guide|To see the counts, added up, press Show the math.": {
+"id": "tokens-1-merging-pairs/a59234b600",
+"d": 2.71,
+"s": [
+0.0,
+0.17,
+0.33,
+0.5,
+1.11,
+1.38,
+1.77,
+2.05,
+2.27,
+2.43
+]
+},
 "Guide|Count once more, for the third merge. Now three pairs are tied at 2.": {
 "id": "tokens-1-merging-pairs/d5cdda62c9",
 "d": 4.16,
@@ -687,6 +755,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 11.99
 ]
 },
+"Guide|To see what all this counting costs, press Show the math.": {
+"id": "tokens-1-merging-pairs/bfeb52f744",
+"d": 2.94,
+"s": [
+0.0,
+0.17,
+0.34,
+0.57,
+0.74,
+0.96,
+1.42,
+1.98,
+2.26,
+2.49,
+2.66
+]
+},
 "Asker|Why start from bytes, and not from characters?": {
 "id": "tokens-1-merging-pairs/5f58dcdb1c",
 "d": 3.11,
@@ -746,6 +831,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 3.1,
 3.32,
 3.49
+]
+},
+"Guide|All the math of this story is under Show the math.": {
+"id": "tokens-1-merging-pairs/85650129e2",
+"d": 2.71,
+"s": [
+0.0,
+0.19,
+0.38,
+0.63,
+0.82,
+1.07,
+1.45,
+1.64,
+1.95,
+2.21,
+2.39
 ]
 }
 });

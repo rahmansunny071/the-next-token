@@ -72,6 +72,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 9.17
 ]
 },
+"Guide|To see this network as a formula, press Show the math.": {
+"id": "transformer-5-feed-forward/387e050559",
+"d": 3.05,
+"s": [
+0.0,
+0.17,
+0.35,
+0.58,
+0.98,
+1.15,
+1.32,
+2.07,
+2.36,
+2.59,
+2.76
+]
+},
 "Guide|It reads the token's vector after attention. That holds what the token already was, and what attention fetched for it.": {
 "id": "transformer-5-feed-forward/f855a94208",
 "d": 6.89,
@@ -130,6 +147,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 12.99,
 13.22,
 13.4
+]
+},
+"Guide|To see the shapes, step by step, press Show the math.": {
+"id": "transformer-5-feed-forward/8f08649c49",
+"d": 2.94,
+"s": [
+0.0,
+0.16,
+0.33,
+0.49,
+1.04,
+1.31,
+1.53,
+2.02,
+2.29,
+2.51,
+2.67
 ]
 },
 "Guide|Each of the 3,072 numbers in the middle belongs to a detector. A detector checks for one pattern, and its number is a score for how well the token's vector matches it.": {
@@ -198,6 +232,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 8.32,
 8.53,
 8.95
+]
+},
+"Guide|To see the score of one detector, press Show the math.": {
+"id": "transformer-5-feed-forward/b00d0b12f3",
+"d": 2.88,
+"s": [
+0.0,
+0.17,
+0.35,
+0.52,
+0.81,
+0.98,
+1.21,
+1.9,
+2.19,
+2.42,
+2.59
 ]
 },
 "Guide|Each detector has a row in the second matrix, as wide as the model.": {
@@ -269,6 +320,22 @@ window.VOICE=Object.assign(window.VOICE||{},{
 5.28,
 5.77,
 5.95
+]
+},
+"Guide|To see the sum it writes, press Show the math.": {
+"id": "transformer-5-feed-forward/1b5c7b8592",
+"d": 2.37,
+"s": [
+0.0,
+0.17,
+0.33,
+0.5,
+0.72,
+0.88,
+1.43,
+1.71,
+1.93,
+2.09
 ]
 },
 "Guide|Take \"Tower\" in \"Eiffel Tower\". Attention has brought \"Eiffel\" to it.": {
@@ -367,6 +434,24 @@ window.VOICE=Object.assign(window.VOICE||{},{
 4.35
 ]
 },
+"Guide|To see the detector worked out in numbers, press Show the math.": {
+"id": "transformer-5-feed-forward/57e8172509",
+"d": 3.33,
+"s": [
+0.0,
+0.18,
+0.35,
+0.53,
+0.99,
+1.28,
+1.52,
+1.69,
+2.34,
+2.63,
+2.86,
+3.04
+]
+},
 "Guide|ReLU has a weakness. For negative inputs its slope is exactly zero. A cell whose input is negative for every example gets no gradient, and can never recover. It is dead.": {
 "id": "transformer-5-feed-forward/942e67ebfd",
 "d": 12.37,
@@ -443,6 +528,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 11.83
 ]
 },
+"Guide|To see the formula of this curve, press Show the math.": {
+"id": "transformer-5-feed-forward/f7e2ddc55d",
+"d": 2.9,
+"s": [
+0.0,
+0.17,
+0.35,
+0.52,
+1.04,
+1.22,
+1.45,
+1.91,
+2.21,
+2.44,
+2.61
+]
+},
 "Guide|So a layer has two jobs. Attention moves information between positions. The feed-forward network transforms information within each position.": {
 "id": "transformer-5-feed-forward/9ba15583f8",
 "d": 9.26,
@@ -490,6 +592,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 3.94,
 4.14,
 4.81
+]
+},
+"Guide|To see how two thirds comes out, press Show the math.": {
+"id": "transformer-5-feed-forward/6d5d829b80",
+"d": 2.84,
+"s": [
+0.0,
+0.18,
+0.35,
+0.59,
+0.77,
+1.06,
+1.36,
+1.83,
+2.13,
+2.36,
+2.54
 ]
 },
 "Asker|What does each of the two do?": {
@@ -553,6 +672,23 @@ window.VOICE=Object.assign(window.VOICE||{},{
 4.45,
 4.68,
 5.13
+]
+},
+"Guide|All the math of this story is under Show the math.": {
+"id": "transformer-5-feed-forward/85650129e2",
+"d": 2.71,
+"s": [
+0.0,
+0.19,
+0.38,
+0.63,
+0.82,
+1.07,
+1.45,
+1.64,
+1.95,
+2.21,
+2.39
 ]
 }
 });

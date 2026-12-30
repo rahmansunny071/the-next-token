@@ -19,6 +19,8 @@ topic: A token gets its vector
 Guide: This is GPT-2 small. Follow one token. Its id picks a row from the embedding table, and the row has 768 numbers.
 ~ place | @position
 Guide: The row for its position is added. This vector now starts its way up.
+door: formula | input
+math: To see this sum, press Show the math.
 topic: Up through one layer
 > picture | gpt2-layer
 ~ splits | @splits
@@ -30,12 +32,16 @@ Guide: What attention returns is added to the copy that went around.
 ~ second | @feed-forward
 ~ write | @added
 Guide: The same steps happen again with the feed-forward network. Its result is added too, and that is one layer.
+door: formula | layer
+math: To see one layer in two equations, press Show the math.
 topic: The same shape, 12 times
 > picture | gpt2-stack
 ~ climb | @enters
 Guide: The vector leaves the first layer and enters the next. There are 12 layers.
 ~ shape | @768
 Guide: After every layer it still has 768 numbers. That is what allows the additions, and what allows the layer to be repeated.
+door: derivation | same
+math: To see the shapes, press Show the math.
 topic: Out comes the next token
 > picture | gpt2-out
 ~ last | @final
@@ -46,6 +52,8 @@ Guide: After the last layer comes the final norm. Then the embedding table is us
 Guide: That is one score for each of 50,257 entries. A softmax turns the scores into probabilities, and a token is picked.
 ~ append | @appended
 Guide: The token is appended to the sequence, and the model runs again.
+door: formula | logits
+math: To see the way out, press Show the math.
 topic: Where the parameters are
 > picture | gpt2-count
 = Where are most of the parameters of GPT-2 small? | in the embedding table | in the 12 layers
@@ -55,15 +63,37 @@ Guide: In the layers. They hold 68% of them, and the embedding table holds 31%.
 ~ total | @124
 Guide: In all, the model has about 124 million parameters.
 door: derivation | count
+math: To see the count, one matrix at a time, press Show the math.
 ~ again | @answer
 say aloud: What does a token's vector go through, from the bottom to the top? || It starts as an embedding plus a position. Then come 12 layers of attention and a feed-forward network, a final norm, and a score for every token.
 ~ next
 leaves open: Every one of these parameters is used for every token. Does it have to be so?
 topic: Walk through it yourself
 > picture | gpt2-yourself
+math: All the math of this story is under Show the math.
 > play
 `, {
   doors: {
+    logits: `<p>After the last layer: the final norm, then the embedding table <i>E</i> again.</p>
+      <div class="math">scores = LN<sub>final</sub>(<i>X<sub>L</sub></i>) <i>E</i><sup>⊤</sup></div>
+      <p>There are <i>n</i> rows of 50,257 scores. A softmax over row <i>t</i> gives the probabilities for token <i>t</i> + 1.</p>
+      <p class="mute">Chapter 2, section 10, "The equations".</p>`,
+    same: `<p>For <i>n</i> tokens:</p>
+      <table><tr><th></th><th>Shape</th></tr>
+      <tr><td>After the embedding and the position</td><td><i>n</i> × 768</td></tr>
+      <tr><td>What attention adds</td><td><i>n</i> × 768</td></tr>
+      <tr><td>What the feed-forward network adds</td><td><i>n</i> × 768</td></tr>
+      <tr><td>After each layer</td><td><i>n</i> × 768</td></tr></table>
+      <p class="mute">Chapter 2, section 10, "Following the shapes".</p>`,
+    layer: `<p><i>X</i><sub>l−1</sub> is what comes in, and <i>X<sub>l</sub></i> is what goes on to the next layer. MHA is attention with its 12 heads and the causal mask, and LN is the norm:</p>
+      <div class="math"><i>X</i><sub>attn</sub> = <i>X</i><sub>l−1</sub> + MHA( LN<sub>1</sub>(<i>X</i><sub>l−1</sub>) )</div>
+      <div class="math"><i>X<sub>l</sub></i> = <i>X</i><sub>attn</sub> + FFN( LN<sub>2</sub>(<i>X</i><sub>attn</sub>) )</div>
+      <p><i>X</i><sub>l−1</sub> appears twice in the first line: once in the branch, and once going around.</p>
+      <p class="mute">Chapter 2, section 10, "The equations".</p>`,
+    input: `<p>For all <i>n</i> tokens at once, with <i>E</i> the embedding table and <i>P</i> the position vectors:</p>
+      <div class="math"><i>X</i><sub>0</sub> = <i>E</i>[token ids] + <i>P</i></div>
+      <p><i>X</i><sub>0</sub> has <i>n</i> rows, one per token, of 768 numbers.</p>
+      <p class="mute">Chapter 2, section 10, "The equations".</p>`,
     count: `<p>A matrix of shape <i>a</i> × <i>b</i> holds <i>a</i> × <i>b</i> numbers. One layer of GPT-2 small:</p>
       <table><tr><th>Part</th><th>Shape</th><th>Parameters</th></tr>
       <tr><td>Queries, keys, values and output: four matrices</td><td>768 × 768 each</td><td>589,824 each</td></tr>
