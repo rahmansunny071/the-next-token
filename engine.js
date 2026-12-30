@@ -190,7 +190,6 @@
     let acts = [];
     const add = node => { node.dataset.topic = here; flow.appendChild(node); follow(); return node; };
     state.add = add;
-    $('#src').textContent = 'From the lab: ' + scene.source;
     if (!scene.steps.slice(0, begin).some(s => s.t !== 'topic')) { add(el('h2', 'scene', esc(scene.title))); await wait(900); }
     let topic = '';
     const door = s => { state.doors.push(Object.assign({ topic }, s)); openable(state); };
