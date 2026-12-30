@@ -1,5 +1,5 @@
 // Robot viewer: opens each story, clicks nothing, and checks that it plays to its end and scrolls down by itself.
-// npm i puppeteer-core, then: node tools/play.js            Set SHOTS=folder for pictures, REAL=1 for real speed.
+// npm i puppeteer-core, then: node tools/play.js            Set SHOTS=folder for pictures, REAL=1 for real speed, JOBS=n for n stories at a time (5).
 const puppeteer = require('puppeteer-core');
 const root = 'file://' + require('path').resolve(__dirname, '..') + '/';
 // every story on the home page, so a new one is tested as soon as it has a card
@@ -25,7 +25,7 @@ const STORIES = [...require('fs').readFileSync(require('path').join(__dirname, '
     if (!ended || errs.length || ups) bad++;
     await browser.close();
   };
-  // two at a time, each in its own browser: tabs in one browser slow each other down
-  await Promise.all([1, 2].map(async () => { while (todo.length) await watch(todo.shift()); }));
+  // several at a time, each in its own browser: tabs in one browser slow each other down
+  await Promise.all(Array.from({ length: +process.env.JOBS || 5 }, async () => { while (todo.length) await watch(todo.shift()); }));
   process.exit(bad ? 1 : 0);
 })();
