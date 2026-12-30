@@ -180,12 +180,14 @@ The five opening scenes play as one continuous story. The other scenes are stori
 - `home.js` draws the home page's four stages and marks the finished stories.
 - `engine.js` plays a script. The line formats are listed at its top. Math goes on `door:` lines at the end of the topic it belongs to, followed by a `math:` line, which is spoken and lights up the "Show the math" button. The panel opens at the math of the topic being told, with the earlier topics below, and the story waits while it is open.
 - `pictures/` the animated pictures: `film.js` is the drawing kit, `opening.js`, `opening-3.js`, `opening-4.js`, `opening-5.js`, `learning.js`, `network.js`, `backward.js`, `depth.js`, `tokens.js`, `table.js`, `usage.js`, `attention.js`, `masks.js`, `heads.js`, `position.js`, `feed-forward.js`, `residual.js`, `normalisation.js`, `assembled.js`, `experts.js`, `objective.js`, `perplexity.js`, `data.js`, `step.js`, `adamw.js`, `memory.js`, `overfitting.js`, `batch-size.js`, `scaling.js`, `ladder.js`, `compute.js`, `tuning.js`, `precision.js`, `devices.js`, `context.js`, `stretch.js`, `broken-run.js`, `budget.js`, `kinds.js`, `count.js`, `newer.js`, `fit.js`, `work.js`, `teaches.js`, `choices.js`, `gaps.js`, `demonstrations.js`, `template.js`, `row.js`, `mask-targets.js`, `sftrun.js`, `gentle.js`, `rank.js`, `lora.js`, `adapters.js`, `merge.js`, `real.js`, `family.js`, `soft.js`, `student.js`, `answers.js`, `start.js`, `share.js`, `loop.js`, `preference.js`, `reward.js`, `wall.js`, `push.js`, `costs.js`, `clip.js`, `value.js`, `close.js`, `iteration.js`, `dpo.js`, `offline.js`, `judge.js`, `checker.js`, `choose.js`, `aligned.js`, `world.js`, `episode.js`, `where.js`, `limits.js`, `terms.js`, `cheats.js`, `build.js`, `tests.js`, `programs.js`, `credit.js`, `longest.js`, `assistant.js`, `bought.js`, `others.js`, `request.js`, `onepass.js`, `cachesize.js`, `smaller.js`, `waits.js`, `places.js`, `freeze.js`, `blocks.js`, `full.js`, `rounding.js`, `practice.js`, `sampler.js`, `beam.js`, `guess.js`, `tiles.js`, `lesswork.js`, `habit.js`, `device.js`, `claims.js`, `review.js` and `bottlenecks.js` draw the stories. `opening-3.js` also holds the strip of four stages, as `PLAY.film.strip`, and the drawings that later scenes use again, as `PLAY.film.things`. A line starting with `~` in a scene script plays a picture's action at a chosen word.
+- `cards/` the concepts of chapter 12, "Concepts inverted". `concepts.js` is made by `tools/cards.js` and never edited by hand; `places.js` says which topic tells each concept, its phases, and what it does to the work
 - `widgets/kitchen.js` the chapter 7 formulas, and the dials to play with at the end of the cook and the porter.
 - `voice/` the recordings, in one folder for each scene, and `<scene>.js` with the start time of each word. `index.html` loads that file, so a new scene needs a line there
 - `tools/voice.py` records new or changed lines (see "Recording the voice"), and `tools/voice_test.py` tests how it judges a take; `tools/lines.js` lists the spoken lines
+- `tools/cards.js` makes `cards/concepts.js` from the lab (see "Making the cards from the chapter"); `tools/cards.test.js` tests it
 - `tools/play.js` a robot viewer that opens each story, clicks nothing, and checks that it plays to its end (`npm i --no-save puppeteer-core@24`, then `node tools/play.js`). It plays 5 stories at a time; `JOBS=2` makes that 2
 - `tools/faithful.js` compares a scene script with the chapters it is taken from (see "Checking a script against the chapters"); `tools/faithful.test.js` tests it
-- `tools/check.js` checks without a browser that every script parses, every topic with math has a spoken line that points to it, every spoken line is recorded and every file is there, and runs the tests of `tools/faithful.js` and `tools/voice.py`
+- `tools/check.js` checks without a browser that every script parses, every topic with math has a spoken line that points to it, every spoken line is recorded, every file is there and every concept points to a topic that exists, and runs the tests of `tools/cards.js`, `tools/faithful.js` and `tools/voice.py`
 
 ## Recording the voice
 
@@ -220,6 +222,13 @@ Run it on every new or changed script, before anything is recorded. Without a na
 - **For you to judge.** These are printed and do not fail: a number whose matching line is about something else, whole numbers given to a picture (they can be durations or positions), and words that the source sections do not have.
 
 It does not see numbers that `pictures/` and `widgets/` draw or compute on their own, and it does not judge whether a sentence retells the chapter fairly.
+
+## Making the cards from the chapter
+
+    LAB=~/Documents/llm-fundamentals-lab node tools/cards.js
+
+It reads the entries of chapter 12 and writes `cards/concepts.js`: 103 concepts under ten themes, with 319 questions. Run it again after the chapter changes. `--check` only says whether the file is up to date. The words are the chapter's; a sentence that only points to a table of the chapter's appendix is left out, because the tables are not in the app. An entry with a line the tool does not know stops it, so nothing is dropped in silence.
+A new concept also needs a line in `cards/places.js`, and so does a concept that a new story tells. `tools/check.js` says which one is missing.
 
 ## Putting it online
 
