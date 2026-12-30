@@ -66,7 +66,7 @@ Feel:
 - Every topic has a `topic:` line and starts with its own picture, so the outline can jump to it.
 
 Repository:
-- The site stays ready for GitHub Pages: relative paths, no build step, no runtime dependency, no server. Never turn Pages on or make the repository public.
+- The site stays ready for GitHub Pages: relative paths, no build step, no runtime dependency, no server. The maintainer asked for a public repository and a public page (2026-12-30), so treat every file, commit, issue and pull request as public. Only the maintainer changes the visibility or the Pages setting.
 - Never commit secrets, private details or an email address. Commit with a GitHub noreply address.
 - Never call paid services. Never upload anything outside this repository.
 - Workflow files change only when the issue says so.

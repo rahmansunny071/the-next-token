@@ -1,7 +1,7 @@
 # The Next Token
 
-First samples of the interactive, narrated way to learn LLMs from the `llm-fundamentals-lab` chapters.
-Open `index.html` in a browser. No server and no install are needed.
+An interactive, narrated way to learn LLMs, from the `llm-fundamentals-lab` chapters.
+Once GitHub Pages is on, it plays at https://rahmansunny071.github.io/the-next-token/. Or open `index.html` in a browser: no server and no install are needed.
 
 Pick a story and it plays by itself: messages type and send themselves, replies stream in, dials move, and the page scrolls down to follow.
 After a reload the story waits at the same topic behind a Play button, because browsers allow no sound until you click or press a key.
@@ -278,7 +278,8 @@ It finds the part for a topic by itself: among the sections of the story's `sour
 ## Putting it online
 
 The folder is already a complete static site: `index.html` is at the top, every path is relative, and `.nojekyll` tells GitHub Pages to serve the files as they are.
-To publish it, open the repository's Settings, then Pages, and choose "Deploy from a branch", `main`, `/ (root)`. The address will be `https://<account>.github.io/the-next-token/`.
+To publish it, open the repository's Settings, then Pages, and choose "Deploy from a branch", `main`, `/ (root)`. The address is `https://rahmansunny071.github.io/the-next-token/`.
+Every push to `main` then publishes again. GitHub does that with a run of its own under Actions, which `ci.yml` has no part in.
 A published page can be read by anyone, even when the repository is private.
 
 ## The plan, and how far it is
