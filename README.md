@@ -5,7 +5,7 @@ Open `index.html` in a browser. No server and no install are needed.
 
 Pick a story and it plays by itself: messages type and send themselves, replies stream in, dials move, and the page scrolls down to follow.
 After a reload the story waits at the same topic behind a Play button, because browsers allow no sound until you click or press a key.
-The outline on the left lists every topic. Click one to jump back or forward, and the story plays on from there. A `topic:` line in a scene script adds an entry.
+The outline on the left lists the topics of the open story, and only those; the home page has no outline. Click one to jump back or forward, and the story plays on from there. A `topic:` line in a scene script adds an entry.
 Scroll up, press the space bar or press Pause and it waits. The questions carry on after a few seconds whether you pick an answer or not.
 
 ## The home page

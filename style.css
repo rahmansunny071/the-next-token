@@ -115,14 +115,15 @@ html{overflow-anchor:none}
 .caption .count{max-width:300px;margin:12px auto 0}
 .panel.kitchen{position:static}
 
-/* the outline: beside the story on a wide screen, behind a button on a narrow one */
+/* the outline of the open story: beside the story on a wide screen, behind a button on a narrow one */
 #outline{position:fixed;top:59px;bottom:0;left:0;width:270px;overflow:auto;padding:14px 12px 80px;background:var(--card);border-right:1px solid var(--line);z-index:3}
 #outline h3{font:600 12px system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent2);margin:14px 10px 6px}
 #outline ol{list-style:none;margin:0;padding:0}
 #outline li button{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;border-radius:0 8px 8px 0;background:none;padding:8px 10px;font-size:14.5px;line-height:1.35}
 #outline li button:hover{background:#f3eee0}
 #outline li button.now{background:#e4f0ec;border-left-color:var(--accent);font-weight:600}
-@media(min-width:1101px){#topics{display:none}body{padding-left:270px}header{margin-left:-270px}#bar{left:270px}}
+body:not(.playing) #outline,body:not(.playing) #topics{display:none}
+@media(min-width:1101px){#topics{display:none}.playing{padding-left:270px}.playing header{margin-left:-270px}#bar{left:270px}}
 @media(max-width:1100px){#outline{transform:translateX(-105%);transition:transform .2s;box-shadow:8px 0 30px rgba(0,0,0,.12)}.outlined #outline{transform:none}}
 #story section{min-width:0}
 
@@ -138,7 +139,6 @@ html{overflow-anchor:none}
 /* after a reload: one click starts the story with its voice */
 #gate{position:fixed;inset:59px 0 0 0;z-index:2;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 #gate button{font-size:26px;padding:18px 54px;border-radius:40px}#gate p{margin:0;font-size:20px;color:var(--mute)}
-@media(min-width:1101px){#gate{left:270px}}
 
 /* the home page: the opening, the strip of four stages, and the places each stage leads to */
 #home{max-width:1100px}
