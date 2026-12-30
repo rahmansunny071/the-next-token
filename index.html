@@ -19,6 +19,7 @@
         <a class="card" href="#data" data-name="Where does the text come from?" data-story="pretraining-3-data"><h4>Where does the text come from?</h4><p>How raw pages are cleaned, how repeats are found among a billion documents, and how the text is packed. At the end you skip a stage.</p></a>
         <a class="card" href="#step" data-name="What happens in one training step?" data-story="pretraining-4-step"><h4>What happens in one training step?</h4><p>The step that training repeats: forward, backward, update, and what fails silently out of order. At the end you put a step in order.</p></a>
         <a class="card" href="#adamw" data-name="What is the best rule for a step?" data-story="pretraining-5-adamw"><h4>What is the best rule for a step?</h4><p>Momentum, a stride for each weight, bias correction and weight decay: each one answers a failure. At the end you switch them on.</p></a>
+        <a class="card" href="#memory" data-name="What does a training step hold in memory?" data-story="pretraining-6-memory"><h4>What does a training step hold in memory?</h4><p>The training state, the scores and the activations, and what to do when they do not fit. At the end you set the batch.</p></a>
       </div>
     </section>
     <section class="stage s1"><svg class="icon" data-stage="1" viewBox="-50 -50 100 100" aria-hidden="true"></svg><h2>Carrying out tasks</h2>
@@ -88,6 +89,7 @@
 <script src="voice/pretraining-3-data.js"></script>
 <script src="voice/pretraining-4-step.js"></script>
 <script src="voice/pretraining-5-adamw.js"></script>
+<script src="voice/pretraining-6-memory.js"></script>
 <script src="engine.js"></script>
 <script src="widgets/kitchen.js"></script><script src="pictures/film.js"></script><script src="pictures/opening.js"></script><script src="pictures/opening-3.js"></script><script src="pictures/bottlenecks.js"></script>
 <script src="pictures/opening-4.js"></script>
@@ -113,6 +115,7 @@
 <script src="pictures/data.js"></script>
 <script src="pictures/step.js"></script>
 <script src="pictures/adamw.js"></script>
+<script src="pictures/memory.js"></script>
 <script src="scripts/opening-1-a-conversation.js"></script><script src="scripts/opening-2-the-next-token.js"></script><script src="scripts/opening-3-where-the-inclinations-come-from.js"></script><script src="scripts/inference-why-the-bottlenecks-differ.js"></script>
 <script src="scripts/opening-4-text-becomes-numbers.js"></script>
 <script src="scripts/opening-5-learning-becomes-arithmetic.js"></script>
@@ -137,6 +140,7 @@
 <script src="scripts/pretraining-3-data.js"></script>
 <script src="scripts/pretraining-4-step.js"></script>
 <script src="scripts/pretraining-5-adamw.js"></script>
+<script src="scripts/pretraining-6-memory.js"></script>
 <script src="home.js"></script>
 <script>PLAY.ready();</script>
 </body>
