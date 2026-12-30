@@ -42,7 +42,7 @@ The maintainer edits this table to use other models.
 In a Claude Code cloud session `gh issue`, `gh pr` and GraphQL are refused. Run the factory's scripts there as `python3 tools/factory.py queue` and `python3 tools/factory.py lanes …`. The Project board can only be changed from the maintainer's computer.
 
 ## Definition of "checks pass" (identical to .github/workflows/ci.yml; run all, in order)
-1. node tools/check.js      # scripts parse, every spoken line is recorded, every file the page loads exists, the tests of tools/faithful.js and tools/voice.py pass
+1. node tools/check.js      # scripts parse, every spoken line is recorded, every file the page loads exists, every card points to a topic, the tests of tools/cards.js, tools/faithful.js and tools/voice.py pass
 2. node tools/play.js       # every story on the home page plays to its end (CHROME=path when Chrome is not in the usual macOS place)
 
 A new or changed script also needs `tools/faithful.js` (README, "Checking a script against the chapters"). It needs the lab's folder, so it is not in ci.yml.

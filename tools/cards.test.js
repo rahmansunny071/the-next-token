@@ -1,0 +1,68 @@
+// Tests of tools/cards.js and of cards.js, on a small made-up chapter. node tools/cards.test.js
+const assert = require('assert'), { read } = require('./cards.js');
+const chapter = (entry, lookup) => `# Chapter 12: Concepts inverted
+| Theme | The question it answers |
+|---|---|
+| [3. Speed](#3-speed) | What makes it fast? |
+| [4. Dials](#4-dials) | What can you turn? |
+
+## 1. Glossary
+??? abstract "The data"
+
+    - **Token.** Not a concept.
+
+## 3. Speed
+
+*Less time.*
+
+An introduction.
+
+??? abstract "Boxes"
+
+    - <a id="boxes"></a>**What it is.** Things in a box. There are $2 \\times 1{,}024$ of them in $W^Q$.
+${entry || `    - **Where it is used.** In the [store](ch01.md#store), *always*.
+    - **What it enables.** Speed < light.
+    - **What it costs.** Room. The table is in [appendix A2](#a2-a-table).
+    - **Also under.** [Dials](#4-dials): the size of a box.`}
+    - **Read more.** [chapter 1, section 2](ch01.md#2), [pseudocode A1](ch11.md#a1).
+
+??? abstract "Also relevant to speed: concepts written under another theme"
+
+    - [Knob](#knob), from [Dials](#4-dials): it turns.
+
+## 4. Dials
+
+*Turn them.*
+
+??? abstract "Knob"
+
+    - <a id="knob"></a>**What it is.** A knob.
+    - **Where it is used.** Everywhere.
+    - **Raise it.** Louder.
+    - **Lower it.** Softer.
+    - **Typical value.** $10^{-4}$ to $\\sqrt{d_k}$.
+    - **Read more.** [chapter 2](ch02.md).
+
+## Lookup list
+
+| Concept | Home theme | Where |
+|---|---|---|
+| [Boxes](#boxes) | Speed | x |
+${lookup || '| [Knob](#knob) | Dials | x |'}
+
+## Check yourself
+`;
+const d = read(chapter());
+assert.deepStrictEqual(d.themes, [{ name: 'Speed', question: 'What makes it fast?', line: 'Less time.' }, { name: 'Dials', question: 'What can you turn?', line: 'Turn them.' }]);
+assert.deepStrictEqual(d.cards.map(c => c.name), ['Boxes', 'Knob'], 'the "Also relevant" block and the glossary make no card');
+const [box, knob] = d.cards;
+assert.strictEqual(box.what, 'Things in a box. There are 2 × 1,024 of them in <i>W</i><sup>Q</sup>.');
+assert.deepStrictEqual(box.asks, [{ q: 'Where is it used?', a: 'In the store, <em>always</em>.' }, { q: 'What does it enable?', a: 'Speed &lt; light.' }, { q: 'What does it cost?', a: 'Room.' }]);
+assert.strictEqual(box.also, 'Dials: the size of a box.'); assert.deepStrictEqual(box.more, ['chapter 1, section 2', 'pseudocode A1']);
+assert.strictEqual(knob.asks[3].a, '10<sup>−4</sup> to √<i>d</i><sub>k</sub>.');
+assert.throws(() => read(chapter('    - **What it weighs.** Nothing.')), /does not know: What it weighs/);
+assert.throws(() => read(chapter('    A loose line.')), /cannot read/);
+assert.throws(() => read(chapter('    - **What it costs.** Room.')), /not complete/);
+assert.throws(() => read(chapter('', '| [Lever](#lever) | Dials | x |')), /lookup list and the entries differ: Lever, Knob/);
+assert.throws(() => read(chapter('    - **Where it is used.** In $\\zeta$.\n    - **What it costs.** Room.')), /Cannot write \\zeta/);
+console.log('ok');

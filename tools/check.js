@@ -1,11 +1,12 @@
 // Quick checks, no browser: every script parses, every spoken line is recorded, every file the page loads exists,
-// and the tests of tools/faithful.js and tools/voice.py pass.
+// every concept of
+// cards/ points to a topic that is there, and the tests of tools/cards.js, tools/faithful.js and tools/voice.py pass.
 // node tools/check.js
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const root = path.resolve(__dirname, '..'), read = f => fs.readFileSync(path.join(root, f), 'utf8'), bad = [];
 const page = read('index.html'), loads = [...page.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m => m[1]);
 for (const f of loads) if (/^(\/|https?:)/.test(f)) bad.push('index.html: "' + f + '" is not a relative path'); else if (!fs.existsSync(path.join(root, f))) bad.push('index.html loads a missing file: ' + f);
-for (const dir of ['.', 'pictures', 'scripts', 'widgets', 'tools']) for (const f of fs.readdirSync(path.join(root, dir)).filter(f => f.endsWith('.js'))) {
+for (const dir of ['.', 'cards', 'pictures', 'scripts', 'widgets', 'tools']) for (const f of fs.readdirSync(path.join(root, dir)).filter(f => f.endsWith('.js'))) {
   const file = path.posix.join(dir, f);
   try { execFileSync('node', ['--check', path.join(root, file)], { stdio: 'pipe' }); } catch (e) { bad.push(file + ' does not parse: ' + String(e.stderr).split('\n')[4]); }
   if (dir !== '.' && dir !== 'tools' && !loads.includes(file)) bad.push(file + ' is not loaded by index.html');
@@ -26,6 +27,18 @@ const recorded = { VOICE: {} }; for (const f of fs.readdirSync(path.join(root, '
 const voice = recorded.VOICE;
 const lines = JSON.parse(execFileSync('node', [path.join(__dirname, 'lines.js')], { encoding: 'utf8' }));
 for (const l of lines) { const v = voice[l.who + '|' + l.text]; if (!v || !fs.existsSync(path.join(root, 'voice', v.id + '.mp3'))) bad.push('not recorded: ' + l.who + ': ' + l.text); }
+// Every concept has a place, and every place is a topic of a story that is there.
+const cards = {}; for (const f of ['concepts', 'places']) new Function('window', read('cards/' + f + '.js'))(cards);
+const names = cards.CONCEPTS.cards.map(c => c.name), topics = {};
+for (const [, story, ids] of page.matchAll(/href="#([^"]+)"[^>]*? data-story="([^"]+)"/g)) topics[story] = ids.split(' ').reduce((n, id) => n + (read('scripts/' + id + '.js').match(/^topic:/gm) || []).length, 0);
+for (const n of names) if (!cards.PLACES[n]) bad.push('cards/places.js has no place for "' + n + '"');
+for (const [n, [at, phases, work]] of Object.entries(cards.PLACES)) {
+  const [story, topic] = at.split('/');
+  if (!names.includes(n)) bad.push('cards/places.js has a place for "' + n + '", which is not in cards/concepts.js');
+  if (at && !(+topic < topics[story])) bad.push('cards/places.js: "' + n + '" points to ' + at + ', which is not a topic');
+  if (!/^[PTIE]+$/.test(phases) || !/^(smaller|passes|allocate|shape)?$/.test(work)) bad.push('cards/places.js: "' + n + '" has a phase or a kind of work that is not known');
+}
+try { execFileSync('node', [path.join(__dirname, 'cards.test.js')], { stdio: 'pipe' }); } catch (e) { bad.push('tools/cards.test.js fails: ' + String(e.stderr)); }
 try { execFileSync('node', [path.join(__dirname, 'faithful.test.js')], { stdio: 'pipe' }); } catch (e) { bad.push('tools/faithful.test.js fails: ' + String(e.stderr)); }
 try { execFileSync('python3', ['-B', path.join(__dirname, 'voice_test.py')], { stdio: 'pipe' }); } catch (e) { bad.push('tools/voice_test.py fails: ' + String(e.stderr || e)); }
 console.log(bad.length ? bad.join('\n') : 'ok: ' + lines.length + ' spoken lines, all recorded; ' + loads.length + ' files loaded by index.html, all present');
